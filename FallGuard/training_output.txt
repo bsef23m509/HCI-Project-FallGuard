@@ -1,0 +1,10 @@
+=======================================================
+FallGuard — Logistic Regression Training
+=======================================================
+
+[1] Loading and preprocessing data...
+  train: (233613, 512)  labels={'non_fall': 155742, 'fall': 77871}
+  val  : (60699, 512)  labels={'non_fall': 40466, 'fall': 20233}
+  test : (56652, 512)  labels={'non_fall': 37768, 'fall': 18884}
+
+[2] Extracting features...

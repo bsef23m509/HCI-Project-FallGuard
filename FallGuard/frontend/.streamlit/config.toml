@@ -1,0 +1,29 @@
+[theme]
+primaryColor      = "#1565C0"
+backgroundColor   = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FA"
+textColor         = "#1A1A2E"
+font              = "sans serif"
+baseRadius        = "medium"
+showWidgetBorder  = true
+
+[theme.light]
+primaryColor      = "#1565C0"
+backgroundColor   = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FA"
+textColor         = "#1A1A2E"
+borderColor       = "#D0D7E3"
+
+[theme.dark]
+primaryColor      = "#5E97FF"
+backgroundColor   = "#0D1117"
+secondaryBackgroundColor = "#161B22"
+textColor         = "#E6EDF3"
+borderColor       = "#30363D"
+
+[server]
+headless = false
+port = 8501
+
+[browser]
+gatherUsageStats = false

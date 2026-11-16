@@ -1,0 +1,115 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python tools
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ==============================
+# Machine Learning
+# ==============================
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+
+# Keep trained model artifacts if required by the project:
+# Remove the relevant ignore rule above or use !path/to/model.joblib
+
+# Dataset and generated data
+data/raw/
+data/interim/
+data/processed/
+datasets/
+*.csv
+*.parquet
+
+# Keep small project metadata/configuration files
+!requirements.txt
+
+# ==============================
+# FastAPI / Backend
+# ==============================
+.env
+.env.*
+!.env.example
+*.log
+logs/
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# Frontend / Node
+# ==============================
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.npm/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# Environment files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ==============================
+# IDEs and Editors
+# ==============================
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Generated files
+# ==============================
+*.tmp
+*.bak
+*.orig
+*.rej
+
+
+/SisFall-Enhanced
