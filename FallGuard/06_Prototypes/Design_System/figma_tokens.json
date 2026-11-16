@@ -1,0 +1,259 @@
+{
+  "$schema": "https://schemas.tokens.studio/",
+  "global": {
+    "color": {
+      "primary": {
+        "$value": "#1565C0",
+        "$type": "color",
+        "$description": "Healthcare blue — primary actions, links, focus rings"
+      },
+      "primary-light": {
+        "$value": "#1976D2",
+        "$type": "color",
+        "$description": "Lighter primary for hover states"
+      },
+      "primary-dark": {
+        "$value": "#0D47A1",
+        "$type": "color",
+        "$description": "Darker primary for pressed states"
+      },
+      "success": {
+        "$value": "#1a7a3f",
+        "$type": "color",
+        "$description": "Normal monitoring state — green banner"
+      },
+      "warning": {
+        "$value": "#b35a00",
+        "$type": "color",
+        "$description": "Countdown / caution state — amber banner"
+      },
+      "danger": {
+        "$value": "#b30000",
+        "$type": "color",
+        "$description": "Alert / emergency state — red banner"
+      },
+      "surface": {
+        "$value": "#0E1117",
+        "$type": "color",
+        "$description": "Page background (dark theme)"
+      },
+      "surface-secondary": {
+        "$value": "#262730",
+        "$type": "color",
+        "$description": "Card and container background"
+      },
+      "surface-elevated": {
+        "$value": "#2D3043",
+        "$type": "color",
+        "$description": "Elevated cards, modals"
+      },
+      "text-primary": {
+        "$value": "#FAFAFA",
+        "$type": "color",
+        "$description": "Primary body text on dark background"
+      },
+      "text-secondary": {
+        "$value": "#B0B8C1",
+        "$type": "color",
+        "$description": "Secondary / caption text"
+      },
+      "text-disabled": {
+        "$value": "#6B7280",
+        "$type": "color",
+        "$description": "Disabled state text"
+      },
+      "border": {
+        "$value": "#3D4451",
+        "$type": "color",
+        "$description": "Card borders, dividers"
+      },
+      "border-focus": {
+        "$value": "#1565C0",
+        "$type": "color",
+        "$description": "Keyboard focus ring colour"
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "status-normal-bg": {
+        "$value": "#1a7a3f",
+        "$type": "color"
+      },
+      "status-countdown-bg": {
+        "$value": "#b35a00",
+        "$type": "color"
+      },
+      "status-alerted-bg": {
+        "$value": "#b30000",
+        "$type": "color"
+      }
+    },
+    "typography": {
+      "font-family-base": {
+        "$value": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "$type": "fontFamily"
+      },
+      "font-family-mono": {
+        "$value": "'Source Code Pro', 'Consolas', monospace",
+        "$type": "fontFamily"
+      },
+      "font-size-xs": {
+        "$value": "12px",
+        "$type": "fontSize"
+      },
+      "font-size-sm": {
+        "$value": "14px",
+        "$type": "fontSize"
+      },
+      "font-size-base": {
+        "$value": "16px",
+        "$type": "fontSize",
+        "$description": "WCAG 2.2 AA minimum body size"
+      },
+      "font-size-lg": {
+        "$value": "18px",
+        "$type": "fontSize"
+      },
+      "font-size-xl": {
+        "$value": "24px",
+        "$type": "fontSize"
+      },
+      "font-size-2xl": {
+        "$value": "32px",
+        "$type": "fontSize"
+      },
+      "font-size-3xl": {
+        "$value": "40px",
+        "$type": "fontSize",
+        "$description": "Status banner heading — elderly accessibility"
+      },
+      "font-weight-normal": {
+        "$value": "400",
+        "$type": "fontWeight"
+      },
+      "font-weight-medium": {
+        "$value": "500",
+        "$type": "fontWeight"
+      },
+      "font-weight-semibold": {
+        "$value": "600",
+        "$type": "fontWeight"
+      },
+      "font-weight-bold": {
+        "$value": "700",
+        "$type": "fontWeight"
+      },
+      "line-height-tight": {
+        "$value": "1.2",
+        "$type": "lineHeight"
+      },
+      "line-height-normal": {
+        "$value": "1.5",
+        "$type": "lineHeight"
+      },
+      "line-height-relaxed": {
+        "$value": "1.7",
+        "$type": "lineHeight"
+      }
+    },
+    "spacing": {
+      "1": { "$value": "4px", "$type": "spacing" },
+      "2": { "$value": "8px", "$type": "spacing" },
+      "3": { "$value": "12px", "$type": "spacing" },
+      "4": { "$value": "16px", "$type": "spacing" },
+      "5": { "$value": "20px", "$type": "spacing" },
+      "6": { "$value": "24px", "$type": "spacing" },
+      "8": { "$value": "32px", "$type": "spacing" },
+      "10": { "$value": "40px", "$type": "spacing" },
+      "12": { "$value": "48px", "$type": "spacing" },
+      "16": { "$value": "64px", "$type": "spacing" }
+    },
+    "borderRadius": {
+      "sm": { "$value": "4px", "$type": "borderRadius" },
+      "md": { "$value": "8px", "$type": "borderRadius" },
+      "lg": { "$value": "12px", "$type": "borderRadius" },
+      "xl": { "$value": "16px", "$type": "borderRadius" },
+      "full": { "$value": "9999px", "$type": "borderRadius" }
+    },
+    "shadow": {
+      "sm": {
+        "$value": "0 1px 2px rgba(0,0,0,0.3)",
+        "$type": "boxShadow"
+      },
+      "md": {
+        "$value": "0 4px 6px rgba(0,0,0,0.4)",
+        "$type": "boxShadow"
+      },
+      "lg": {
+        "$value": "0 10px 15px rgba(0,0,0,0.5)",
+        "$type": "boxShadow"
+      }
+    }
+  },
+  "components": {
+    "button-primary": {
+      "background": { "$value": "{color.primary}", "$type": "color" },
+      "backgroundHover": { "$value": "{color.primary-light}", "$type": "color" },
+      "backgroundPressed": { "$value": "{color.primary-dark}", "$type": "color" },
+      "backgroundDisabled": { "$value": "{color.text-disabled}", "$type": "color" },
+      "text": { "$value": "{color.white}", "$type": "color" },
+      "fontSize": { "$value": "{typography.font-size-base}", "$type": "fontSize" },
+      "fontWeight": { "$value": "{typography.font-weight-semibold}", "$type": "fontWeight" },
+      "paddingX": { "$value": "{spacing.6}", "$type": "spacing" },
+      "paddingY": { "$value": "{spacing.3}", "$type": "spacing" },
+      "minHeight": { "$value": "48px", "$type": "sizing", "$description": "WCAG 2.5.5 touch target" },
+      "borderRadius": { "$value": "{borderRadius.md}", "$type": "borderRadius" }
+    },
+    "button-danger": {
+      "background": { "$value": "{color.danger}", "$type": "color" },
+      "backgroundHover": { "$value": "#cc0000", "$type": "color" },
+      "text": { "$value": "{color.white}", "$type": "color" },
+      "fontSize": { "$value": "{typography.font-size-lg}", "$type": "fontSize", "$description": "Larger for elderly accessibility" },
+      "minHeight": { "$value": "56px", "$type": "sizing" }
+    },
+    "button-success": {
+      "background": { "$value": "{color.success}", "$type": "color" },
+      "text": { "$value": "{color.white}", "$type": "color" },
+      "minHeight": { "$value": "56px", "$type": "sizing" }
+    },
+    "status-banner-normal": {
+      "background": { "$value": "{color.status-normal-bg}", "$type": "color" },
+      "text": { "$value": "{color.white}", "$type": "color" },
+      "headingSize": { "$value": "{typography.font-size-3xl}", "$type": "fontSize" },
+      "bodySize": { "$value": "{typography.font-size-lg}", "$type": "fontSize" },
+      "padding": { "$value": "{spacing.8}", "$type": "spacing" },
+      "borderRadius": { "$value": "{borderRadius.xl}", "$type": "borderRadius" }
+    },
+    "status-banner-countdown": {
+      "background": { "$value": "{color.status-countdown-bg}", "$type": "color" },
+      "text": { "$value": "{color.white}", "$type": "color" },
+      "headingSize": { "$value": "{typography.font-size-3xl}", "$type": "fontSize" },
+      "bodySize": { "$value": "{typography.font-size-lg}", "$type": "fontSize" }
+    },
+    "status-banner-alerted": {
+      "background": { "$value": "{color.status-alerted-bg}", "$type": "color" },
+      "text": { "$value": "{color.white}", "$type": "color" },
+      "headingSize": { "$value": "{typography.font-size-3xl}", "$type": "fontSize" },
+      "bodySize": { "$value": "{typography.font-size-lg}", "$type": "fontSize" }
+    },
+    "metric-card": {
+      "background": { "$value": "{color.surface-secondary}", "$type": "color" },
+      "border": { "$value": "{color.border}", "$type": "color" },
+      "borderWidth": { "$value": "1px", "$type": "borderWidth" },
+      "borderRadius": { "$value": "{borderRadius.lg}", "$type": "borderRadius" },
+      "padding": { "$value": "{spacing.4}", "$type": "spacing" },
+      "labelSize": { "$value": "{typography.font-size-sm}", "$type": "fontSize" },
+      "valueSize": { "$value": "{typography.font-size-2xl}", "$type": "fontSize" },
+      "valueFontWeight": { "$value": "{typography.font-weight-bold}", "$type": "fontWeight" }
+    },
+    "incident-card": {
+      "background": { "$value": "{color.surface-secondary}", "$type": "color" },
+      "borderAlert": { "$value": "{color.danger}", "$type": "color" },
+      "borderNormal": { "$value": "{color.border}", "$type": "color" },
+      "borderWidth": { "$value": "2px", "$type": "borderWidth" },
+      "borderRadius": { "$value": "{borderRadius.lg}", "$type": "borderRadius" },
+      "padding": { "$value": "{spacing.6}", "$type": "spacing" }
+    }
+  }
+}
