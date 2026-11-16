@@ -1,4 +1,4 @@
-# Participant Consent Form
+﻿# Participant Consent Form
 
 **Study Title:** FallGuard — Usability Study of a Wearable-Based Fall Detection Interface  
 **Version:** 1.0  
@@ -14,7 +14,7 @@ You are being invited to take part in a research study. Before you decide whethe
 **Researcher:** [Researcher Name]  
 **Institution:** [University Name], Department of [Department]  
 **Contact email:** [researcher@university.ac.uk]  
-**Supervisor:** [Supervisor Name], [supervisor@university.ac.uk]
+**Instructor:** Dr. Mudassira Arshad, [instructor email]
 
 ---
 
@@ -76,7 +76,7 @@ Your participation will help improve the design of fall detection systems, which
 If you have any questions now or after the study, please contact:
 
 - **Researcher:** [Researcher Name] — [researcher@university.ac.uk]
-- **Supervisor:** [Supervisor Name] — [supervisor@university.ac.uk]
+- **Instructor:** Dr. Mudassira Arshad — [instructor email]
 
 If you have concerns about how this study was conducted, you may contact the [University Ethics Committee] at [ethics@university.ac.uk].
 

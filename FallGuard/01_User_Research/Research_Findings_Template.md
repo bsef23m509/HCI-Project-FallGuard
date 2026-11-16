@@ -1,4 +1,4 @@
-# Research Findings — Consolidation Template
+﻿# Research Findings — Consolidation Template
 
 **Document:** FINDINGS-v1.0  
 **Project:** FallGuard — Wearable-Based Fall Detection  
@@ -187,4 +187,4 @@
 ---
 
 *Researcher signature: _______________________  Date: _______________*  
-*Supervisor sign-off: ________________________  Date: _______________*
+*Instructor sign-off: ________________________  Date: _______________*

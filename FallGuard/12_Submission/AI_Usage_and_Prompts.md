@@ -1,4 +1,4 @@
-# FallGuard — AI Usage and Prompts Documentation
+﻿# FallGuard — AI Usage and Prompts Documentation
 
 **Document:** AI-USAGE-v2.0  
 **Project:** FallGuard — Wearable-Based Fall Detection with Caregiver Dashboard  
@@ -174,5 +174,5 @@ The working application, all code, and the complete documentation set are genuin
 
 ---
 
-*AI Usage documented by: [Student Name]*  
+*AI Usage documented by: M. Adil Nadeem (BSEF23M509)*  
 *Date: November 2025*

@@ -1,4 +1,4 @@
-# FallGuard — Final Project Report
+﻿# FallGuard — Final Project Report
 
 **Document:** FINAL-REPORT-v1.0  
 **Project:** FallGuard — Wearable-Based Fall Detection  
@@ -379,6 +379,6 @@ W3C (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendatio
 
 ---
 
-*Report author: [Student Name]  
-Supervisor: [Supervisor Name]  
+*Report author: M. Adil Nadeem (BSEF23M509)  
+Instructor: Dr. Mudassira Arshad  
 Word count: approximately 3,200 words (excluding tables and code)*

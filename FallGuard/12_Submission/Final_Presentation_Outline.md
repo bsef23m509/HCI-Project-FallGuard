@@ -1,4 +1,4 @@
-# FallGuard — Final Presentation Outline
+﻿# FallGuard — Final Presentation Outline
 ## ~14 Slides · ~10–15 Minutes
 
 > **Note:** This is the content outline for `Final_Presentation.pptx`.
@@ -12,7 +12,7 @@
 **FallGuard**
 *Wearable-Based Fall Detection with Caregiver Dashboard*
 
-[Student Name] · [Module Code] · [Supervisor Name]
+M. Adil Nadeem (BSEF23M509) · HCI · Dr. Mudassira Arshad
 November 2025
 
 ---

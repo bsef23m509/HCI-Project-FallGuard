@@ -1,4 +1,4 @@
-# FallGuard — Jira Import Guide
+﻿# FallGuard — Jira Import Guide
 
 ## Files to import
 
@@ -27,7 +27,7 @@
 1. Go to **Project Settings** → **Access**
 2. Click **Add people**
 3. Add yourself as **Admin**
-4. Add your supervisor/instructor email (if known)
+4. Add your instructor email (if known)
 
 > You cannot add people without their email addresses. Use placeholder names in the import, then update later.
 

@@ -1,9 +1,9 @@
-# FallGuard — Test Plan
+﻿# FallGuard — Test Plan
 
 **Document:** TP-v1.0  
 **Project:** FallGuard — Wearable-Based Fall Detection  
 **Date:** November 2026  
-**Author:** [Student Name]
+**Author:** M. Adil Nadeem (BSEF23M509)
 
 ---
 

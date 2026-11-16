@@ -1,4 +1,4 @@
-# FallGuard — Usability Evaluation Report
+﻿# FallGuard — Usability Evaluation Report
 
 **Document:** EVAL-REPORT-v1.0  
 **Project:** FallGuard — Wearable-Based Fall Detection  
@@ -166,4 +166,4 @@ Nielsen, J. (1994). *Usability Engineering*. Morgan Kaufmann.
 
 *Researcher: _______________________  
 Date completed: _______________  
-Supervisor review: _______________*
+Instructor review: _______________*
