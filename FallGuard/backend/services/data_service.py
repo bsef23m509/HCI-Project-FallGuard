@@ -29,3 +29,31 @@ def get_test_data() -> dict:
         "n_windows": len(y_test),
         "class_map": CLASS_MAP,
     }
+
+
+def get_demo_window_indices(n_non_fall: int = 12, n_fall: int = 18) -> list[int]:
+    """
+    Return a small curated set of window indices for the demo.
+    Picks the first n_non_fall non-fall windows and first n_fall fall windows
+    from the test set, then interleaves them so the demo feels realistic.
+    Total: n_non_fall + n_fall windows.
+    """
+    data = get_test_data()
+    y = data["y_test"]
+
+    nf_indices = np.where(y == 0)[0][:n_non_fall].tolist()
+    f_indices  = np.where(y == 1)[0][:n_fall].tolist()
+
+    # Interleave: 2 non-falls, 1 fall, repeat — demo feels like real monitoring
+    sequence = []
+    nf_pool = list(nf_indices)
+    f_pool  = list(f_indices)
+    while nf_pool or f_pool:
+        if nf_pool:
+            sequence.append(nf_pool.pop(0))
+        if nf_pool:
+            sequence.append(nf_pool.pop(0))
+        if f_pool:
+            sequence.append(f_pool.pop(0))
+
+    return sequence

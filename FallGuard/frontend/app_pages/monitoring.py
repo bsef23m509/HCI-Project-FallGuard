@@ -64,7 +64,7 @@ def monitoring_status_panel() -> None:
     incident    = status_data.get("active_incident")
     countdown   = status_data.get("countdown_seconds_remaining")
     battery     = status_data.get("battery", 85)
-    pred_class  = status_data.get("last_predicted_class", "—")
+    pred_class  = status_data.get("last_predicted_class") or "—"
     fall_prob   = status_data.get("last_fall_probability")
 
     # ── Status banner ─────────────────────────────────────────────── #
@@ -78,7 +78,7 @@ def monitoring_status_panel() -> None:
 
     elif mon_status == "COUNTDOWN":
         remaining = countdown if countdown is not None else 0
-        bar_pct   = remaining / 30
+        bar_pct   = remaining / 10
         st.html(f"""
         <div class="fallguard-status fg-countdown" role="alert" aria-live="assertive">
             <h1>⚠ Unusual movement detected</h1>
@@ -86,7 +86,7 @@ def monitoring_status_panel() -> None:
                unless you cancel.</p>
         </div>
         """)
-        st.progress(bar_pct, text=f"Time remaining: {remaining}s")
+        st.progress(min(bar_pct, 1.0), text=f"Time remaining: {remaining}s")
 
     elif mon_status == "ALERTED":
         st.html("""
@@ -116,20 +116,36 @@ def monitoring_status_panel() -> None:
                 else:
                     st.warning("No active incident found to cancel.")
         with col2:
-            if st.button(
-                "🚨  Get Help Now",
-                key="btn_help",
-                width="stretch",
-                help="Press this if you have fallen and need your carer to come.",
-            ):
-                if inc_id:
-                    result = api_post(f"/incidents/{inc_id}/confirm")
-                    if "error" in result:
-                        st.error(result["error"])
-                    else:
-                        st.success("Emergency alert sent to your carer (simulated).")
-                else:
-                    st.warning("No active incident found to confirm.")
+            # Two-step confirmation for irreversible "confirm" action (H11 severity 3)
+            if not st.session_state.get("help_confirm_pending"):
+                if st.button(
+                    "🚨  Get Help Now",
+                    key="btn_help",
+                    width="stretch",
+                    help="Press this if you have fallen and need your carer to come.",
+                ):
+                    st.session_state["help_confirm_pending"] = True
+            else:
+                st.warning(
+                    "**Are you sure?** This will immediately notify your carer.",
+                    icon=":material/emergency:",
+                )
+                c_yes, c_no = st.columns(2)
+                with c_yes:
+                    if st.button("Yes — notify my carer", key="btn_help_yes",
+                                 width="stretch", type="primary"):
+                        st.session_state["help_confirm_pending"] = False
+                        if inc_id:
+                            result = api_post(f"/incidents/{inc_id}/confirm")
+                            if "error" in result:
+                                st.error(result["error"])
+                            else:
+                                st.success("Emergency alert sent to your carer (simulated).")
+                        else:
+                            st.warning("No active incident found to confirm.")
+                with c_no:
+                    if st.button("No — go back", key="btn_help_no", width="stretch"):
+                        st.session_state["help_confirm_pending"] = False
 
     elif mon_status == "ALERTED":
         inc_id = incident.get("id") if incident else None

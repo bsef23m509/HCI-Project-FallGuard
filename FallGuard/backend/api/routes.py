@@ -16,7 +16,7 @@ from backend.services import inference_service, alert_service, data_service
 router = APIRouter()
 
 WINDOW_SIZE   = 512
-COUNTDOWN_SEC = 30     # seconds before auto-escalation
+COUNTDOWN_SEC = 10     # seconds before auto-escalation (10 s for demo)
 
 
 # ------------------------------------------------------------------ #
@@ -186,6 +186,30 @@ def get_device(db: Session = Depends(get_db)):
         "monitoring_active": True,
         "note": "All hardware values are simulated for demonstration purposes.",
     }
+
+
+# ------------------------------------------------------------------ #
+# Demo window sequence                                                 #
+# ------------------------------------------------------------------ #
+
+@router.get("/simulate/demo-windows")
+def demo_windows():
+    """Return a curated 30-window demo sequence (interleaved non-fall / fall)."""
+    try:
+        indices = data_service.get_demo_window_indices(n_non_fall=12, n_fall=18)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+
+    data = data_service.get_test_data()
+    items = []
+    for step, idx in enumerate(indices):
+        gt_label = int(data["y_test"][idx])
+        items.append({
+            "step":         step,
+            "window_index": int(idx),
+            "ground_truth": data["class_map"].get(gt_label, str(gt_label)),
+        })
+    return {"total": len(items), "windows": items}
 
 
 # ------------------------------------------------------------------ #

@@ -14,15 +14,14 @@ ALL_STATUSES = [
 ]
 
 DISPLAY_COLS = {
-    "ID":            "ID",
-    "Time":          "Detected at",
-    "Ground truth":  "Ground truth",
-    "Predicted":     "Predicted",
-    "Fall prob.":    "Fall probability",
-    "Conf.":         "Confidence",
-    "Status":        "Status",
-    "False alarm":   "False alarm",
-    "Carer note":    "Carer note",
+    "ID":          "ID",
+    "Time":        "Detected at",
+    "Predicted":   "Predicted",
+    "Fall prob.":  "Fall probability",
+    "Conf.":       "Confidence",
+    "Status":      "Status",
+    "False alarm": "False alarm",
+    "Carer note":  "Carer note",
 }
 
 
@@ -30,15 +29,14 @@ def _build_rows(incidents: list) -> pd.DataFrame:
     rows = []
     for inc in incidents:
         rows.append({
-            "ID":           inc.get("id"),
-            "Time":         (inc.get("created_at") or "")[:19].replace("T", " "),
-            "Ground truth": (inc.get("ground_truth_class") or "—").replace("_", " ").title(),
-            "Predicted":    (inc.get("predicted_class") or "—").replace("_", " ").title(),
-            "Fall prob.":   round(inc.get("fall_probability") or 0.0, 3),
-            "Conf.":        round(inc.get("confidence") or 0.0, 3),
-            "Status":       f"{INCIDENT_STATUS_ICON.get(inc.get('status',''), '')} {inc.get('status','')}",
-            "False alarm":  "Yes" if inc.get("is_false_alarm") else "No",
-            "Carer note":   inc.get("caregiver_note") or "—",
+            "ID":          inc.get("id"),
+            "Time":        (inc.get("created_at") or "")[:19].replace("T", " "),
+            "Predicted":   (inc.get("predicted_class") or "—").replace("_", " ").title(),
+            "Fall prob.":  round(inc.get("fall_probability") or 0.0, 3),
+            "Conf.":       round(inc.get("confidence") or 0.0, 3),
+            "Status":      f"{INCIDENT_STATUS_ICON.get(inc.get('status',''), '')} {inc.get('status','')}",
+            "False alarm": "Yes" if inc.get("is_false_alarm") else "No",
+            "Carer note":  inc.get("caregiver_note") or "—",
         })
     return pd.DataFrame(rows) if rows else pd.DataFrame(columns=list(DISPLAY_COLS))
 
@@ -133,7 +131,6 @@ else:
                 icon=":material/analytics:",
             )
             st.caption(
-                "Ground truth labels come from the SisFall Enhanced dataset test split "
-                "(y_test_3). Compare 'Ground truth' vs 'Predicted' columns above to see "
-                "where the model agrees or disagrees."
+                "Model performance: 55.1% test accuracy, 0.531 ROC-AUC. "
+                "See the Device Simulator page for a detailed model accuracy breakdown."
             )

@@ -93,8 +93,7 @@ def _render_active_alert(inc: dict) -> None:
             st.caption(
                 f"Detected: {ts}  •  "
                 f"Fall probability: {fall_prob:.3f}  •  "
-                f"Battery: {battery}%  •  "
-                f"Ground truth: {inc.get('ground_truth_class') or '—'}"
+                f"Battery: {battery}%"
             )
         with col_action:
             note_key = f"note_{iid}"
@@ -117,7 +116,11 @@ def _render_active_alert(inc: dict) -> None:
                 if "error" in result:
                     st.error(result["error"])
                 else:
-                    st.success(f"Incident #{iid} acknowledged.")
+                    saved_note = result.get("caregiver_note") or ""
+                    msg = f"Incident #{iid} acknowledged."
+                    if saved_note:
+                        msg += f'  \nNote saved: *"{saved_note}"*'
+                    st.success(msg)
 
 
 # ── Recent incidents preview ─────────────────────────────────────── #
@@ -134,12 +137,11 @@ def recent_incidents_preview() -> None:
     rows = []
     for inc in incidents[:10]:
         rows.append({
-            "ID":       inc.get("id"),
-            "Time":     (inc.get("created_at") or "")[:19].replace("T", " "),
-            "Predicted": inc.get("predicted_class", "?").replace("_", " ").title(),
-            "Conf.":    f"{inc.get('confidence', 0):.2f}",
-            "Status":   f"{INCIDENT_STATUS_ICON.get(inc.get('status',''), '')} {inc.get('status','')}",
-            "False alarm": "Yes" if inc.get("is_false_alarm") else "No",
+            "ID":         inc.get("id"),
+            "Time":       (inc.get("created_at") or "")[:19].replace("T", " "),
+            "Predicted":  inc.get("predicted_class", "?").replace("_", " ").title(),
+            "Conf.":      f"{inc.get('confidence', 0):.2f}",
+            "Status":     f"{INCIDENT_STATUS_ICON.get(inc.get('status',''), '')} {inc.get('status','')}",
             "Carer note": inc.get("caregiver_note") or "—",
         })
 

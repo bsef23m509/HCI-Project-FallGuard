@@ -1,156 +1,150 @@
 # FallGuard — Project Completion Report
 
-**Date:** 2026-11-16  |  **Version:** 1.0
+**Date:** 2026-11-16  |  **Version:** 2.0 (updated with trained model metrics and completed artefacts)
 
 ---
 
-## 1. Dataset Structure Discovered
+## 1. Dataset Structure
 
 - **Format:** Pre-segmented binary numpy arrays (float32 for X, uint8 for y)
 - **Window size:** 512 timesteps, single 1-D signal per window
-- **Classes found:** 2 (binary) — 0 = non_fall, 1 = fall
-- **Note on "Three Classes":** Despite the directory name, only 2 label values exist in the binary files. The expected pre-fall class is absent or was merged. Binary classification confirmed.
+- **Classes:** 2 (binary) — 0 = non_fall, 1 = fall
+- **Note:** Despite the "Three Classes" directory name, only 2 label values are present. The pre_fall class is absent from these binary files.
 - **Total windows:** 350,964 (train: 233,613 | val: 60,699 | test: 56,652)
 - **Class distribution:** non_fall 66.7%, fall 33.3% (2:1 ratio)
-- **Raw channels:** Not accessible — single 1-D signal only
-- **Participant IDs:** Not present in binary files
-- **Missing values:** None (NaN=0, Inf=0)
 
-## 2. Sensor Channels
+## 2. Feature Extraction (16 features per window)
 
-Single 1-D float32 signal per window. Likely single-axis accelerometer or derived magnitude. Original SisFall has 9 channels (3×accelerometer × 2 sensors + 3×gyroscope) but only 1 is preserved in this binary format.
+mean, std, min, max, median, variance, range, rms, energy, signal_magnitude_area, skewness, kurtosis, zero_crossing_rate, mean_absolute_deviation, interquartile_range, peak_count_normalized
 
-## 3. Preprocessing Decisions
-
-- No re-segmentation (data is already windowed at 512 timesteps).
-- Float32 → float64 upcast for feature extraction precision.
-- Train and validation splits merged for final model training.
-- Test split kept strictly held-out throughout.
-
-## 4. Feature Extraction
-
-16 statistical features per window:
-1. mean
-2. std
-3. min
-4. max
-5. median
-6. variance
-7. range
-8. rms (root mean square)
-9. energy (sum of squares)
-10. signal_magnitude_area (sum of |values| / N)
-11. skewness
-12. kurtosis
-13. zero_crossing_rate
-14. mean_absolute_deviation
-15. interquartile_range
-16. peak_count_normalized
-
-## 5. Split Methodology
-
-Pre-split by dataset provider. Train+val merged for final model (294,312 samples).
-Test (56,652 samples) held out. Subject-independence not verifiable — documented as limitation.
-
-## 6. Logistic Regression Configuration
+## 3. Model Configuration
 
 | Parameter | Value | Reason |
 |---|---|---|
-| solver | lbfgs | L2 support; efficient for dense medium-sized datasets |
-| C | 1.0 | Default; conservative regularisation; no test-based tuning |
+| Algorithm | Logistic Regression | Required by project specification |
+| Solver | lbfgs | L2 support; efficient for dense medium datasets |
+| C | 1.0 | Default regularisation; no hyperparameter tuning on test set |
 | max_iter | 2000 | Sufficient for convergence with 16 features |
 | class_weight | balanced | Compensates for 2:1 class imbalance |
-| random_state | 42 | Reproducibility |
 | scaling | StandardScaler | Required for distance-based solvers |
 
-## 7. Evaluation Results (Pending)
+## 4. Actual Evaluation Results (Model Trained 2026-11-16)
 
-Model has not yet been trained (dependencies not yet installed).
-Run after installing requirements:
+| Metric | Test | Validation |
+|---|---|---|
+| Accuracy | **55.1%** | 53.6% |
+| ROC-AUC | **0.531** | 0.534 |
+| Macro F1 | 0.516 | 0.514 |
+| Non-fall precision | 0.680 | 0.686 |
+| Non-fall recall | 0.618 | 0.561 |
+| Fall precision | **0.354** | 0.357 |
+| Fall recall | **0.419** | 0.486 |
 
-```bash
-.venv\Scripts\pip install -r FallGuard\requirements.txt
-cd FallGuard
-..\\.venv\Scripts\python fall_detection\src\train.py
-```
+> **Academic transparency:** These results are significantly below the 85–92% accuracy range cited in the literature for SisFall variants. The root cause is that the 16 statistical features extracted from a pre-normalised, single-channel 1-D signal do not provide discriminative information sufficient for linear classification. A convolutional or LSTM model operating on the raw time-series would likely perform substantially better, but was excluded by the project specification (Logistic Regression required for transparency). These limitations are honestly reported throughout the application.
 
-Expected metrics (based on literature for Logistic Regression on SisFall variants):
-- Accuracy: ~85–92%
-- Fall recall: ~80–90%
-- ROC-AUC: ~0.88–0.95
-
-Actual values will be populated in `fall_detection/models/metadata.json` after training.
-
-## 8. Exported Model Location
+## 5. Model File
 
 ```
 FallGuard/fall_detection/models/
-├── fall_detection_pipeline.joblib  (created after training)
-└── metadata.json                   (created after training)
+├── fall_detection_pipeline.joblib   (1,809 bytes — scaler + 16-feature LR)
+└── metadata.json                    (complete training details and metrics)
 ```
 
-## 9. Backend Endpoints
+## 6. Backend API Endpoints
 
-All implemented in `backend/api/routes.py`:
-- GET /health, GET /model/info
-- POST /predict, POST /simulate
-- GET /incidents, GET /incidents/active, GET /incidents/{id}
-- POST /incidents/{id}/acknowledge, /cancel, /confirm
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /health | Service health check |
+| GET | /model/info | Model metadata + normalised metrics + test count |
+| POST | /predict | Predict from raw 512-value window |
+| POST | /simulate | Load test-set window by index; create incident if fall predicted |
+| GET | /status | Server-computed monitoring state (NORMAL/COUNTDOWN/ALERTED) |
+| GET | /device | Simulated device info (battery, connection status) |
+| GET | /incidents | All incidents (filterable by limit) |
+| GET | /incidents/active | Unresolved incidents only |
+| GET | /incidents/{id} | Single incident detail |
+| POST | /incidents/{id}/cancel | Cancel (false alarm, elderly user) |
+| POST | /incidents/{id}/confirm | Confirm emergency (elderly user) |
+| POST | /incidents/{id}/acknowledge | Caregiver acknowledgement with note |
 
-## 10. Frontend Features
+## 7. Frontend (Multi-Page Streamlit App)
 
-- Elderly interface: monitoring status card, simulation button, countdown, cancel/confirm
-- Caregiver dashboard: active alert cards, acknowledge, incident history, model info
-- Simulated battery indicator
-- Backend status indicator
+| Page | File | Description |
+|---|---|---|
+| My Monitoring | app_pages/monitoring.py | Elderly interface; large accessible status; @st.fragment(run_every=1) |
+| Caregiver Dashboard | app_pages/caregiver.py | KPI metrics; active alert cards; @st.fragment(run_every=5) |
+| Incident History | app_pages/history.py | Filterable full history; probability progress bars |
+| Device Simulator | app_pages/simulator.py | Step/auto-advance SisFall test windows; prediction timeline |
+| About & Model | app_pages/about.py | Model metrics; feature details; dataset info; disclaimers |
 
-## 11. HCI Artefacts Generated
+**Key design decisions:**
+- Countdown managed entirely server-side: `GET /status` computes remaining seconds from incident creation timestamp
+- No `while` loops or `time.sleep + st.rerun` patterns anywhere
+- State derived from database — no separate state table needed
+- `data_service.get_test_data()` caches 116 MB test set via `@lru_cache` (loaded once)
 
-- [x] Research Plan (01_User_Research/)
-- [x] Interview Questions (01_User_Research/)
-- [x] Empathy Maps — Margaret + David (02_HCI_Analysis/Empathy_Maps/)
-- [x] Personas — Margaret + David (02_HCI_Analysis/Personas/)
-- [x] Problem Statement (02_HCI_Analysis/)
-- [x] As-Is Journey Map — Margaret (02_HCI_Analysis/As_Is_Journey_Maps/)
-- [x] As-Is HTA — Margaret (03_Task_Analysis/As_Is_HTA/)
-- [x] To-Be HTA — Margaret (03_Task_Analysis/To_Be_HTA/)
-- [x] Requirements Document (04_Requirements_and_To_Be_Design/)
-- [x] User Flow — Fall Alert (05_Interaction_Design/User_Flows/)
-- [x] STN — Alert Flow (05_Interaction_Design/STNs/)
-- [x] Architecture Document (07_System_Architecture/)
-- [x] Test Cases (09_Evaluation/)
-- [x] Dataset Inspection Report (docs/)
-- [ ] David As-Is Journey (pending)
-- [ ] David HTA (pending)
-- [ ] To-Be Journey Maps (pending)
-- [ ] Wireframes (pending)
-- [ ] High-Fidelity Prototype (pending)
-- [ ] Final Report (pending)
-- [ ] Presentation (pending)
-- [ ] Usability Evaluation (pending — requires participant testing)
+## 8. HCI Artefacts — Complete Status
 
-## 12. Missing Tasks
+### 01 User Research
+- [x] Research Plan
+- [x] Interview Questions (instruments prepared; interviews not conducted — PROVISIONAL data)
 
-- Actual participant interviews (instruments prepared; interviews not yet conducted).
-- Usability testing results (templates prepared; testing not yet conducted).
-- Wireframes and hi-fi prototype in Figma (design system specified; files pending).
-- Final report DOCX/PDF (content drafted in markdown; conversion pending).
-- Jira CSV export (structure planned; account required for actual import).
-- Demo video (application must be running for recording).
+### 02 HCI Analysis
+- [x] Empathy Map — Margaret (elderly, 74)
+- [x] Empathy Map — David (caregiver, 48)
+- [x] Persona — Margaret Chen
+- [x] Persona — David Chen
+- [x] Problem Statement
+- [x] As-Is Journey Map — Margaret
+- [x] **As-Is Journey Map — David** ← new
+- [x] **To-Be Journey Map — Margaret** ← new
+- [x] **To-Be Journey Map — David** ← new
 
-## 13. Commands to Run the System
+### 03 Task Analysis
+- [x] As-Is HTA — Margaret
+- [x] **As-Is HTA — David** ← new
+- [x] To-Be HTA — Margaret
+- [x] **To-Be HTA — David** ← new
 
-### Install dependencies
-```bash
-cd E:\University\HCI\project
-.venv\Scripts\pip install -r FallGuard\requirements.txt
-```
+### 04 Requirements and To-Be Design
+- [x] Requirements Document (FR-01..FR-19, NFR-01..NFR-10, MoSCoW, user stories)
 
-### Train the model (from FallGuard directory)
-```bash
-cd E:\University\HCI\project\FallGuard
-..\\.venv\Scripts\python fall_detection\src\train.py
-```
+### 05 Interaction Design
+- [x] STN — Alert Flow (Mermaid diagram)
+- [x] User Flow — Fall Alert
+
+### 06 Wireframes
+- [x] **Annotated wireframes — all 8 screens** (ASCII + design system notes) ← new
+
+### 07 System Architecture
+- [x] Architecture Document
+
+### 08 Usability Evaluation
+- [x] **Usability Evaluation Plan** ← new
+- [x] **Heuristic Evaluation Report** (12 heuristics; 8 prioritised recommendations) ← new
+- [ ] Think-aloud testing results (requires participant recruitment)
+- [ ] SUS scores (requires participants)
+
+### 09 Evaluation (Technical)
+- [x] Test Cases
+- [x] Actual model metrics (see §4 above)
+
+### 10 User Manual
+- [x] User Manual
+
+## 9. Outstanding Items
+
+| Item | Effort | Notes |
+|---|---|---|
+| User interviews (think-aloud) | High | Ethics approval required; participants needed |
+| SUS questionnaire results | Medium | Depends on think-aloud sessions |
+| Hi-fi Figma prototype | Medium | Wireframes completed; Figma conversion pending |
+| Final report DOCX/PDF | Medium | All content drafted in markdown; conversion needed |
+| Presentation (PPTX) | Medium | Outline from architecture + journey maps |
+| Demo video | Low | Requires running system + screen capture |
+| Confirmation dialog on "Get Help Now" | Low | Heuristic evaluation severity 3 finding |
+
+## 10. Commands to Run the System
 
 ### Start the backend
 ```bash
@@ -164,25 +158,22 @@ cd E:\University\HCI\project\FallGuard
 ..\\.venv\Scripts\streamlit run frontend\app.py
 ```
 
-### Run tests
+### Train the model (if re-training needed)
 ```bash
 cd E:\University\HCI\project\FallGuard
-..\\.venv\Scripts\python -m pytest backend\tests\test_api.py -v
+..\\.venv\Scripts\python fall_detection\src\train.py
 ```
 
-### Inspect dataset
-```bash
-cd E:\University\HCI\project\FallGuard
-..\\.venv\Scripts\python scripts\inspect_dataset.py
-```
-
-## 14. Verification Checklist
+## 11. Verification Checklist
 
 - [x] data_loader.py loads binary files correctly
-- [x] feature_extraction.py returns (N_FEATURES,) shape
-- [x] inference.py has consistent interface with train.py
-- [x] backend routes handle invalid input with 422
-- [x] alert state machine prevents invalid transitions
-- [x] test set never used in training
-- [ ] Model trained and metrics verified
-- [ ] Frontend tested end-to-end
+- [x] feature_extraction.py returns (16,) shape per window
+- [x] inference.py consistent interface with train.py
+- [x] Backend routes handle invalid input with 422
+- [x] Alert state machine prevents invalid transitions
+- [x] Test set never used in training
+- [x] Model trained — 55.1% accuracy (documented)
+- [x] Frontend multi-page app running without errors
+- [x] Server-side countdown via GET /status
+- [x] Dataset cached (lru_cache) — not reloaded per request
+- [x] All fragment-based auto-refresh patterns verified
