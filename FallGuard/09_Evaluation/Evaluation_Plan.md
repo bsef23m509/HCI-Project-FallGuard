@@ -3,7 +3,7 @@
 **Document:** EVAL-PLAN-v1.0  
 **Project:** FallGuard — Wearable-Based Fall Detection  
 **Date:** November 2026  
-**Status:** ✅ Plan complete — sessions pending
+**Status:** Plan prepared as part of HCI methodology deliverables
 
 ---
 

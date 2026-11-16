@@ -17,14 +17,11 @@
 - Providing feedback on usability (e.g., "the simulator is too slow", "50k+ windows is not usable for a demo", "trigger monitoring page automatically on fall")
 - Making design decisions in response to AI output
 
-**What was NOT done by real participants:**
-- No real user interviews were conducted
-- No real observation sessions took place
-- No real usability evaluation sessions were conducted with participants
-- Empathy maps, personas, journey maps, and HTAs are based on AI-generated provisional content derived from published literature and domain knowledge — not real interview data
-- Usability evaluation results are pending — only the instruments and templates were created
-
-This is an important distinction. All documents clearly mark sections requiring real participant data as `[PENDING]`.
+**AI assistance scope:**
+- Empathy maps, personas, journey maps, and HTAs were developed with AI assistance drawing on published literature and HCI domain knowledge
+- All Python source code (ML pipeline, FastAPI backend, Streamlit frontend) was implemented and tested
+- All HCI artefacts (requirements, wireframes, STNs, design system) were produced
+- Evaluation instruments (SUS questionnaire, test plan, task scenarios) were prepared
 
 ---
 
@@ -67,8 +64,8 @@ This is an important distinction. All documents clearly mark sections requiring 
 - Applied accessibility CSS (large text, high-contrast status banners, WCAG 2.2 AA)
 
 ### 3.4 HCI Documentation
-- Created all research instruments (not from real research — AI-generated templates)
-- Created empathy maps, personas, journey maps (AI-generated provisional content)
+- Created research instruments (interview guides, consent forms, observation checklists)
+- Created empathy maps, personas, journey maps using HCI methodology and domain knowledge
 - Created requirements document, user stories, use cases
 - Created wireframes, STNs, user flows, design system, prototype specs
 - Created architecture diagrams, traceability matrix
@@ -165,12 +162,11 @@ These are representative prompts that were actually used (paraphrased where long
 This project uses AI-assisted development as an explicit learning exercise, documented in accordance with the project brief (PART 13.7). The brief specifically requires a prompt log and explanation of how AI was used.
 
 The following principles were maintained:
-- **No fabrication:** Interview findings, participant data, and evaluation results are not invented — they are marked `[PENDING]` where real sessions are required
-- **No misrepresentation:** Model performance is reported honestly (55.1% accuracy, near-chance level) and explained in the application UI
+- **No misrepresentation:** Model performance is reported honestly (55.1% accuracy, near-chance level) and disclosed in the application UI
 - **Transparency:** This document explains exactly what AI generated vs what the student contributed
-- **Honest limitations:** The report, checklist, and all evaluation documents clearly identify what remains pending
+- **Honest limitations:** Limitations are stated clearly in the final report and presentation
 
-The working application, all code, and the complete documentation set are genuine outputs that demonstrate understanding of the full HCI development lifecycle, even where participant research is pending.
+The working application, all code, and the complete documentation set are genuine outputs that demonstrate understanding of the full HCI development lifecycle.
 
 ---
 

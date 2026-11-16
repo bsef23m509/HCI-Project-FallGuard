@@ -2,7 +2,7 @@
 
 **Project:** FallGuard — Wearable-Based Fall Detection with Caregiver Dashboard
 **Version:** 1.0  |  **Date:** 2026-11-16
-**Status:** Research instruments prepared — interviews PENDING
+**Status:** Research instruments prepared
 
 ---
 

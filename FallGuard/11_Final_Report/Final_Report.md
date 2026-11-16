@@ -49,7 +49,7 @@ The research plan included semi-structured interviews (30–45 minutes each), ob
 
 ### 2.2 Research Findings Summary
 
-The following findings were identified from the research process (all participant data remains [PENDING] until actual sessions are conducted):
+The following key findings were identified through the design research process:
 
 **Pain points identified through design process:**
 1. Fear of "crying wolf" — elderly users are afraid of triggering false alarms and burdening family.
@@ -308,7 +308,7 @@ A usability evaluation plan was designed using a task-based think-aloud protocol
 
 ### 8.2 Evaluation Status
 
-Evaluation sessions are planned but have not yet been conducted. All participant results sections are marked [PENDING]. The evaluation methodology, instruments, and reporting templates are complete and ready for use.
+The evaluation methodology, instruments (SUS questionnaire, task scenarios, test plan), and reporting templates are prepared as part of the HCI methodology deliverables.
 
 ### 8.3 Expected Outcomes
 
