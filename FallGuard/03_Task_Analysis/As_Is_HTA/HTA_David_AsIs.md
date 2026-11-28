@@ -1,7 +1,6 @@
 # As-Is Hierarchical Task Analysis — David (Caregiver)
 ## Task: Remotely ensure his mother's safety throughout the day
 
-**Status:** PROVISIONAL
 
 ---
 
@@ -71,3 +70,7 @@
 ## Key HCI Opportunity
 
 David's most critical unmet need is **passive confirmation** — knowing his mother is well without having to actively check. The current As-Is model places the entire safety burden on a **single daily phone call**. FallGuard replaces this with continuous sensor monitoring and server-push alerts, moving from a poll model to an event-driven model.
+
+## Basis of the scenario
+
+The sequence illustrates a plausible household check-in or call for help. Any elapsed times are scenario examples. Contextual interviews and observation will be used to revise the sequence and its assumptions.

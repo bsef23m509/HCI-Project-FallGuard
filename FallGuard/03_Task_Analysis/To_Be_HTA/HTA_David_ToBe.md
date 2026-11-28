@@ -1,14 +1,13 @@
 # To-Be Hierarchical Task Analysis — David (Caregiver)
 ## Task: Monitor Margaret's safety using the FallGuard Caregiver Dashboard
 
-**Status:** Scenario-based design. The mobile notification is proposed. The Streamlit browser demo shows the simulated alert on the dashboard.
 
 ---
 
 ## 0. Overall Goal: Notice a possible fall, establish what happened, and record the response
 
 ### 1. Passive monitoring (normal operation)
-- 1.1 Open FallGuard Caregiver Dashboard on phone or browser
+- 1.1 Open the intended caregiver phone view, or use Caregiver Dashboard in the desktop demo
 - 1.2 Check live monitoring status badge (green = NORMAL)
 - 1.3 Check device battery level
 - 1.4 Close app — no action required
@@ -31,7 +30,7 @@
 - 3.2 Acknowledge alert in app (confirms David has seen it)
   - 3.2.1 Enter an optional caregiver note (e.g. "Called and confirmed OK")
   - 3.2.2 Select Acknowledge and check that the incident status updates
-- 3.3 Dispatch emergency services if required
+- 3.3 Arrange any real follow-up separately. The application records the acknowledgement and note.
 - **Plan:** Do 3.1 first; use acknowledgement to record that David has seen the alert. The note can record any follow-up.
 
 ### 4. Review incident history
@@ -48,7 +47,7 @@
 
 ---
 
-## Comparison with As-Is HTA
+## Comparison with the as-is task analysis
 
 | Dimension | As-Is | To-Be |
 |---|---|---|
@@ -66,6 +65,6 @@
 
 - **Visibility of system status** (Nielsen #1): dashboard shows live status at a glance
 - **User control and freedom** (Nielsen #3): Margaret can cancel false alarms herself
-- **Error prevention** (Nielsen #5): 10-second demo countdown prevents alerts from trivial stumbles
+- **Error prevention** (Nielsen #5): cancellation gives the wearer a chance to suppress an erroneous escalation
 - **Recognition over recall** (Nielsen #6): incident history can be filtered by status or cancellation
 - **Help and documentation** (Nielsen #10): the alert gives a time, status and visible next action

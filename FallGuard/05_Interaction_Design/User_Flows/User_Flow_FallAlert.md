@@ -1,66 +1,20 @@
-# User Flow — Fall Alert Detection and Response
+# FallGuard — User flows
 
----
+The flows are derived from Margaret’s and David’s to-be task analyses. The watch and phone are design concepts. Streamlit implements the desktop simulation.
 
-## Flow: Potential Fall Detected → Alert Resolved
+## Intended watch and phone
 
-```
-[Sensor window arrives]
-        |
-        v
-[Model predicts probability]
-        |
-   +---------+
-   | p < 0.5 |---YES---> [Normal reading] ---> [Update monitoring screen] ---> END
-   +---------+
-        |
-       NO
-        |
-        v
-[Status: FALL_DETECTED]
-[UI: Red banner "Possible Fall Detected"]
-[Countdown starts: 10 seconds]
-        |
-        v
-[User sees alert screen]
-        |
-   +----+----+
-   |         |
-   v         v
-["I Am Fine"] ["Call for Help"]     [No action — countdown]
-   |               |                       |
-   v               v                       v
-[Cancel alert] [Confirm emergency]    [30s expires]
-[Status: CANCELLED] [Status: CONFIRMED] [Status: EXPIRED]
-[false alarm flag]       |                  |
-   |                     +--------+---------+
-   v                              v
-[Return to             [Status: ALERTED]
- NORMAL screen]        [Caregiver notified - simulated]
-                       [Caregiver dashboard shows alert card]
-                                  |
-                             +----+----+
-                             |         |
-                             v         v
-                      [Caregiver     [5-min timeout]
-                       Acknowledges]      |
-                             |            v
-                      [Status:       [Status:
-                     ACKNOWLEDGED]  NO_RESPONSE]
-                             |            |
-                             +----+--------+
-                                  v
-                         [Incident stored]
-                         [Return to monitoring]
-```
+1. **UF-W1 · Normal:** the wearer sees the watch clock.
+2. **UF-W2 · Possible fall:** the watch vibrates and presents a readable countdown and side-button instruction.
+3. **UF-W3 · Cancel:** if the wearer is okay, one press ends the countdown, returns to the clock and suppresses the phone notification.
+4. **UF-W4 · Escalate:** if the countdown expires, send an incident-specific phone notification. If notifications are disabled, keep the incident visible in the caregiver app when opened.
+5. **UF-W5 · Respond:** the caregiver taps the notification, reads the incident time and status, acknowledges it, and can add a note or review history. Acknowledgement records receipt.
 
----
+## Desktop simulation
 
-## Error Paths
+1. **UF-D1 · Replay:** open Device Simulator and step through the curated sequence. A possible-fall output creates an incident and opens My Monitoring. Ordinary input keeps the demo in normal operation.
+2. **UF-D2 · Countdown:** read the banner and time remaining. Select I’m OK to return to monitoring, select Get Help Now and confirm to activate the alert, or wait for the next status poll after expiry.
+3. **UF-D3 · Caregiver:** open the dashboard, find the active alert, enter an optional note, and select Acknowledge. Review the stored outcome in Incident History by status or cancellation flag.
+4. **UF-D4 · Recover:** a replay during an active countdown is rejected. Invalid replay input produces validation feedback. When the backend is unavailable, the caregiver page shows a service message. Retry after the service is available.
 
-| Error | Trigger | Response |
-|---|---|---|
-| Sensor unavailable | No data received | "Device unavailable" banner |
-| Backend offline | API timeout | "Cannot connect to service" message |
-| Invalid window | NaN/Inf in sensor data | Prediction skipped; logged |
-| Duplicate alert | Alert already active | Suppress second alert; log warning |
+The state-transition network provides the conditions, user feedback and evidence for each branch.

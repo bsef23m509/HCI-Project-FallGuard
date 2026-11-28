@@ -1,7 +1,6 @@
 # As-Is Journey Map — Margaret (Elderly User)
 ## Scenario: Margaret experiences a fall at home
 
-**Status:** PROVISIONAL
 
 ---
 
@@ -44,3 +43,7 @@ Emotion (high = positive, low = negative)
 - Pendant alarms rely on deliberate activation — useless if the user is incapacitated.
 - Privacy concern reduces willingness to wear or use monitoring devices.
 - A 10-second cancellation window would address false-alarm embarrassment.
+
+## Basis of the scenario
+
+The sequence illustrates a plausible household check-in or call for help. Any elapsed times are scenario examples. Contextual interviews and observation will be used to revise the sequence and its assumptions.

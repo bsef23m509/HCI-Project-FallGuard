@@ -6,9 +6,12 @@ Configuration:
   Solver:        lbfgs (supports L2 regularisation, good for dense data)
   Regularisation: L2, C=1.0 (default; conservative, no test-based tuning)
   Max iterations: 2000 (sufficient convergence for ~300K samples, 16 features)
-  Class weight:  balanced (compensates for 2:1 non_fall:fall imbalance)
+  Class weight:  balanced over legacy byte-level targets
   Scaling:       StandardScaler (required for distance-based solvers)
   Random seed:   42
+
+The 2:1 target ratio follows from one-hot rows being flattened into bytes.
+See fall_detection/README.md for the verified archive layout and implications.
 """
 
 import sys

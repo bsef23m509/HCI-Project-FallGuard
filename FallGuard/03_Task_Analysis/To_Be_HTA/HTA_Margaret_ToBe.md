@@ -1,42 +1,15 @@
-# To-Be Hierarchical Task Analysis — Margaret (Elderly User)
-## Task: Respond to a potential fall detected by FallGuard
+# FallGuard — Margaret’s to-be task analysis
 
----
+## Goal
 
-## 0. Overall Goal: Cancel false alarm OR confirm emergency with minimal steps
+Maintain independence and respond to a possible-fall alert when safe to do so. The watch describes the intended everyday interaction. The browser provides a staged demonstration.
 
-### 1. See fall detected notification on monitoring screen
-- 1.1 Notice large red "Possible Fall Detected" banner
-- 1.2 Read 10-second demo countdown on screen
-- **System:** Screen transitions automatically on detection; no user initiation needed.
-
-### 2. Decide action
-- 2.1 Assess own condition
-- 2.2 Decide: false alarm (I am fine) OR genuine emergency
-- **Plan:** If false alarm → 3. If emergency → 4. If cannot decide → countdown expires → 5.
-
-### 3. Cancel false alarm (I am fine)
-- 3.1 Tap the large "✅ I Am Fine" button
-- 3.2 See confirmation that alert was cancelled
-- **End:** No further action required.
-
-### 4. Confirm emergency (Call for Help)
-- 4.1 Tap the large "🚨 Call for Help" button
-- 4.2 See confirmation that carer has been notified (simulated)
-- **End:** Await caregiver response.
-
-### 5. Countdown expires without user action
-- 5.1 System automatically sends alert to carer
-- 5.2 Screen shows "🚨 Alert Sent"
-- **End:** Carer receives notification.
-
----
-
-## Improvement Summary
-
-| As-Is Step | To-Be Equivalent | Effort Reduction |
+| Task | Intended watch workflow | Desktop simulation |
 |---|---|---|
-| Locate phone, crawl to it | None required (auto detection) | Eliminated |
-| Search for pendant, press button | Tap single on-screen button | 4 steps → 1 step |
-| Shout for help; wait | Countdown auto-send | Eliminated |
-| Wait 30+ min for family to call | Alert appears after the 10-second demo countdown | Illustrative scenario |
+| HTA-M-1: check normal state | Glance at the clock during ordinary activity. | Open My Monitoring and identify the current state and simulated battery. |
+| HTA-M-2.1: notice and interpret | Feel the vibration and read “Possible fall” and the time remaining. | Read the possible-fall banner and visible countdown after a replay event. |
+| HTA-M-2.2: cancel a mistake | Press the single raised side button once and look for the clock to return. | Select “I’m OK” and see monitoring return to normal. The cancelled incident remains in history. |
+| HTA-M-2.3: confirm in the browser | The watch concept uses one cancellation control and automatic escalation. | Select Get Help Now, then confirm. The incident becomes ALERTED. |
+| HTA-M-2.4: take no action | On expiry, the proposed system sends the phone notification for this incident. | On the next status poll after 10 seconds, the active alert appears in the desktop app. |
+
+Plan: perform task 1 when checking the system. An abnormal cue initiates task 2.1. Use one of tasks 2.2 through 2.4. The elapsed time in the browser is a demo setting. The watch interval will be selected after evaluating reach, force, vibration recognition and response time.

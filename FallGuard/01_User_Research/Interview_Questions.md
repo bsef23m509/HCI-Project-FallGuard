@@ -6,7 +6,7 @@
 
 Explain the design purpose, obtain consent and offer the option to skip questions or stop. Begin with recent experiences and current practices. Use neutral prompts such as “What happened next?” and “Can you give an example?” Give people time to answer and use their words in the notes. Introduce the prototype only after discussing current behaviour. Use staged scenarios and ask participants to describe past events only if they are comfortable.
 
-## Older adult
+## Older adult watch wearer
 
 | PACT focus | Interview question | Optional follow-up |
 |---|---|---|
@@ -28,4 +28,4 @@ Explain the design purpose, obtain consent and offer the option to skip question
 | Status and feedback | If you marked an alert as received, what would you expect to change? | How would you check what happened later? |
 | Privacy | What information would you need to act on an alert? | What information could be left out? |
 
-Record anonymised observations, supporting examples and open design questions. Use task success, time, errors and assistance in the separate usability session. Interview responses describe context and expectations.
+Record anonymised observations, supporting examples and open design questions. Seek variation in dexterity, vision, device experience, proximity and caregiving responsibility. Ask about the phone notification after discussing how people notice and respond to real messages. Use task success, time, errors and assistance in the separate usability session. Interview responses describe context and expectations.

@@ -1,7 +1,6 @@
 # FallGuard — Software Requirements Specification
 
-**Version:** 1.0  |  **Date:** 2026-11-16
-**Status:** HCI prototype scope
+**Edition:** 28 November 2026
 
 ---
 
@@ -67,12 +66,14 @@ classifier to demonstrate a wearable-to-dashboard monitoring flow.
 | NFR-08 | Reproducible demo | Keep the replay inputs and trigger artifact stable for demonstrations |
 | NFR-09 | Transparent simulation scope | Explain which device behaviour is simulated and the limits of the demo classifier |
 | NFR-10 | Separate evaluation methods | Record functional checks and design inspection separately from participant evidence |
+| NFR-11 | Observable alert timing | Record incident creation, escalation, transport receipt and screen opening separately. Report desktop polling and future phone delivery latency separately. |
+| NFR-12 | Private mobile notification content | Keep the lock-screen message generic and show incident details only in the authorised caregiver view. |
 
 ---
 
 ## 5. MoSCoW prioritisation
 
-The functional requirements specify Must, Should and Could priorities. Mobile push is a core requirement for the intended caregiver experience. Live delivery, physical hardware, and model validation are outside the scope of the local browser demo.
+Must, Should and Could priorities apply to the stated implementation or design context. A local Must is a core browser requirement. A mobile Must is a core requirement for the intended phone workflow. Mobile push is a core requirement for the intended caregiver experience. Live delivery, physical hardware, and model validation are outside the scope of the local browser demo.
 
 ---
 
@@ -109,3 +110,23 @@ The [User Stories](User_Stories.md) document records scenarios for Margaret and 
 The watch concept has two screens: a normal time display and a possible-fall alert. The watch vibrates at alert onset and displays a 10-second demo countdown. A single physical side-button press during the countdown cancels the alert and returns the wearer to the clock. When the timer expires, the intended mobile flow sends the caregiver a phone notification. Tapping it opens the incident in the mobile caregiver view, which places the active alert and acknowledgement before device status and recent incidents.
 
 Watch acceptance checks cover readable alert text and countdown, vibration represented as an onset cue, a single side-button press during the countdown, and a visible return to the clock. Inspect the visible cues and actions in the static Figma storyboard. The Streamlit demo supports functional checks for cancellation, expiry and acknowledgement. Clickable Figma transitions are pending. The FR-20 delivery and notification-tap checks require a later mobile implementation.
+
+## Use-case coverage
+
+| Use case | Story | Evidence or planned check |
+|---|---|---|
+| UC-01 | US-01, US-08, US-15, US-16 | DC-01 and DC-02 |
+| UC-02 | US-16 | DC-02 |
+| UC-03 | US-22 | DC-03 |
+| UC-04 | US-22 | DC-03 |
+| UC-05 | US-02, US-22 | DC-03 |
+| UC-06 | US-03 | DC-04 |
+| UC-07 | US-03 | DC-05 and DC-14 |
+| UC-08 | US-04, US-07 | DC-11 and planned D-W3 participant task |
+| UC-09 | US-09 | DC-06 |
+| UC-10 | US-10, US-11, US-12 | DC-07 |
+| UC-11 | US-17 | DC-06 and DC-14 |
+| UC-12 | US-13, US-14 | DC-08, DC-10 and DC-13 |
+| UC-13 | US-23 | DC-09 |
+| UC-14 | US-18, US-19 | DC-04, DC-12 and DC-15 |
+| UC-15 | US-21 | MN-01 to MN-03, planned |

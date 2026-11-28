@@ -20,7 +20,7 @@ Please respond based on your experience using the application today.
 **Date:** _______________  
 **Interface tested:** _______________
 
-**Role:** ☐ Elderly user  ☐ Family caregiver
+**Role:** ☐ Older adult watch wearer  ☐ Family caregiver
 
 ---
 
@@ -70,22 +70,9 @@ Record the interface tested above the table. Use the same statements for both ro
 
 ---
 
-## SUS Score Interpretation
+## Interpreting scores
 
-| SUS Score | Adjective Grade | Acceptability |
-|---|---|---|
-| 90–100 | Best imaginable | Acceptable |
-| 80–89 | Excellent | Acceptable |
-| 68–79 | Good | Acceptable |
-| 51–67 | OK / Fair | Marginal |
-| 25–50 | Poor | Not acceptable |
-| 0–24 | Worst imaginable | Not acceptable |
-
-*Source: Bangor et al. (2008). An Empirical Evaluation of the System Usability Scale.*
-
-**Target for FallGuard:** A mean SUS of 68 is a planned comparison point. Report scores separately when participants evaluate different interfaces.
-
----
+Report the 0–100 value as a SUS score. Summarise responses and variability separately for each tested interface, and pair the scores with observed task outcomes. A score is not a percentage of tasks completed.
 
 ## Post-SUS Open Questions
 

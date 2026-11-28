@@ -1,7 +1,8 @@
 # Empathy Map — Elderly User (Margaret, 74)
 
-**Status:** PROVISIONAL — based on domain research and published HCI literature.
 Actual quotes will be added after interviews. Connect findings to participant IDs when available.
+
+These statements describe the design scenario. They are illustrative persona material.
 
 ---
 

@@ -1,94 +1,35 @@
-# FallGuard — User Research Plan
+# FallGuard — User research plan
 
-**Project:** FallGuard — Wearable-Based Fall Detection with Caregiver Dashboard
-**Version:** 1.0  |  **Date:** 2026-11-16
-**Status:** Research instruments prepared
+**Edition:** 28 November 2026
 
----
+## Purpose and questions
 
-## 1. Research Objectives
+Use Benyon’s PACT framework to study how people seek help and respond to a possible fall in daily life. Ask where they keep their phone or wear a watch, what makes an unexpected alert noticeable, how a false alarm is corrected, and what information a family responder needs to decide what to do. Explore how vision, dexterity, device familiarity, distance, interruption and shared care affect those tasks.
 
-1. Understand the safety concerns of elderly people living independently.
-2. Identify how family caregivers currently monitor elderly relatives and what limitations they face.
-3. Discover pain points, false-alarm concerns, and communication preferences.
-4. Determine accessibility and technology familiarity levels for both groups.
-5. Establish design requirements for a fall-detection interface and caregiver dashboard.
+## Participants and methods
 
----
+| Group | Recruitment target | Include variation in |
+|---|---:|---|
+| Older adults who could wear a watch or use a phone-based alert | 4–5 | Vision, dexterity, device familiarity and living arrangements |
+| Adult family caregivers | 4–5 | Remote versus co-resident care, work interruptions and shared responsibilities |
 
-## 2. Research Questions
+Interview or survey **8–10 target users** in total. Start with contextual interviews about past behaviour and use comparable survey questions where an interview is impractical. Observe current practices with consent, for example where people keep a phone, how a check-in works, or how a person recognises an existing notification. Ask participants to describe safe past experiences. Demonstrate staged interface events while seated. Use the interview guide, consent form and observation checklist in this folder.
 
-**RQ1:** What are the primary fears and safety concerns of elderly people living alone?
-**RQ2:** How do caregivers currently monitor or stay informed about their elderly relatives' wellbeing?
-**RQ3:** What would constitute a trustworthy and non-intrusive fall-detection system?
-**RQ4:** What are acceptable response times and notification methods for caregivers?
-**RQ5:** What accessibility needs must the elderly user interface address?
-**RQ6:** How important is privacy to elderly users when monitoring is involved?
+## From research to design
 
----
+1. Code anonymised interview, survey and observation notes under what people say, think, do and feel. Record assumptions and individual exceptions separately.
+2. Use the resulting empathy maps to refine two or three primary personas, then map their as-is journeys and break down the tasks and workarounds with HTA.
+3. Revisit the problem statement, requirements and to-be models. Review low-fidelity flows with representative users before revising the high-fidelity prototype.
 
-## 3. Participant Profiles
+The current empathy maps, personas, journey maps and task analyses are scenario-based design artefacts. The study will test their assumptions.
 
-### Group A — Elderly Users (or representatives)
-- Target: 4–5 participants
-- Age: 65 or older
-- Living situation: independently or semi-independently
-- Technology familiarity: mixed (low to moderate)
+## Timeline and safeguards
 
-### Group B — Family Caregivers
-- Target: 4–5 participants
-- Role: adult child, spouse, or close relative responsible for monitoring
-- Technology familiarity: moderate to high
-
-**Participant IDs:** P01–P05 (Elderly), P06–P10 (Caregiver)
-
----
-
-## 4. Methods
-
-| Method | Participants | Duration |
-|---|---|---|
-| Semi-structured interview | All (10) | 30–45 min each |
-| Contextual observation | Optional (2–3) | 20 min each |
-| Think-aloud on paper prototype | 4–6 | 30 min |
-
----
-
-## 5. Ethical Considerations
-
-- Informed consent required from all participants.
-- Participants may withdraw at any time without consequences.
-- No falls will be simulated or participants asked to perform unsafe activities.
-- Data anonymised; participant IDs used in all notes.
-- Recordings only with explicit consent.
-
----
-
-## 6. Schedule (Provisional)
-
-| Activity | Timeline |
+| Stage | Sequence relative to approval and access |
 |---|---|
-| Prepare research instruments | Week 1 |
-| Recruit participants | Week 2–3 |
-| Conduct interviews | Week 3–4 |
-| Transcribe and analyse | Week 5 |
-| Create empathy maps & personas | Week 5–6 |
+| Preparation | Confirm recruitment routes, consent and data handling with the course supervisor. Pilot the prompts. |
+| Discovery | Recruit 8–10 participants and schedule interviews, surveys and observations. Record the actual dates in session notes. |
+| Synthesis | Review themes, refine personas and as-is artefacts, and trace changes back to anonymised evidence. |
+| Design review | Walk through the low-fidelity watch, phone and desktop ideas, then refine the prototype for usability testing. |
 
----
-
-## 7. Output Artefacts
-
-- Participant Consent Forms
-- Interview Notes (anonymised)
-- Empathy Maps (02_HCI_Analysis/)
-- Personas (02_HCI_Analysis/Personas/)
-- As-Is Journey Maps (02_HCI_Analysis/As_Is_Journey_Maps/)
-- Research Findings Report
-
-> **Note:** Interview findings, personas, and journey maps are marked PROVISIONAL
-> until actual interviews are completed. Provisional artefacts are based on
-> domain knowledge and published HCI literature on fall detection UX.
-
-## Method and analysis
-
-Benyon’s PACT framework structures the interview prompts around people, activities, contexts and technologies. Interview participants would describe their current practices before seeing the prototype. Analyse future responses through recurring themes and retain exceptions. The separate expert inspection and planned user participation follow the evaluation distinction in Dix et al. (2004, chapter 9).
+Participation is voluntary. Record only consented, pseudonymised material, and follow the approved storage and retention plan. No participant performs a fall, risky movement or emergency action.

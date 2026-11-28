@@ -1,7 +1,6 @@
 # As-Is Journey Map — David (Caregiver)
 ## Scenario: David discovers his mother may have had a fall
 
-**Status:** PROVISIONAL — based on secondary research and caregiver literature; interviews not yet conducted.
 
 ---
 
@@ -45,3 +44,7 @@ Emotion (high = positive, low = negative)
 - He has no objective data to support care decisions; everything is anecdotal.
 - A passive, automatic system would remove the need for a rigid call schedule and reduce David's cognitive load significantly.
 - David needs **caregiver confirmation feedback** — knowing his mother is OK is as important as being alerted when she is not.
+
+## Basis of the scenario
+
+The sequence illustrates a plausible household check-in or call for help. Any elapsed times are scenario examples. Contextual interviews and observation will be used to revise the sequence and its assumptions.

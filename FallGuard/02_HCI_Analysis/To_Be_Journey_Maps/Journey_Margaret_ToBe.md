@@ -1,51 +1,13 @@
-# To-Be Journey Map — Margaret (Elderly User)
-## Scenario: Margaret experiences a fall while wearing FallGuard
+# FallGuard — Margaret’s to-be journey
 
-**Status:** PROVISIONAL
+Margaret lives independently, uses familiar phone messaging, and may have stiff hands when an alert interrupts her routine. The comparison scenarios include an active wearer outdoors and a wearer who needs more time or support.
 
----
+| Stage | Intended watch and phone workflow | Desktop simulation | Experience and design response |
+|---|---|---|---|
+| Everyday activity | Watch presents a readable clock during normal activity. | My Monitoring shows that the demo is active and gives simulated battery information. | Low effort. Make status readable at a glance. |
+| Possible fall | The watch vibrates and displays a countdown with “Possible fall.” | Replay stages an incident and the Monitoring page shows the countdown. | Interruption and uncertainty. Provide a clear explanation and enough space for the remaining time. |
+| False alarm | Margaret presses the raised side button once. The clock returns and phone notification is suppressed. | “I’m OK” cancels the staged incident. Monitoring returns to normal and history records cancellation. | Regained control. Show that the action took effect. |
+| Alert needs attention | If Margaret takes no action, expiry triggers the intended caregiver phone notification. | The first status poll after the 10-second timer exposes the active in-app alert. Get Help Now is a separate desktop path with confirmation. | The next step happens automatically in the intended device. Preserve a visible state in the demo. |
+| Follow-up | The caregiver can open and acknowledge the relevant incident or contact Margaret separately. | The caregiver reviews the dashboard and records acknowledgement with an optional note. | Clear handoff. Acknowledgement records receipt of the alert. |
 
-## Journey Stages
-
-| Stage | 1. Normal day | 2. Fall occurs | 3. Alert countdown begins | 4a. Margaret cancels (false alarm) | 4b. Alert escalates | 5. Help arrives |
-|---|---|---|---|---|---|---|
-| **Action** | Margaret wears wristband; FallGuard monitors passively | Unusual motion detected by wristband | Watch vibrates and shows a possible-fall alert with a 10-second demo countdown | Margaret presses the physical side button if she is OK | If Margaret takes no action, the timer expires and the caregiver alert appears in the phone concept | David calls or arrives; Margaret feels safe |
-| **Goal** | Live independently with peace of mind | — | Understand what has happened; decide to cancel or confirm | Signal that she is fine; return to normal monitoring | Get help without having to do anything further | Feel secure and not embarrassed |
-| **Thoughts** | "I don't have to do anything special — it just watches." | — | "Oh — it noticed I tripped. I'm actually fine." | "Good — it let me tell it I was okay." | "I can't reach the screen. But help will come anyway." | "It worked without me having to crawl to the phone." |
-| **Emotions** | Reassured, independent | Startled | Calm — sees the countdown, not panicked | Relieved, in control | Resigned but reassured | Grateful, dignity intact |
-| **Pain Points** | Mild concern about privacy / wearing device | — | 10 seconds may feel short if disoriented | Fine-motor issues with small buttons | — | David may still take time to arrive |
-| **Design responses** | Discreet wristband; no camera | No visible action needed from user | Very large text, high-contrast colour, audio cue (future) | "I'm OK" button is half the screen, minimum 56 px height | Auto-escalation requires no user action — passive safety net | Incident log lets David know when help was sent |
-| **Opportunities fulfilled** | Passive monitoring removes need to remember to check in | Automatic detection removes need to press a button while injured | Countdown + cancel prevents embarrassment of false alarms | User retains control; reduces learned helplessness | Guarantees help even if user cannot act | Closes the safety loop without dependence on a pendant |
-
----
-
-## Emotional Curve
-
-```
-Emotion (high = positive, low = negative)
-
-  +3  |  Reassured
-  +2  |
-  +1  |
-   0  |          Startled    Cancel path:
-  -1  |                      Calm
-  +2  |                            Relieved
-  +3  |                                        — returns to reassured
-                             Escalate path:
-  -1  |                      Calm concern
-  +1  |                                        Relieved, grateful
-       Stage:  1       2          3          4a/4b              5
-```
-
----
-
-## Key Improvements Over As-Is
-
-| Pain point (As-Is) | FallGuard solution |
-|---|---|
-| Cannot call for help while on the floor | No action needed — alert auto-sends |
-| Pendant not worn (embarrassment) | Wristband worn 24/7; discreet |
-| 30-minute+ detection delay | < 60-second automatic detection |
-| No way to cancel false alarm | One physical cancellation button during the demo countdown |
-| Helplessness and loss of dignity | User agency restored via "I'm OK" button |
-| David's anxiety causes excessive check-ins | Passive monitoring removes check-in dependency |
+The watch-to-phone sequence is an intended scenario represented by a four-state storyboard and a notification specification. The desktop sequence supplies the functional demonstration. A hardware study will inform the watch countdown, button reach and vibration cue.

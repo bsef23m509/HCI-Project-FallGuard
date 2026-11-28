@@ -1,7 +1,6 @@
 # As-Is Hierarchical Task Analysis — Margaret (Elderly User)
 ## Task: Seek assistance after a suspected fall
 
-**Status:** PROVISIONAL
 
 ---
 
@@ -58,3 +57,7 @@
 In the FallGuard to-be design, step 3 is replaced by automatic detection.
 The user only needs to cancel a false alarm or confirm an emergency.
 The manual search for help (3.1–3.3) is eliminated for detected falls.
+
+## Basis of the scenario
+
+The sequence illustrates a plausible household check-in or call for help. Any elapsed times are scenario examples. Contextual interviews and observation will be used to revise the sequence and its assumptions.

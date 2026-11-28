@@ -1,178 +1,33 @@
-﻿# FallGuard — AI Usage and Prompts Documentation
+# FallGuard — AI usage and prompt record
 
-**Document:** AI-USAGE-v2.0  
-**Project:** FallGuard — Wearable-Based Fall Detection with Caregiver Dashboard  
-**Date:** November 2025  
-**Required by:** PART 13.7 of the project brief
+**Student:** M. Adil Nadeem · BSEF23M509\
+**Edition:** 28 November 2026
 
----
+## How AI was used
 
-## 1. Overview and Honest Disclosure
+Claude Code and Codex assisted across development and documentation. The student supplied the project brief, decided how the demo should behave, tried the browser flow, directed revisions to the watch and phone design, and selected the separate minimalist presentation. AI assisted with code, interface drafts, design artefacts, testing scripts, document conversion and editing. AI-generated persona and empathy-map statements describe illustrative scenarios.
 
-**This project was developed almost entirely with the assistance of AI (Claude Code, powered by claude-sonnet-4-6 by Anthropic).** The student's role was:
-
-- Providing the project brief and requirements
-- Directing the AI to build specific features
-- Reviewing and testing the working application
-- Providing feedback on usability (e.g., "the simulator is too slow", "50k+ windows is not usable for a demo", "trigger monitoring page automatically on fall")
-- Making design decisions in response to AI output
-
-**AI assistance scope:**
-- Empathy maps, personas, journey maps, and HTAs were developed with AI assistance drawing on published literature and HCI domain knowledge
-- All Python source code (ML pipeline, FastAPI backend, Streamlit frontend) was implemented and tested
-- All HCI artefacts (requirements, wireframes, STNs, design system) were produced
-- Evaluation instruments (SUS questionnaire, test plan, task scenarios) were prepared
-
----
-
-## 2. AI Tool Used
-
-| Attribute | Value |
+| Work | AI assistance and resulting evidence |
 |---|---|
-| Tool | Claude Code (CLI) |
-| Model | claude-sonnet-4-6 (Anthropic) |
-| Interface | Terminal / CLI in Windows |
-| Session type | Multi-turn conversation with context |
-| Files generated | ~51 markdown documents, 2 Jira CSVs, 1 Figma tokens JSON, all Python source code |
+| Initial project | The workspace’s initial_master_prompt.txt supplied the original brief. Claude Code assisted with the local replay workflow, classifier scaffold, FastAPI, Streamlit, SQLite and initial HCI documents. |
+| Scope correction | Codex checked the one-hot file layout and distinguished the source dataset from the legacy demo adapter. It removed the earlier interpretation’s misleading model performance claims. The bundled classifier remains an unvalidated demo trigger. |
+| HCI and interface design | AI helped structure the scenario-based artefacts, variation profiles and traceability, create the static watch and phone storyboard, and document the intended incident-specific push requirement. |
+| Testing and troubleshooting | AI helped run isolated desktop tests, correct the duplicate Streamlit width argument and reproduce the late-cancellation edge case. See the functional test results for the observed evidence. |
+| Submission materials | AI helped write and format the documents, produce the separate minimalist PowerPoint, and align Word, PDF and workbook outputs with the course guideline. |
 
----
+## Prompt record
 
-## 3. What the AI Did
+The complete original development prompt is in [initial_master_prompt.txt](../../initial_master_prompt.txt). The earlier project log recorded requests to inspect the supplied dataset and [sisfall_reference_kaggle.ipynb](../../sisfall_reference_kaggle.ipynb) before assuming preprocessing, build the Logistic Regression demonstration, redesign Streamlit as a multi-page app, reduce the replay sequence for a practical demonstration, navigate to monitoring when an alert is staged and show the caregiver note after acknowledgement. Those earlier requests are summarised here.
 
-### 3.1 Machine Learning Pipeline
-- Inspected the provided Kaggle notebook and SisFall Enhanced dataset
-- Designed the Logistic Regression training pipeline
-- Wrote `data_loader.py`, `preprocessing.py`, `feature_extraction.py`, `train.py`, `inference.py`
-- Selected 16 statistical features from the available 1D pre-processed signal
-- Prepared the Logistic Regression component used for local demo events
-- Exported the pipeline to Joblib + metadata.json
-
-### 3.2 Backend (FastAPI)
-- Designed the full API architecture
-- Wrote all backend code: `main.py`, `routes.py`, `inference_service.py`, `alert_service.py`, `data_service.py`, database models and schema
-- Implemented the alert state machine (DETECTED → COUNTDOWN → ALERTED/CANCELLED/CONFIRMED → ACKNOWLEDGED/NO_RESPONSE)
-- Added server-side 10-second countdown with auto-escalation
-- Added `lru_cache` for dataset loading (prevents reloading 116 MB on every request)
-- Added the `/simulate/demo-windows` endpoint with 30 curated windows
-
-### 3.3 Frontend (Streamlit)
-- Designed and built the multi-page Streamlit application
-- Wrote all frontend code: `app.py`, `monitoring.py`, `caregiver.py`, `history.py`, `simulator.py`, `about.py`, `_api.py`
-- Implemented `@st.fragment(run_every=N)` for live auto-refresh without `while` loops
-- Implemented auto-navigation from simulator to monitoring page on fall detection
-- Fixed two runtime errors (NoneType replace, integer str accessor)
-- Applied accessibility CSS (large text, high-contrast status banners, WCAG 2.2 AA)
-
-### 3.4 HCI Documentation
-- Created research instruments (interview guides, consent forms, observation checklists)
-- Created empathy maps, personas, journey maps using HCI methodology and domain knowledge
-- Created requirements document, user stories, use cases
-- Created wireframes, STNs, user flows, design system, prototype specs
-- Created architecture diagrams, traceability matrix
-- Created all evaluation instruments and templates
-- Wrote the Final Report (~6,000 words)
-- Wrote the User Manual, Submission Checklist, Demo Video Script
-
----
-
-## 4. The Master Prompt
-
-The project was initiated with a comprehensive master prompt (`prompt.txt` in the project root). It contained 17 parts:
-
-1. Role and objective (multidisciplinary team)
-2. Project overview and scenario
-3. User groups (elderly person + family caregiver)
-4. Implementation constraints (simulation, no hardware)
-5. Reference materials and dataset inspection
-6. Dataset labels (binary: fall / non_fall)
-7. Machine Learning: Logistic Regression specification
-8. HCI user research methodology
-9. Requirements engineering
-10. Task models and journey maps
-11. Interaction design (user flows → STNs → wireframes → prototype)
-12. System architecture and application
-13. HCI-to-implementation traceability
-14. Jira and agile development
-15. Evaluation and testing
-16. Final submission documents
-17. Final completion report and submission checklist
-
----
-
-## 5. Example Prompts Used During Development
-
-These are representative prompts that were actually used (paraphrased where long):
-
-**Dataset inspection:**
-> "Read the Kaggle notebook and SisFall Enhanced dataset. Tell me what sensor data is available, what labels exist, and what preprocessing has already been done. Don't assume — inspect the actual binary files."
-
-**ML pipeline:**
-> "Build a Logistic Regression classifier for fall detection using the SisFall Enhanced data. Use the x_train_3, x_val_3, x_test_3 binary files. Extract 16 statistical features. Use StandardScaler + LogisticRegression with class_weight=balanced. Report actual metrics."
-
-**Frontend redesign:**
-> "Redesign the frontend as a proper multi-page Streamlit app using st.navigation with app_pages/ folder. Three distinct interfaces: elderly monitoring (large accessible UI, server-side countdown), caregiver dashboard (live KPIs, acknowledgement), device simulator (test-set replay). No while loops or time.sleep + st.rerun patterns."
-
-**Usability fix — slider:**
-> "The frontend is running on http://localhost:8501. It is not going how I want it to. Firstly there are 50k+ in val dataset so reduce the steps and the solution is not usable."
-
-**Speed + auto-navigation fix:**
-> "First of all, I don't like that it's very slow and I want it to trigger to my monitoring page automatically if fall detected in simulation."
-
-**Ground truth removal:**
-> "Don't show ground truth anywhere other than Device Simulator as it is showing real world environment. Also reduce auto help sending time to tell false alarm to 10 sec to showcase better in demo. Also show note written by caregiver when acknowledging."
-
-**Documentation generation:**
-> "Read the prompt.txt and complete all the documents and deliverables and everything that you still haven't done."
-
-**Debugging (NoneType error):**
-> "Errors in frontend: AttributeError: 'NoneType' object has no attribute 'replace' in monitoring.py line 164 / AttributeError: Can only use .str accessor with string values, not integer in simulator.py line 106"
-
----
-
-## 6. What the Student Reviewed and Modified
-
-| Activity | Student action |
+| Later request | Work it directed |
 |---|---|
-| Running the application | Student tested the working prototype in browser |
-| Identifying usability issues | "Too slow", "50k windows unusable", "no auto-navigate" — real usability feedback |
-| Design direction | Chose to remove ground truth from non-simulator pages |
-| Countdown duration | Requested 10 seconds (down from 30) for demo |
-| Caregiver note visibility | Requested note to show when caregiver acknowledges |
-| AI usage | Directed the AI throughout; reviewed output at key milestones |
+| “for watch as we making for elderly so we should make interface better suited for them” | Larger watch countdown, clear one-button cancellation and observable state feedback. |
+| “for personas, teacher said don't use typical like caregiver, elderly, explian the further variations in them too” | Two detailed personas and comparison scenarios for ability, device familiarity and caregiving arrangements. |
+| “mobile notifications and alerts will still be a crucial part” | FR-20 as a core intended mobile requirement. Specify cancellation suppression and opening the relevant incident. |
+| “frontend not working...” with a traceback identifying a repeated width argument | Fix and verify rendering of the caregiver table and the local alert flow. |
+| “make separate covering everything of the project and make it minimilistic” | Create a separate deck with the working demo, design concepts, evidence and source notes. |
+| “review all and fix content inconsistencies” and “cover both real scenario (watch and mobile) and desktop simulation” | Reconcile research, design, architecture, test results, final documents and traceability against the supplied lifecycle. |
 
----
+## Evidence boundaries
 
-## 7. Files Created by AI vs Existing Resources
-
-| Source | Files |
-|---|---|
-| Provided by instructor | `notebook1461b12b5c.ipynb` (Kaggle notebook), SisFall Enhanced dataset binary files |
-| Generated by AI (code) | All `.py` files in `fall_detection/src/`, `backend/`, `frontend/` |
-| Generated by AI (models) | `fall_detection/models/fall_detection_pipeline.joblib`, `metadata.json` |
-| Generated by AI (documents) | All `.md` files in `01_User_Research/` through `12_Submission/` |
-| Generated by AI (data) | `figma_tokens.json`, `jira_epics.csv`, `jira_issues_import.csv` |
-| Human-verified | Model evaluation metrics (ran `train.py`; actual numbers confirmed) |
-| Human-verified | Application works end-to-end (tested in browser) |
-| Pending human input | Real participant interviews, observation sessions, usability evaluation |
-
----
-
-## 8. Academic Integrity Statement
-
-This project uses AI-assisted development as an explicit learning exercise, documented in accordance with the project brief (PART 13.7). The brief specifically requires a prompt log and explanation of how AI was used.
-
-The following principles were maintained:
-- **Project scope:** The application explains that the classifier is used to drive the interaction demo
-- **Transparency:** This document explains exactly what AI generated vs what the student contributed
-- **Honest limitations:** Limitations are stated clearly in the final report and presentation
-
-The working application, all code, and the complete documentation set are genuine outputs that demonstrate understanding of the full HCI development lifecycle.
-
----
-
-*AI Usage documented by: M. Adil Nadeem (BSEF23M509)*  
-*Date: November 2025*
-
-## Final revision
-
-The final revision used AI to help align the browser demo, HCI documents and submission artefacts with the simulation scope, and to prepare watch and mobile interface concepts. The design artefacts use illustrative scenarios and the questionnaires are prospective instruments.
+The functional results come from executed local tests. The heuristic findings are an inspection of the design and demo. Participant interviews, observations, SUS outcomes, real detection performance and live notification latency have not been produced. The Figma storyboard is static, and the proposed watch hardware and mobile delivery are future implementation. The demo video is deferred.

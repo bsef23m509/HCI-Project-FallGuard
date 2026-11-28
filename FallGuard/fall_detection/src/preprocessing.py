@@ -1,6 +1,7 @@
 """
 FallGuard - Preprocessing Module
-Prepares SisFall Enhanced windows for Logistic Regression feature extraction.
+Prepares the legacy demo segments for Logistic Regression feature extraction.
+See fall_detection/README.md for the source-record and label alignment.
 """
 
 import numpy as np
@@ -12,8 +13,7 @@ from data_loader import load_dataset, CLASS_MAP, WINDOW_SIZE
 
 def prepare_splits(data_dir: str | Path) -> dict:
     """
-    Load all splits and return ready-to-use numpy arrays.
-    No additional segmentation is applied; data is already windowed.
+    Load the legacy segments and convert arrays to the demo feature dtypes.
     """
     data = load_dataset(data_dir)
 
@@ -39,8 +39,8 @@ def prepare_splits(data_dir: str | Path) -> dict:
 
 def merge_train_val(splits: dict) -> Tuple[np.ndarray, np.ndarray]:
     """
-    Combine train and val splits for final model training.
-    Validation set is derived from train; test set remains held-out.
+    Combine the archive train and validation inputs for the demo fit.
+    This helper excludes the archive test inputs.
     """
     X = np.vstack([splits["X_train"], splits["X_val"]])
     y = np.concatenate([splits["y_train"], splits["y_val"]])

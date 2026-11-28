@@ -100,7 +100,7 @@ The project must be described honestly as a simulation-based academic prototype,
 The project workspace contains:
 
 1. Kaggle notebook:
-   `notebook1461b12b5c.ipynb`
+   `sisfall_reference_kaggle.ipynb`
 
 2. SisFall Enhanced dataset:
    The dataset associated with the provided Kaggle notebook.

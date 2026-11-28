@@ -1,7 +1,8 @@
 # Empathy Map — Caregiver (David, 48)
 
-**Status:** PROVISIONAL — based on domain research and published HCI literature.
 Actual quotes will be added after interviews.
+
+These statements describe the design scenario. They are illustrative persona material.
 
 ---
 

@@ -1,10 +1,10 @@
 """
-FallGuard - Data Loader
-Loads the SisFall Enhanced pre-segmented binary dataset.
+FallGuard - Legacy Demo Data Loader
 
-Dataset discovery: The dataset is binary numpy arrays (float32 for X, uint8 for y).
-The existing demo consumes 512-value segments and legacy per-byte trigger codes.
-See docs/dataset_inspection.md for the one-hot label layout used by the archive.
+Pairs 512-value input segments with individual label bytes for demo replay.
+The source has three-byte one-hot rows and 1,536 input values per record.
+Flattening the labels makes two zero targets and one positive target per record,
+regardless of the source class. See fall_detection/README.md for details.
 """
 
 import numpy as np
@@ -22,13 +22,13 @@ CLASS_NAMES = ["non_fall", "fall"]
 
 def load_dataset(data_dir: str | Path) -> dict:
     """
-    Load all splits from the SisFall Enhanced binary files.
+    Load the legacy demo representation of all three archive splits.
 
     Args:
         data_dir: Path to the 'Three Classes' directory.
 
     Returns:
-        dict with keys X_train, X_val, X_test, y_train, y_val, y_test, class_weights.
+        Input arrays, per-byte targets, source weights and demo class metadata.
     """
     data_dir = Path(data_dir)
     if not data_dir.exists():

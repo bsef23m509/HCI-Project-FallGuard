@@ -1,75 +1,32 @@
-# State Transition Network — FallGuard Alert Flow
+# FallGuard — State transition network
 
----
+The network formalises the user flows before wireframing. Desktop interface states and stored incident states are distinguished to make testing precise.
 
-## States
+## Desktop simulation
 
-| State ID | Name | Description |
-|---|---|---|
-| S0 | MONITORING | Normal monitoring — no alert active |
-| S1 | FALL_DETECTED | Model prediction above threshold; awaiting user response |
-| S2 | COUNTDOWN | 10-second demo countdown running |
-| S3 | CANCELLED | User cancelled; false alarm confirmed |
-| S4 | CONFIRMED | User confirmed emergency |
-| S5 | EXPIRED | Countdown reached zero without user action |
-| S6 | ALERTED | Caregiver notification sent (simulated) |
-| S7 | ACKNOWLEDGED | Caregiver acknowledged the alert |
-| S8 | NO_RESPONSE | Caregiver timeout with no acknowledgement |
-| S9 | SENSOR_FAIL | Device or connectivity failure |
+| From | Trigger or guard | To | Feedback and persistence |
+|---|---|---|---|
+| Normal | Replay input crosses the existing demo threshold | Countdown | Banner and time remaining appear. Stored incident is DETECTED. |
+| Countdown | I’m OK is selected while the incident can be cancelled | Normal / Cancelled | The wearer returns to normal. History records CANCELLED. |
+| Countdown | Get Help Now is selected | Confirmation | The wearer is asked to confirm a simulated emergency. |
+| Confirmation | Back or dismiss | Countdown | The pending action closes and the countdown continues. |
+| Confirmation | Confirm emergency | Alerted | API records confirmation time and sets incident to ALERTED. |
+| Countdown | A status poll occurs after 10 seconds | Alerted | The caregiver sees a simulated in-app alert. |
+| Alerted | Caregiver selects Acknowledge with an optional note | Acknowledged | History records ACKNOWLEDGED and the note. |
+| Countdown | Replay is attempted while countdown is active | Countdown | API responds with HTTP 409 and refuses the new replay. |
+| Any | Invalid replay input or service unavailable | Current incident retained | Return validation or offline feedback before retrying. |
 
----
+A direct cancellation arriving after expiry but before the first expiry poll can currently be accepted. Treat this as a desktop timing limitation. A reliable implementation must enforce the deadline when handling cancellation and process escalation independently of screen polling. No caregiver-response timeout is wired into the demo.
 
-## Transitions
+## Intended watch and phone
 
-| From | Trigger | Condition | To | Feedback |
-|---|---|---|---|---|
-| S0 | New sensor window classified | probability ≥ 0.5 | S1 | Screen turns red; "Possible Fall Detected" banner |
-| S0 | New sensor window classified | probability < 0.5 | S0 | Screen stays normal; reading recorded |
-| S1 | Countdown starts automatically | — | S2 | Timer appears; "I Am Fine" and "Call for Help" visible |
-| S2 | User taps "I Am Fine" | In S2 or S1 | S3 | "Alert cancelled" confirmation |
-| S2 | User taps "Call for Help" | In S2 or S1 | S4 | "Alert sent to carer" confirmation |
-| S2 | 10 seconds elapse | No user action | S5 | Screen shows "No response — alert sent" |
-| S3 | — | — | S0 | Return to normal monitoring |
-| S4 | — | — | S6 | Caregiver dashboard shows new alert |
-| S5 | — | — | S6 | Caregiver dashboard shows new alert |
-| S6 | Caregiver taps Acknowledge | — | S7 | Incident marked ACKNOWLEDGED |
-| S6 | 5-minute caregiver timeout | No caregiver action | S8 | Incident marked NO_RESPONSE |
-| S7 | — | — | S0 | Incident stored; monitoring resumes |
-| S8 | — | — | S0 | Incident stored with NO_RESPONSE status |
-| S0 | Sensor data missing/invalid | Error detected | S9 | "Device unavailable" banner |
-| S9 | Connection restored | — | S0 | "Device reconnected" notification |
+| From | Event | To | Feedback and delivery |
+|---|---|---|---|
+| Clock | Sensor workflow flags a possible fall | Watch countdown | Vibration and a high-contrast status and timer draw attention. |
+| Watch countdown | One press of the physical side button before expiry | Clock / Cancelled | Clock returns and mobile push is suppressed. |
+| Watch countdown | The interval expires | Active caregiver incident | The intended phone notification can arrive with the caregiver view closed. |
+| Notification | The caregiver taps it | Relevant active incident | The phone opens the matching incident. |
+| Active incident | Acknowledge | Acknowledged | Show receipt and preserve the history entry. |
+| Active incident | Notification is disabled or unavailable | Active incident | The caregiver can still find it when opening the phone view. |
 
----
-
-## Mermaid Diagram
-
-```mermaid
-stateDiagram-v2
-    [*] --> S0: App start
-
-    S0 --> S1: Fall probability ≥ 0.5
-    S0 --> S9: Sensor failure
-
-    S1 --> S2: Countdown auto-starts
-    S2 --> S3: User: "I Am Fine"
-    S2 --> S4: User: "Call for Help"
-    S2 --> S5: 30s timeout
-
-    S3 --> S0: False alarm cleared
-    S4 --> S6: Alert sent
-    S5 --> S6: Alert auto-sent
-
-    S6 --> S7: Caregiver acknowledges
-    S6 --> S8: 5-min timeout
-
-    S7 --> S0: Incident stored
-    S8 --> S0: Incident stored (NO_RESPONSE)
-
-    S9 --> S0: Sensor restored
-```
-
----
-
-## Database States (Incident.status)
-
-DETECTED → COUNTDOWN → CANCELLED | CONFIRMED → ALERTED → ACKNOWLEDGED | NO_RESPONSE
+The Figma file shows the four device states as a static storyboard. The notification is specified in the design. Clickable transitions, delivery and physical timing belong to the next design and implementation steps.

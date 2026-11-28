@@ -13,7 +13,7 @@ These concept frames show the intended devices. The local Streamlit app demonstr
 
 The large time display is the main element in the normal state. In the alert, a high-contrast countdown and plain-language message explain what is happening. Vibration helps the wearer notice the change. A persistent “I’m OK” instruction points to the raised side button, which can be located by touch and pressed once. Returning to the clock confirms cancellation.
 
-The screen drawing shows the initial countdown value for the ten-second demo. Evaluate real button reach, force, legibility in glare, and response time with wearers who have varying hand mobility and vision before setting a hardware default.
+The watch drawing shows the initial value used in the ten-second desktop demonstration. Evaluate real button reach, force, legibility in glare, and response time with wearers who have varying hand mobility and vision before setting a hardware default.
 
 [Storyboard on the existing Figma canvas](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) · [Local source artwork](FallGuard_Watch_and_Phone.svg). The Figma import contains the four visual states. The browser demo illustrates the timed interaction.
 
@@ -31,4 +31,4 @@ The existing Figma storyboard contains the active and acknowledged phone screens
 
 The Streamlit monitoring screen includes a two-step emergency confirmation for demonstration. The proposed watch uses automatic escalation and one physical cancellation control. The desktop can allocate more space to incident details. Review terminology, ordering, action outcomes and simulation claims across designs. Exact visual parity adds little when the intended devices and interaction methods differ.
 
-The watch vibration and phone notification are concept behaviours. No wearable, mobile delivery service, or physical side-button integration is required to run the browser demo.
+The watch vibration, physical side-button behaviour and phone notification describe the intended device design. The browser demonstration uses replay, visible status and an in-app caregiver alert.

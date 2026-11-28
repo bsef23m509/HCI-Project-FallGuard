@@ -1,92 +1,20 @@
-# FallGuard — Problem Statement
+# FallGuard — Problem statement
 
----
+A possible fall creates two different problems. The wearer needs a clear chance to correct a mistaken alert while distracted or unable to reach a phone. The family caregiver needs to notice an escalation away from the dashboard, identify the incident and record that it was seen. The design should support independence and avoid treating an uncertain event as a confirmed fall.
 
-## User Needs
+## Design contexts
 
-Elderly people living independently and their family caregivers face a critical safety gap:
-falls are common, often serious, and often undetected until a family member physically
-checks in or the person manages to call for help. Current solutions (pendant alarms,
-phone calls, commercial monitors) have significant limitations:
-
-- Pendant alarms require deliberate activation and are often not worn.
-- Phone calls require the person to be conscious and able to reach their device.
-- Commercial monitors generate excessive false alarms, eroding caregiver trust.
-- None provide a lightweight, low-cost simulation-based alternative for research.
-
----
-
-## Pain Points
-
-| User | Pain Point |
+| Context | Main workflow |
 |---|---|
-| Elderly | Fear of falling alone with no way to reach help |
-| Elderly | Embarrassment and intrusion from continuous surveillance |
-| Elderly | Complex technology excludes low-tech users |
-| Elderly | False alarms cause unnecessary family panic |
-| Caregiver | Delayed or absent notification of genuine falls |
-| Caregiver | False alarms desensitise and reduce trust |
-| Caregiver | No context (time, severity, confidence) in alerts |
-| Caregiver | Multiple steps to acknowledge; lack of history |
+| Intended watch and phone | The watch draws attention with vibration and a readable countdown. One physical side-button press cancels the alert if the wearer is okay. On escalation, the phone notification opens the related incident, where the caregiver can acknowledge it and see the updated history. |
+| Desktop simulation | A curated SisFall-derived replay stages incidents in Streamlit. The wearer cancels or confirms in My Monitoring, or allows the simulated countdown to expire. The caregiver opens the dashboard and acknowledges the in-app alert. SQLite preserves the outcome. |
 
----
+## Scope
 
-## Current Limitations
+The core project scenario is an older adult at home and a family caregiver checking from elsewhere. At-home recovery can reuse the flow, subject to separate research. Care homes, hospital wards, and multiple residents require role, privacy, routing and operational validation beyond this prototype.
 
-1. No existing lightweight fall-detection simulation designed for HCI research.
-2. Physical hardware (ESP32, actual accelerometers) is not available for this project.
-3. The local demo runs without cloud deployment or live notification delivery. Phone push is a core part of the intended mobile workflow.
-4. The available dataset (SisFall Enhanced binary) lacks participant IDs and raw channels.
+The current personas and empathy maps are scenario-based design work. The research plan describes how to gather participant evidence. Technical model accuracy, alert-delivery latency and physical watch behaviour require separate measurements.
 
----
+## How to assess the design
 
-## Design Opportunity
-
-A simulation-based fall detection prototype can:
-
-- Demonstrate the core interaction flow (detect → countdown → cancel/confirm → alert → acknowledge).
-- Support HCI research into elderly user and caregiver interface needs.
-- Use the SisFall Enhanced dataset and Logistic Regression for reproducible ML.
-- Provide accessible interfaces that could inform future wearable product design.
-
----
-
-## Project Goals
-
-1. Build a working Logistic Regression fall-detection model on the SisFall Enhanced dataset.
-2. Design and implement an accessible elderly monitoring interface.
-3. Design and implement a functional caregiver dashboard with alert history.
-4. Document a complete HCI design process from research through evaluation.
-5. Provide reproducible code and clear documentation for academic submission.
-
----
-
-## Scope Boundaries
-
-**In scope:**
-- Simulation-based fall detection using recorded sensor data.
-- A Logistic Regression component to generate reproducible demo events.
-- Elderly monitoring interface with countdown and false-alarm cancellation.
-- Caregiver dashboard with active alerts, acknowledgement, and history.
-- FastAPI backend with SQLite storage.
-- Streamlit frontend.
-
-**Out of scope:**
-- Physical wearable hardware.
-- Live delivery of push notifications, SMS, or phone calls in the browser demo.
-- Cloud deployment.
-- Multi-user or care-home management.
-- Classifier validation and hardware integration.
-
----
-
-## Success Criteria
-
-| Criterion | Measure |
-|---|---|
-| Wearer control | Verify that one side-button press cancels the concept alert during the countdown |
-| Caregiver response | Verify that the caregiver can locate and acknowledge a simulated alert |
-| Elderly interface | SUS score ≥ 70 from representative users |
-| Caregiver dashboard | SUS score ≥ 70 from representative users |
-| Alert flow | End-to-end detect → acknowledge in < 5 steps |
-| False alarm cancellation | Cancel in ≤ 1 tap from monitoring screen |
+Use staged tasks to check whether a wearer can notice the alert, find the cancellation action and recognise the outcome. Check whether a caregiver can identify and acknowledge the correct incident, see the previous outcome in history and understand why a notification appeared. Use timing, errors and assistance in participant sessions, and assess model or delivery performance separately.
