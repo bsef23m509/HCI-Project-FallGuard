@@ -1,0 +1,112 @@
+{
+  "site": "https://fall-detection-hci.atlassian.net",
+  "project": "SCRUM",
+  "milestone_filter": "project = SCRUM AND labels = fallguard-milestone ORDER BY key ASC",
+  "milestones": [
+    {
+      "key": "SCRUM-5",
+      "type": "Epic",
+      "summary": "HCI context and analysis",
+      "description": "PACT context of use, scenario-based personas, empathy maps, journey maps and prospective interview instruments.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-6",
+      "type": "Epic",
+      "summary": "Tasks and requirements",
+      "description": "As-is and to-be task analyses, requirements, user stories and acceptance criteria.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-7",
+      "type": "Epic",
+      "summary": "Interaction design",
+      "description": "Alert state transitions, desktop wireframes, watch concept and mobile caregiver concept.\n\nThe [watch and phone storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) is now on the existing FallGuard Figma canvas. Interactive prototype wiring is tracked in SCRUM-18.",
+      "status": "In Progress"
+    },
+    {
+      "key": "SCRUM-8",
+      "type": "Epic",
+      "summary": "Simulation and backend",
+      "description": "SisFall-derived replay, demo classifier, FastAPI alert state and SQLite incident records.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-9",
+      "type": "Epic",
+      "summary": "Desktop demonstration",
+      "description": "Streamlit monitoring, caregiver acknowledgement, history and simulator controls.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-10",
+      "type": "Epic",
+      "summary": "Evaluation and submission materials",
+      "description": "Design inspection, functional checks, evaluation instruments, report, deck, user manual and demo script. Participant sessions and final submission are outside this completion scope.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-11",
+      "parent": "SCRUM-5",
+      "type": "Story",
+      "summary": "Define the context of use and scenario-based personas",
+      "description": "Apply Benyon’s PACT framework. Deliver Margaret and David’s personas, empathy maps, journeys, and a semi-structured interview guide. The guide is a future study instrument.\n\nCompleted persona revisions compare six scenario-based profiles. Watch wearers include an independent wearer with intermittent hand stiffness, an active smartwatch user, and a supported-living wearer with reduced vision or slower responses. Family responders include an employed relative responding remotely, a co-resident partner, and relatives sharing care on a rota. Each profile links its context and needs to a design implication.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-16",
+      "parent": "SCRUM-6",
+      "type": "Story",
+      "summary": "Document task models and prototype requirements",
+      "description": "Deliver as-is and to-be task analyses, user stories, testable requirements and traceability.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-18",
+      "parent": "SCRUM-7",
+      "type": "Story",
+      "summary": "Design the desktop, watch and mobile caregiver flows",
+      "description": "Document the countdown, cancellation, escalation and acknowledgement. Deliver editable watch and phone concepts with a simulated alert path. The watch uses one physical cancellation button and an onset vibration cue.\n\nPublished the [four-state storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) in the existing Figma file: watch clock, watch possible-fall alert, mobile caregiver alert, and mobile acknowledgement. The watch design has a larger high-contrast countdown, a vibration cue, and a persistent “I’m OK” instruction pointing to the raised side button.\n\nRemaining in Figma: wire the demo alert trigger, side-button cancellation back to the clock, countdown expiry to the caregiver alert, and acknowledgement. Verify both cancellation and expiry paths in prototype preview.",
+      "status": "In Progress"
+    },
+    {
+      "key": "SCRUM-21",
+      "parent": "SCRUM-8",
+      "type": "Story",
+      "summary": "Implement local replay and persistent alert handling",
+      "description": "Run the SisFall-derived demo through the existing classifier and FastAPI. Persist simulated incident states with SQLite and expose them to the UI. Classifier performance is outside the demonstration scope.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-23",
+      "parent": "SCRUM-9",
+      "type": "Story",
+      "summary": "Build the Streamlit interaction demo",
+      "description": "Deliver monitoring, caregiver, incident history, simulator and About pages. Show the countdown, cancellation, escalation and acknowledgement without presenting classifier validation claims.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-25",
+      "parent": "SCRUM-10",
+      "type": "Story",
+      "summary": "Document heuristic inspection and the evaluation plan",
+      "description": "Deliver an inspection informed by Nielsen’s heuristics, functional test evidence and a prospective task-based study with a SUS instrument. Completion covers planning and inspection.",
+      "status": "Done"
+    },
+    {
+      "key": "SCRUM-27",
+      "parent": "SCRUM-10",
+      "type": "Story",
+      "summary": "Prepare the HCI report, deck and demo materials",
+      "description": "Align the final report, user manual, slide deck and demo script with the implemented desktop flow and the intended watch and phone concepts. Record simulation scope and evidence accurately.\n\nUpdated the final report, requirements, and presentation with the varied wearer and responder scenarios and the accessible watch design. The final report and requirements PDFs were refreshed. The [Figma storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) documents the device concepts.",
+      "status": "Done"
+    }
+  ],
+  "historical_issues": {
+    "total": 85,
+    "done": 82,
+    "in_progress": 2,
+    "to_do": 1
+  },
+  "submission_handoff": "SCRUM-89"
+}

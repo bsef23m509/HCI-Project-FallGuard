@@ -8,22 +8,22 @@
 
 | TC ID | Req | Description | Preconditions | Steps | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|---|
-| TC-01 | FR-01 | Load dataset | Dataset files present | Run `data_loader.load_dataset()` | Returns dict with correct shapes | — | Pending |
-| TC-02 | FR-02 | Feature extraction | TC-01 passes | Extract features from 10 windows | Shape (10, 16); no NaN | — | Pending |
-| TC-03 | FR-03 | Train pipeline | TC-02 passes | Run `train.py` | Pipeline trained; accuracy printed | — | Pending |
-| TC-04 | FR-04 | Export model | TC-03 passes | Check `models/` directory | `.joblib` and `metadata.json` exist | — | Pending |
-| TC-05 | FR-05 | POST /predict — non-fall window | Backend running; model loaded | POST 512 non-fall values | `predicted_class: "non_fall"` | — | Pending |
-| TC-06 | FR-05 | POST /predict — fall window | Backend running; model loaded | POST 512 fall-like values | `predicted_class: "fall"` | — | Pending |
-| TC-07 | FR-05 | POST /predict — wrong length | Backend running | POST 300 values | HTTP 422 error | — | Pending |
-| TC-08 | FR-06 | POST /simulate — valid index | Backend running | POST `{"window_index": 0}` | Returns prediction; incident created if fall | — | Pending |
-| TC-09 | FR-06 | POST /simulate — invalid index | Backend running | POST `{"window_index": 99999}` | HTTP 422 error | — | Pending |
-| TC-10 | FR-07 | Incidents persist | TC-08 created incident | Restart backend; GET /incidents | Incident still present | — | Pending |
-| TC-11 | FR-10 | Acknowledge incident | Active ALERTED incident exists | POST /incidents/{id}/acknowledge | Status = ACKNOWLEDGED | — | Pending |
-| TC-12 | FR-11 | Cancel incident | Active DETECTED incident exists | POST /incidents/{id}/cancel | Status = CANCELLED; is_false_alarm = true | — | Pending |
-| TC-13 | FR-11 | Cancel already-acknowledged | ACKNOWLEDGED incident | POST /incidents/{id}/cancel | HTTP 422: cannot cancel in this state | — | Pending |
-| TC-14 | FR-12 | Confirm incident | Active DETECTED incident | POST /incidents/{id}/confirm | Status = ALERTED | — | Pending |
-| TC-15 | FR-19 | Health endpoint | Backend running | GET /health | `{"status": "ok"}` | — | Pending |
-| TC-16 | FR-18 | Model info endpoint | Model loaded | GET /model/info | Returns metadata with n_features, version | — | Pending |
+| API-TC-01 | FR-02 | Load demo data | Dataset files present | Run `data_loader.load_dataset()` | Returns dict with correct shapes | — | Pending |
+| API-TC-02 | FR-04 | Feature extraction | API-TC-01 passes | Extract features from 10 windows | Shape (10, 16); no NaN | — | Pending |
+| API-TC-03 | FR-04 | Recreate demo artifact | API-TC-02 passes | Run `train.py` | Pipeline artifact can generate a demo output | — | Pending |
+| API-TC-04 | FR-04 | Export demo artifact | API-TC-03 passes | Check `models/` directory | `.joblib` and `metadata.json` exist | — | Pending |
+| API-TC-05 | FR-04 | POST /predict — non-fall window | Backend running; model loaded | POST 512 non-fall values | `predicted_class: "non_fall"` | — | Pending |
+| API-TC-06 | FR-04 | POST /predict — fall window | Backend running; model loaded | POST 512 fall-like values | `predicted_class: "fall"` | — | Pending |
+| API-TC-07 | FR-04 | POST /predict — wrong length | Backend running | POST 300 values | HTTP 422 error | — | Pending |
+| API-TC-08 | FR-02 | POST /simulate — valid index | Backend running | POST `{"window_index": 0}` | Returns prediction; incident created if fall | — | Pending |
+| API-TC-09 | FR-02 | POST /simulate — invalid index | Backend running | POST `{"window_index": 99999}` | HTTP 422 error | — | Pending |
+| API-TC-10 | FR-15 | Incidents persist | API-TC-08 created incident | Restart backend; GET /incidents | Incident still present | — | Pending |
+| API-TC-11 | FR-12 | Acknowledge incident | Active ALERTED incident exists | POST /incidents/{id}/acknowledge | Status = ACKNOWLEDGED | — | Pending |
+| API-TC-12 | FR-05 | Cancel incident | Active DETECTED incident exists | POST /incidents/{id}/cancel | Status = CANCELLED; is_false_alarm = true | — | Pending |
+| API-TC-13 | FR-05 | Cancel already-acknowledged | ACKNOWLEDGED incident | POST /incidents/{id}/cancel | HTTP 422: cannot cancel in this state | — | Pending |
+| API-TC-14 | FR-06 | Confirm incident | Active DETECTED incident | POST /incidents/{id}/confirm | Status = ALERTED | — | Pending |
+| API-TC-15 | FR-19 | Health endpoint | Backend running | GET /health | `{"status": "ok"}` | — | Pending |
+| API-TC-16 | FR-18 | Model info endpoint | Model loaded | GET /model/info | Returns metadata with n_features, version | — | Pending |
 
 ---
 

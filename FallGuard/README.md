@@ -9,8 +9,8 @@
 
 FallGuard is a fall-detection simulation system that:
 
-1. Replays pre-segmented windows from the **SisFall Enhanced** dataset to simulate a wearable sensor.
-2. Classifies each window as **non_fall** or **fall** using a **Logistic Regression** model trained on 16 statistical features.
+1. Replays **SisFall-derived inputs** to simulate a wearable sensor.
+2. Uses a **Logistic Regression** component to trigger demo events.
 3. Manages a simulated alert flow with a countdown and false-alarm cancellation.
 4. Provides two web interfaces: an **elderly monitoring screen** and a **caregiver dashboard**.
 
@@ -51,36 +51,11 @@ Opens at: `http://localhost:8501`
 
 ---
 
-## Dataset
+## Simulation scope
 
-- **Source:** SisFall Enhanced (Three Classes) — preprocessed binary arrays
-- **Location:** `../SisFall-Enhanced/Three Classes/`
-- **Format:** `x_train_3`, `x_val_3`, `x_test_3` (float32) + matching `y_*` (uint8)
-- **Window size:** 512 timesteps, single 1-D signal
-- **Classes:** 0 = non_fall, 1 = fall
-- **Total windows:** 350,964
+The browser demo uses SisFall-derived inputs and a Logistic Regression component to trigger simulated alerts. The classifier has not been validated for fall detection. The runtime uses the local files in SisFall-Enhanced/Three Classes. Use the existing model artifact and demo inputs to present the interaction. The requirements and final report document the scope. See the [watch and phone concept frames](06_Prototypes/High_Fidelity/Wearable_and_Mobile/Wearable_and_Mobile_Concepts.md).
 
-> **Limitation:** Raw multi-channel sensor data is unavailable in this binary format.
-> Each window is a single 1-D signal (likely accelerometer magnitude or single axis).
-> No participant IDs are present; the original split methodology is unknown.
-
----
-
-## Model
-
-| Property | Value |
-|---|---|
-| Algorithm | Logistic Regression (scikit-learn) |
-| Features | 16 statistical features per window |
-| Scaling | StandardScaler |
-| Class weight | balanced (2:1 non_fall:fall ratio) |
-| Solver | lbfgs |
-| Regularisation | L2, C=1.0 |
-| Random seed | 42 |
-
-Feature list: mean, std, min, max, median, variance, range, rms, energy,
-signal_magnitude_area, skewness, kurtosis, zero_crossing_rate,
-mean_absolute_deviation, interquartile_range, peak_count_normalized.
+The watch concept has two screens: a normal time display and a possible-fall alert. The watch vibrates at alert onset and displays a 10-second demo countdown. A single physical side-button press during the countdown cancels the alert and returns the wearer to the clock. If the timer expires, the alert goes to the caregiver. The mobile caregiver concept prioritises the active alert, acknowledgement, device status and recent incidents. The watch and mobile screens represent the intended design. The runnable application is a local browser demonstration.
 
 ---
 
@@ -133,7 +108,7 @@ FallGuard/
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/health` | Health check |
-| GET | `/model/info` | Model metadata and test metrics |
+| GET | `/model/info` | Simulation model metadata |
 | POST | `/predict` | Predict from raw 512-value window |
 | POST | `/simulate` | Load test-set window by index, predict, store incident |
 | GET | `/incidents` | All incidents (most recent first) |
@@ -147,8 +122,6 @@ FallGuard/
 
 ## Limitations
 
-- Uses pre-segmented binary data with no raw sensor channels or participant IDs.
-- Split methodology (participant-wise vs random) is not derivable from the binary files.
+- Uses local SisFall-derived data through a legacy demo adapter.
 - Notifications are simulated; no real SMS, push, or phone calls.
-- Single 1-D signal per window; original 9-channel SisFall data is not available here.
 - Not validated on physical wearable hardware.

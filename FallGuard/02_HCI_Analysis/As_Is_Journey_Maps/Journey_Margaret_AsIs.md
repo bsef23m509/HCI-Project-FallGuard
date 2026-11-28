@@ -43,4 +43,4 @@ Emotion (high = positive, low = negative)
 - The 30-minute gap between family calls creates a critical window of undetected risk.
 - Pendant alarms rely on deliberate activation — useless if the user is incapacitated.
 - Privacy concern reduces willingness to wear or use monitoring devices.
-- A 30-second cancellation window would address false-alarm embarrassment.
+- A 10-second cancellation window would address false-alarm embarrassment.

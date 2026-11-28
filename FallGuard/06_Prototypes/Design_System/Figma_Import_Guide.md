@@ -97,7 +97,7 @@ Build these 10 screens — each has a detailed spec in `Prototype_Specs.md`:
 | 7. Caregiver Dashboard — Acknowledge Modal | Text input for note, Confirm Acknowledge button |
 | 8. Incident History | Filter bar, data table with progress bar column |
 | 9. Device Simulator | Progress bar, result card, Step/Auto-run/Stop/Reset buttons |
-| 10. About / Model Info | Metric tiles, accuracy disclaimer warning box |
+| 10. About / Model Info | Project overview and simulation scope |
 
 ---
 

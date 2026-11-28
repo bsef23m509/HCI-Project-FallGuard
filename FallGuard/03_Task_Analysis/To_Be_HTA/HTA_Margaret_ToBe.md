@@ -7,7 +7,7 @@
 
 ### 1. See fall detected notification on monitoring screen
 - 1.1 Notice large red "Possible Fall Detected" banner
-- 1.2 Read 30-second countdown on screen
+- 1.2 Read 10-second demo countdown on screen
 - **System:** Screen transitions automatically on detection; no user initiation needed.
 
 ### 2. Decide action
@@ -39,4 +39,4 @@
 | Locate phone, crawl to it | None required (auto detection) | Eliminated |
 | Search for pendant, press button | Tap single on-screen button | 4 steps → 1 step |
 | Shout for help; wait | Countdown auto-send | Eliminated |
-| Wait 30+ min for family to call | Alert sent within 30 seconds | ~99% time reduction |
+| Wait 30+ min for family to call | Alert appears after the 10-second demo countdown | Illustrative scenario |

@@ -149,7 +149,6 @@ def recent_incidents_preview() -> None:
     st.dataframe(
         pd.DataFrame(rows),
         hide_index=True,
-        use_container_width=False,
         width=900,
         alt="Recent incidents",
     )

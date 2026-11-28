@@ -1,46 +1,38 @@
 {
-  "dataset_name": "SisFall Enhanced (Three Classes - Preprocessed Binary)",
-  "dataset_path": "E:\\University\\HCI\\project\\SisFall-Enhanced\\Three Classes",
-  "format": "Pre-segmented binary numpy arrays (float32 for X, uint8 for y)",
-  "window_size_timesteps": 512,
-  "feature_representation": "Single 1D signal per window (512 float32 values)",
-  "num_classes": 2,
-  "class_labels": [
-    0,
-    1
-  ],
-  "class_map": {
-    "0": "non_fall",
-    "1": "fall"
+  "dataset": "SisFall Enhanced",
+  "file_format": {
+    "features": "float32",
+    "labels": "three-column uint8 one-hot",
+    "feature_values_per_label_row": 1536
   },
-  "class_weights": {
-    "0": 33.48391420911528,
-    "1": 107.66810344827586,
-    "2": 1.0
+  "partitions": {
+    "train": {
+      "rows": 77871,
+      "counts": [
+        74937,
+        696,
+        2238
+      ]
+    },
+    "validation": {
+      "rows": 20233,
+      "counts": [
+        19463,
+        221,
+        549
+      ]
+    },
+    "test": {
+      "rows": 18884,
+      "counts": [
+        18180,
+        157,
+        547
+      ]
+    }
   },
-  "total_windows": 350964,
-  "split_counts": {
-    "train": 233613,
-    "val": 60699,
-    "test": 56652
-  },
-  "class_distribution_all": {
-    "0": 233976,
-    "1": 116988
-  },
-  "signal_dtype": "float32",
-  "signal_min": -2.744642734527588,
-  "signal_max": 1.8881127834320068,
-  "signal_mean": -0.030605215579271317,
-  "signal_std": 0.10517565906047821,
-  "has_nan": false,
-  "has_inf": false,
-  "notes": [
-    "Raw sensor channels are not individually accessible in this preprocessed format.",
-    "Each window is a 512-timestep 1D signal \u2014 likely a single accelerometer magnitude or single axis.",
-    "Original SisFall dataset has 9 sensor channels; only 1 is preserved here.",
-    "Pre-split into train/val/test; no participant IDs available in binary files.",
-    "Class weights suggest class imbalance with class 1 (pre_fall/fall) being rarest.",
-    "Split methodology (participant-wise vs random) is not derivable from binary files alone."
-  ]
+  "class_names": null,
+  "input_layout": null,
+  "runtime_use": "legacy 512-value demo input segments",
+  "validation_status": "unvalidated_demo"
 }

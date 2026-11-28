@@ -57,6 +57,6 @@ Actual quotes will be added after interviews. Connect findings to participant ID
 
 ## OPPORTUNITIES
 - Design a one-screen monitoring view with a single large status indicator.
-- 30-second countdown with one clearly visible "I am fine" button.
+- 10-second demo countdown with one clearly visible "I am fine" button.
 - Visual + text status (not colour alone).
 - Onboarding walkthrough in plain language.

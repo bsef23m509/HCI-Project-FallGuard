@@ -46,9 +46,7 @@ def _record(step: int, win_idx: int, result: dict) -> dict:
     entry = {
         "step":         step,
         "window_index": win_idx,
-        "ground_truth": result.get("ground_truth", "?"),
         "predicted":    pred.get("predicted_class", "?"),
-        "fall_prob":    pred.get("class_probabilities", {}).get("fall", 0.0),
         "incident":     result.get("incident_created") is not None,
     }
     st.session_state.sim_history.append(entry)
@@ -106,7 +104,7 @@ if st.session_state._go_monitor:
 
 st.markdown("## :material/sensors: Device Simulator")
 st.caption(
-    "Replays real SisFall test-set recordings. "
+    "Replays SisFall-derived inputs to demonstrate the simulated alert workflow. "
     "When a fall is predicted the app switches to **My Monitoring** automatically."
 )
 
@@ -144,21 +142,11 @@ if st.session_state.sim_last:
     result    = st.session_state.sim_last
     pred      = result.get("prediction", {})
     pred_cls  = (pred.get("predicted_class") or "?").replace("_", " ").title()
-    gt        = (result.get("ground_truth") or "?").replace("_", " ").title()
-    fall_prob = pred.get("class_probabilities", {}).get("fall", 0.0)
-    incident  = result.get("incident_created")
-
+    incident = result.get("incident_created")
     if incident:
-        st.error(
-            f"**Fall predicted** — incident #{incident.get('id')} created · "
-            f"Ground truth: {gt} · Fall probability: {fall_prob:.3f}",
-            icon=":material/warning:",
-        )
+        st.error(f"Simulated fall alert created · incident #{incident.get('id')}")
     else:
-        st.success(
-            f"**{pred_cls}** · fall prob {fall_prob:.3f} · GT: {gt}",
-            icon=":material/check:",
-        )
+        st.success(f"Demo classification: {pred_cls}")
 
 # ── Controls ──────────────────────────────────────────────────────── #
 c_info, c_step, c_auto, c_reset = st.columns([2, 2, 2, 1])
@@ -166,8 +154,7 @@ c_info, c_step, c_auto, c_reset = st.columns([2, 2, 2, 1])
 with c_info:
     if step < total:
         nxt = windows[step]
-        st.caption(f"**Next:** window {nxt['window_index']}  \n"
-                   f"GT: {nxt['ground_truth'].replace('_',' ').title()}")
+        st.caption(f"**Next:** demo input {nxt['window_index']}")
     else:
         st.caption("All steps complete")
 
@@ -216,10 +203,8 @@ _auto_runner()
 # ── Upcoming steps ────────────────────────────────────────────────── #
 if step < total:
     with st.expander(f"Remaining steps ({total - step} left)", expanded=False):
-        rows = [{"Step": w["step"], "Window": w["window_index"],
-                 "Ground truth": w["ground_truth"].replace("_"," ").title()}
-                for w in windows[step:step+10]]
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        rows = [{"Step": w["step"], "Input": w["window_index"]} for w in windows[step:step+10]]
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", alt="Upcoming demo inputs")
         if total - step > 10:
             st.caption(f"…and {total - step - 10} more")
 
@@ -233,19 +218,13 @@ if history:
         st.metric("Steps sent",      len(df),                                     border=True)
         st.metric("Falls predicted", int((df["predicted"] == "fall").sum()),      border=True)
         st.metric("Alerts created",  int(df["incident"].sum()),                   border=True)
-        st.metric("GT falls",        int((df["ground_truth"] == "fall").sum()),   border=True)
-
-    chart_df = pd.DataFrame({"step": df["step"], "Fall prob": df["fall_prob"].round(3)}).set_index("step")
-    st.bar_chart(chart_df, y="Fall prob", color="#1565C0", height=160)
 
     with st.expander("Step log", expanded=False):
-        display = df[["step","window_index","ground_truth","predicted","fall_prob","incident"]].copy()
-        display.columns = ["Step","Window","Ground truth","Predicted","Fall prob.","Alert?"]
-        display["Ground truth"] = display["Ground truth"].str.replace("_"," ").str.title()
-        display["Predicted"]    = display["Predicted"].str.replace("_"," ").str.title()
-        display["Fall prob."]   = display["Fall prob."].round(3)
-        display["Alert?"]       = display["Alert?"].map({True:"Yes", False:"No"})
-        st.dataframe(display, hide_index=True, use_container_width=True)
+        display = df[["step", "window_index", "predicted", "incident"]].copy()
+        display.columns = ["Step", "Input", "Demo classification", "Alert created"]
+        display["Demo classification"] = display["Demo classification"].str.replace("_", " ").str.title()
+        display["Alert created"] = display["Alert created"].map({True: "Yes", False: "No"})
+        st.dataframe(display, hide_index=True, width="stretch", alt="Simulator step log")
 
 # ── Advanced ──────────────────────────────────────────────────────── #
 with st.expander(":material/settings: Advanced — custom window index", expanded=False):
@@ -257,11 +236,9 @@ with st.expander(":material/settings: Advanced — custom window index", expande
             st.error(err)
         else:
             pred_c = (result.get("prediction",{}).get("predicted_class") or "?").replace("_"," ").title()
-            fp     = result.get("prediction",{}).get("class_probabilities",{}).get("fall",0.0)
-            gt     = (result.get("ground_truth") or "?").replace("_"," ").title()
             inc    = result.get("incident_created")
             if inc:
-                st.error(f"Fall predicted — incident #{inc.get('id')} · GT: {gt} · prob: {fp:.3f}")
+                st.error(f"Simulated fall alert created · incident #{inc.get('id')}")
                 st.switch_page("app_pages/monitoring.py")
             else:
                 st.success(f"Predicted: {pred_c} · fall prob: {fp:.3f} · GT: {gt}")

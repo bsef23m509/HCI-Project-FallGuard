@@ -1,74 +1,35 @@
-# Persona 1 — Margaret Chen, Elderly User
+# Margaret Chen — Independent watch wearer with hand stiffness
 
-**Status:** PROVISIONAL — derived from empathy map and domain literature.
+**Primary design persona · Scenario-based**
 
----
+Margaret is 74 and lives alone. She uses WhatsApp confidently for familiar calls and messages. She avoids apps that ask her to learn unfamiliar menus. She wears a wristwatch regularly. When her arthritis flares, pressing small touch controls or rotating a crown can be uncomfortable. She often sets her phone down in another room.
 
-| Attribute | Detail |
+| Dimension | Margaret’s situation |
 |---|---|
-| **Name** | Margaret Chen |
-| **Age** | 74 |
-| **Location** | Lives alone in a terraced house |
-| **Occupation** | Retired schoolteacher |
-| **Technology** | Uses a smartphone for calls and WhatsApp; avoids complex apps |
-| **Health** | Mild arthritis in both hands; occasional dizziness |
-| **Mobility** | Independently mobile; avoids stairs when tired |
+| Goal | Continue daily routines at home and keep control over when David is alerted. |
+| Triggering context | A possible-fall alert might interrupt cooking, getting out of a chair, or moving between rooms. |
+| Need under pressure | Read the alert at a glance and find the cancellation control with one hand. |
+| Trust concern | A cancelled alert should clearly return her to normal so she knows what happened. |
+| Design response | Large timer, plain-language instruction, vibration in addition to text, and one tactile side button. |
 
----
+## Variations within watch wearers
 
-## Background
+| Wearer profile | How the interaction changes | Implication for FallGuard |
+|---|---|---|
+| Independent wearer with variable hand stiffness, like Margaret | Familiar with messaging, but precise gestures are harder when her hands are stiff or she is startled. | Use one tactile press. Keep the action and side-button cue visible through the countdown. |
+| Active, smartwatch-confident wearer who spends time outdoors | Understands watch controls, but may miss subtle text in glare or while moving. | Use haptic and high-contrast cues with a prominent timer. Keep menu navigation out of the alert. |
+| Supported-living wearer with reduced vision or slower responses | May use a walking aid, need longer to read the display, or share alert setup with someone else. | Use large, high-contrast feedback. Evaluate button reach, haptic recognition and a greater response interval on hardware. |
 
-Margaret retired eight years ago and lives independently. Her son David visits every weekend
-and calls twice a day. She previously had a fall in the bathroom (minor injury) and has been
-more cautious since. She owns a pendant alarm but rarely wears it, finding it uncomfortable.
-She is resistant to anything she perceives as surveillance.
+Age alone does not predict mobility, vision, dexterity, or technology familiarity. Margaret’s profile gives the prototype a concrete case. The variation scenarios guide accessibility checks without making them claims about participants.
 
----
+## Scenario thought
 
-## Goals
+> “I can use my phone just fine. I need to be able to stop the watch quickly when it gets something wrong.”
 
-1. Continue living independently for as long as possible.
-2. Feel safe at home without constant family check-ins.
-3. Quickly cancel any false alert before her son panics.
-4. Have a simple, reliable way to call for help if she cannot reach a phone.
+Illustrative persona wording.
 
----
+## Related artefacts
 
-## Needs
-
-- Very large text and buttons (minimum 24 pt, 48 px touch targets).
-- Simple vocabulary — no technical jargon.
-- One primary action visible at all times.
-- Clear confirmation that an alert has or has not been sent.
-- Quick cancellation (one tap, clearly labelled "I Am Fine").
-
----
-
-## Frustrations
-
-- Complicated interfaces that require reading instructions.
-- Systems that alert her son unnecessarily.
-- Devices that need frequent charging or adjustment.
-- Feeling watched or monitored like a child.
-
----
-
-## Technology Familiarity
-
-- **Low–moderate.** Uses phone for calls and WhatsApp. Cannot navigate multi-screen apps.
-- Needs onboarding in plain English.
-- Prefers physical feedback (sounds, vibration) alongside visual status.
-
----
-
-## Key Quote (provisional)
-
-> "I don't want a machine worrying my son every time I sneeze."
-
----
-
-## Related Artefacts
-
-- Empathy Map: `Empathy_Map_Elderly.md`
-- As-Is Journey: `As_Is_Journey_Margaret.md`
-- User Stories: US-01, US-02, US-03, US-04
+- [Margaret’s empathy map](../Empathy_Maps/Empathy_Map_Margaret.md)
+- [Margaret’s as-is journey](../As_Is_Journey_Maps/Journey_Margaret_AsIs.md)
+- [Watch concept](../../06_Prototypes/High_Fidelity/Wearable_and_Mobile/Wearable_and_Mobile_Concepts.md)

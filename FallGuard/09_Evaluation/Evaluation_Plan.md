@@ -9,7 +9,9 @@
 
 ## 1. Objectives
 
-This evaluation aims to:
+Benyon’s PACT framework (People, Activities, Contexts and Technologies) informed the use scenarios. Dix et al. distinguish evaluation through expert analysis from evaluation through user participation. This project uses a design inspection and a functional demonstration. Interviews, task-based think-aloud sessions and the System Usability Scale (SUS) were prepared as study instruments.
+
+The planned evaluation aims to:
 
 1. Assess whether elderly users can independently identify monitoring status, cancel false alarms, and confirm emergencies using the FallGuard My Monitoring interface.
 2. Assess whether caregivers can quickly find and acknowledge alerts, review incident history, and understand alert details using the Caregiver Dashboard.
@@ -202,3 +204,13 @@ Tasks are based on To-Be HTA (`03_Task_Analysis/To_Be_HTA/HTA_David_ToBe.md`) an
 *References*  
 Brooke, J. (1996). SUS: A "Quick and Dirty" Usability Scale. *Usability Evaluation in Industry*, 189(194), 4–7.  
 Bangor, A., Kortum, P., & Miller, J. (2008). An empirical evaluation of the System Usability Scale. *International Journal of Human–Computer Interaction*, 24(6), 574–594.
+
+## 12. Concept walkthrough tasks
+
+- Watch | Read the clock, interpret the staged vibration and alert, and cancel with the physical button shown in the prototype. Record first action, completion, elapsed time and assistance.
+- Watch-to-phone | Let a staged alert expire. Present a mock phone notification, then observe whether the caregiver can identify its purpose and navigate to the corresponding incident.
+- Mobile | Ask the caregiver to acknowledge an alert and locate an earlier incident. Record actions and errors. Ask what the acknowledgement changed.
+
+Stage events in the prototype. Observe the watch and desktop separately when interpreting results. A Figma vibration cue represents the intended mechanism.
+
+Use the mock notification to assess wording and navigation. Assess closed-app delivery, suppression after cancellation, and incident linking on the mobile implementation when available.

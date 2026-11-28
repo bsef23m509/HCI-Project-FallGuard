@@ -8,7 +8,7 @@
 
 ## About This Questionnaire
 
-This questionnaire helps us understand how easy FallGuard is to use. There are no right or wrong answers — we want your honest opinion. The results will be used to improve the application.
+This questionnaire helps us understand how easy FallGuard is to use. There are no right or wrong answers — we want your honest opinion. This form is prepared for future participant evaluation.
 
 Please respond based on your experience using the application today.
 
@@ -18,6 +18,8 @@ Please respond based on your experience using the application today.
 
 **Participant ID:** _______________  
 **Date:** _______________  
+**Interface tested:** _______________
+
 **Role:** ☐ Elderly user  ☐ Family caregiver
 
 ---
@@ -34,43 +36,22 @@ Please respond to every statement. Do not skip any items.
 
 ---
 
-## Section A — For Elderly Users
+## Ten SUS items
 
-*Think about the **My Monitoring** page you used today.*
-
-| # | Statement | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|---|
-| 1 | I think I would like to use FallGuard regularly to feel safer at home. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 2 | I found FallGuard unnecessarily complicated to use. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 3 | I thought FallGuard was easy to use. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 4 | I think I would need the support of a technical person to be able to use FallGuard. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 5 | I found the different parts of FallGuard were well connected and worked together. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 6 | I thought there was too much inconsistency in FallGuard. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 7 | I imagine that most people would learn to use FallGuard very quickly. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 8 | I found FallGuard very cumbersome to use. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 9 | I felt very confident using FallGuard. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 10 | I needed to learn a lot of things before I could get going with FallGuard. | ☐ | ☐ | ☐ | ☐ | ☐ |
-
----
-
-## Section B — For Caregivers
-
-*Think about the **Caregiver Dashboard** you used today.*
+Record the interface tested above the table. Use the same statements for both roles.
 
 | # | Statement | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
-| 1 | I think I would like to use this dashboard regularly to monitor someone I care for. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 2 | I found the dashboard unnecessarily complicated. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 3 | I thought the dashboard was easy to use. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 4 | I think I would need technical support to use this dashboard confidently. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 5 | I found the different sections of the dashboard were well connected and logical. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 6 | I thought there was too much inconsistency in the dashboard. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 7 | I imagine that most caregivers would learn to use this dashboard very quickly. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 8 | I found the dashboard very cumbersome to use. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 9 | I felt very confident using the dashboard. | ☐ | ☐ | ☐ | ☐ | ☐ |
-| 10 | I needed to learn a lot of things before I could start using the dashboard. | ☐ | ☐ | ☐ | ☐ | ☐ |
-
----
+| 1 | I think that I would like to use this system frequently. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 2 | I found the system unnecessarily complex. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 3 | I thought the system was easy to use. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 4 | I think that I would need the support of a technical person to be able to use this system. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 5 | I found the various functions in this system were well integrated. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 6 | I thought there was too much inconsistency in this system. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 7 | I would imagine that most people would learn to use this system very quickly. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 8 | I found the system very cumbersome to use. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 9 | I felt very confident using the system. | ☐ | ☐ | ☐ | ☐ | ☐ |
+| 10 | I needed to learn a lot of things before I could get going with this system. | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## SUS Scoring Instructions
 
@@ -102,7 +83,7 @@ Please respond to every statement. Do not skip any items.
 
 *Source: Bangor et al. (2008). An Empirical Evaluation of the System Usability Scale.*
 
-**Target for FallGuard:** Mean SUS score ≥ 68 (Good/Acceptable threshold).
+**Target for FallGuard:** A mean SUS of 68 is a planned comparison point. Report scores separately when participants evaluate different interfaces.
 
 ---
 
@@ -122,7 +103,7 @@ ___________________________________________________________________________
 
 ___________________________________________________________________________
 
-**Q3: Would you use this application? Would you recommend it to others?**
+**Q3: What would you change about how the system shows that an alert was cancelled or acknowledged?**
 
 ___________________________________________________________________________
 

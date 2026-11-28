@@ -47,6 +47,12 @@ This document records all user stories for the FallGuard system, covering both p
 
 ---
 
+## Mobile notification concept
+
+| Story ID | Persona | Story | Priority | Requirement and use case | Acceptance |
+|---|---|---|---|---|---|
+| US-21 | David | As a caregiver away from the dashboard, I want my phone to notify me when an alert escalates so that I can open the right incident and respond. | Must for the mobile design | FR-20, UC-15 | A notification can arrive with the caregiver view closed. Tapping opens the related active alert. A cancellation before escalation suppresses it. Live delivery is pending. |
+
 ## System Stories
 
 | Story ID | Persona | Story | Priority | Rationale | Acceptance Criteria | Use Case | Test Case |
@@ -63,9 +69,10 @@ This document records all user stories for the FallGuard system, covering both p
 | Priority | Count | Stories |
 |---|---|---|
 | Must Have | 12 | US-01, US-02, US-03, US-04, US-05, US-07, US-09, US-11, US-16, US-17, US-18, US-20 |
+| Must for the mobile design | 1 | US-21 |
 | Should Have | 6 | US-06, US-08, US-10, US-12, US-13, US-15, US-19 |
 | Could Have | 1 | US-14 |
-| Won't Have (this version) | — | SMS/push notifications, multi-user accounts, GP integration |
+| Won't Have (this version) | — | Live notification delivery in the browser demo, multi-user accounts, GP integration |
 
 ---
 

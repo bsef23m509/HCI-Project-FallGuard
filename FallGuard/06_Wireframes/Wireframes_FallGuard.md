@@ -190,7 +190,7 @@ A4 — Recent incidents preview limited to 10 rows; full list on History page.
 │  │ Incident #5  🔴 ALERTED  |  Fall (0.73)  │ [text input     ]││
 │  │ Detected: 14:32:01                       │ "Add a note…"   ]││
 │  │ Fall probability: 0.731  Battery: 82%    │                  ││
-│  │ Ground truth: fall                       │ [✓ Acknowledge] ││
+│  │ Possible fall                          │ [✓ Acknowledge] ││
 │  └──────────────────────────────────────────┴──────────────────┘│
 └─────────────────────────────────────────────────────────────────┘
 
@@ -198,7 +198,7 @@ ANNOTATIONS:
 A1 — Incident card uses st.container(border=True) for visual grouping.
 A2 — Acknowledge button calls POST /incidents/{id}/acknowledge with note.
 A3 — Caregiver note is optional; max 500 characters.
-A4 — Ground truth label shown for model evaluation transparency.
+A4 — Alert status and time support caregiver triage.
 A5 — Card disappears after acknowledgement (incident leaves ALERTED state).
 ```
 
@@ -230,10 +230,7 @@ A5 — Card disappears after acknowledgement (incident leaves ALERTED state).
 │  │  3 │12:11:03  │ Fall     │ Fall      │ ████ 0.68│🟢 ACK    ││
 │  └────┴──────────┴──────────┴───────────┴──────────┴──────────┘│
 │                                                                 │
-│  ⚠ Model performance note (expand)                             │
 │  ┌────────────────────────────────────────────────────────────┐ │
-│  │ The model achieves 55.1% accuracy / 0.531 AUC — near      │ │
-│  │ chance. Compare Ground truth vs Predicted to see errors.  │ │
 │  └────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -262,7 +259,7 @@ A5 — Card disappears after acknowledgement (incident leaves ALERTED state).
 │  ▁▁▁▂▁▃▅▄▂▁▁▂▄█▄▂▁▁▃▅▅▄▃▂▁▁▄▆▇▅▃▂▁▁▂▃▄▅▄▃▂▁ (fall probability) │
 │                                                                 │
 │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐          │
-│  │ Windows  │ │ Falls    │ │Incidents │ │ GT Falls │          │
+│  │ Windows  │ │ Falls    │ │Incidents │ │         │          │
 │  │processed │ │predicted │ │ created  │ │          │          │
 │  │   2345   │ │   312    │ │   298    │ │   781    │          │
 │  └──────────┘ └──────────┘ └──────────┘ └──────────┘          │

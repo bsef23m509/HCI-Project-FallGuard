@@ -57,8 +57,8 @@ page = st.navigation(
                 title="Device Simulator",
                 icon=":material/sensors:",
                 help=(
-                    "Replay actual SisFall test-set recordings through the trained "
-                    "Logistic Regression model to generate real monitoring events."
+                    "Replay SisFall-derived inputs through the demo "
+                    "classifier to generate simulated monitoring events."
                 ),
             ),
             st.Page(
@@ -66,8 +66,7 @@ page = st.navigation(
                 title="About & Model",
                 icon=":material/info:",
                 help=(
-                    "Project information, model performance metrics, dataset details, "
-                    "and academic disclaimers."
+                    "Project information, design rationale, and simulation scope."
                 ),
             ),
         ],

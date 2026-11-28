@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="376" viewBox="0 0 286 376">
+<title>Possible-fall alert and physical cancellation button</title>
+<rect x="84" y="0" width="118" height="82" rx="18" fill="#CFD9E6"/>
+<rect x="84" y="293" width="118" height="83" rx="18" fill="#CFD9E6"/>
+<rect x="12" y="51" width="260" height="274" rx="52" fill="#344152"/>
+<rect x="23" y="62" width="238" height="252" rx="43" fill="#101822"/>
+<rect x="263" y="143" width="20" height="68" rx="8" fill="#FFD487"/>
+<text x="142" y="108" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FFD487" text-anchor="middle">Possible fall</text>
+<text x="142" y="173" font-family="Inter, Arial, sans-serif" font-size="59" font-weight="700" fill="#FFFFFF" text-anchor="middle">10 s</text>
+<text x="142" y="199" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#DBE6F1" text-anchor="middle">Alert sends when time ends</text>
+<rect x="45" y="217" width="197" height="67" rx="12" fill="#253443"/>
+<text x="142" y="242" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">I’m OK</text>
+<text x="142" y="269" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFD487" text-anchor="middle">Press side button →</text>
+<path d="M242 251H249V177H263" fill="none" stroke="#FFD487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -33,9 +33,8 @@ def get_test_data() -> dict:
 
 def get_demo_window_indices(n_non_fall: int = 12, n_fall: int = 18) -> list[int]:
     """
-    Return a small curated set of window indices for the demo.
-    Picks the first n_non_fall non-fall windows and first n_fall fall windows
-    from the test set, then interleaves them so the demo feels realistic.
+    Return a repeatable set of demo input indices.
+    Selects inputs using legacy trigger codes and interleaves them for the demo.
     Total: n_non_fall + n_fall windows.
     """
     data = get_test_data()

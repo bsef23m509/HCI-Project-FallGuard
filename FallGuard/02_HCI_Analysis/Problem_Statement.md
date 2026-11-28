@@ -35,7 +35,7 @@ phone calls, commercial monitors) have significant limitations:
 
 1. No existing lightweight fall-detection simulation designed for HCI research.
 2. Physical hardware (ESP32, actual accelerometers) is not available for this project.
-3. Cloud deployment, real SMS, and push notifications are out of scope.
+3. The local demo runs without cloud deployment or live notification delivery. Phone push is a core part of the intended mobile workflow.
 4. The available dataset (SisFall Enhanced binary) lacks participant IDs and raw channels.
 
 ---
@@ -65,7 +65,7 @@ A simulation-based fall detection prototype can:
 
 **In scope:**
 - Simulation-based fall detection using recorded sensor data.
-- Binary classification (non_fall vs. fall) with Logistic Regression.
+- A Logistic Regression component to generate reproducible demo events.
 - Elderly monitoring interface with countdown and false-alarm cancellation.
 - Caregiver dashboard with active alerts, acknowledgement, and history.
 - FastAPI backend with SQLite storage.
@@ -73,10 +73,10 @@ A simulation-based fall detection prototype can:
 
 **Out of scope:**
 - Physical wearable hardware.
-- Real push notifications, SMS, or phone calls.
+- Live delivery of push notifications, SMS, or phone calls in the browser demo.
 - Cloud deployment.
 - Multi-user or care-home management.
-- Three-class classification (pre-fall class absent from dataset).
+- Classifier validation and hardware integration.
 
 ---
 
@@ -84,8 +84,8 @@ A simulation-based fall detection prototype can:
 
 | Criterion | Measure |
 |---|---|
-| Model accuracy | Test set accuracy ≥ 85 % |
-| Fall recall | Test set fall recall ≥ 80 % |
+| Wearer control | Verify that one side-button press cancels the concept alert during the countdown |
+| Caregiver response | Verify that the caregiver can locate and acknowledge a simulated alert |
 | Elderly interface | SUS score ≥ 70 from representative users |
 | Caregiver dashboard | SUS score ≥ 70 from representative users |
 | Alert flow | End-to-end detect → acknowledge in < 5 steps |

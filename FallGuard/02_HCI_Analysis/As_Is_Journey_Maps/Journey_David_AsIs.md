@@ -15,7 +15,7 @@
 | **Emotions** | Calm, mild background worry | Slight unease | Worry, guilt, distraction at work | Anxiety, helplessness, urgency | Shock, relief, guilt | Determination, fear of recurrence |
 | **Pain Points** | No passive monitoring; relies entirely on call schedule | A missed call is the only signal | Cannot tell if the missed call is routine or an emergency | Has no way to check remotely; must physically travel | Could be hours before discovery | No objective record of events; decisions based on guesswork |
 | **Workarounds** | Shares location with Margaret; she texts if going out | Calls twice; texts as backup | Calls neighbour to do a welfare check | Leaves work, drives home | — | Considers move to assisted living; mother refuses |
-| **Opportunities** | FallGuard monitors passively — no call schedule needed | App shows green status; David sees at a glance | Alert sent automatically within 30 s of detection | David receives push notification on phone | Knows within seconds; can call or dispatch emergency services | Full incident log available; objective data for care discussions |
+| **Opportunities** | FallGuard monitors passively — no call schedule needed | App shows green status; David sees at a glance | Simulated alert after the 10-second countdown | David sees the mobile alert concept | Knows within seconds; can call or dispatch emergency services | Full incident log available; objective data for care discussions |
 
 ---
 

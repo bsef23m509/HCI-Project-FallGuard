@@ -57,7 +57,7 @@ This test plan covers functional, usability, accessibility, integration, and reg
 - `POST /incidents/{id}/cancel`, `/confirm`, `/acknowledge` with note
 - My Monitoring page: status banner, countdown, cancel button, emergency button, two-step confirmation
 - Caregiver Dashboard: live KPIs, alert card, note input, acknowledge button, note echo
-- Incident History: table, filters, model accuracy note
+- Incident History: table, filters and incident outcomes
 - Device Simulator: 30-step demo, auto-run at 0.5s, auto-navigate on fall
 - About page: live metrics from `/model/info`
 - Backend offline handling on all pages
@@ -67,7 +67,7 @@ This test plan covers functional, usability, accessibility, integration, and reg
 ## 4b. Features Not Tested
 
 - Real hardware wearable integration (not implemented)
-- SMS/push notifications (not implemented; simulated only)
+- Live SMS and mobile push delivery in the browser test scope. FR-20 is evaluated as a mobile concept below.
 - Multi-user accounts (not implemented)
 - Production security (HTTPS, authentication, rate limiting)
 - Performance under concurrent users (single-user prototype)
@@ -116,18 +116,18 @@ This test plan covers functional, usability, accessibility, integration, and reg
 | TC-08 | Functional | Countdown auto-escalates to ALERTED after 10s | High | FR-07 | UC-11 | Pending |
 | TC-09 | Functional | Caregiver dashboard shows live status (NORMAL) | High | FR-10 | UC-01 | Pending |
 | TC-10 | Functional | Alert card appears on caregiver dashboard when ALERTED | High | FR-10 | UC-09 | Pending |
-| TC-11 | Functional | Alert card shows fall probability and timestamp | High | FR-11 | UC-10 | Pending |
+| TC-11 | Functional | Alert card shows incident status and timestamp | High | FR-11 | UC-10 | Pending |
 | TC-12 | Functional | Acknowledge button updates incident to ACKNOWLEDGED | High | FR-12 | UC-10 | Pending |
 | TC-13 | Functional | Note saved and echoed on acknowledge | Medium | FR-13, FR-14 | UC-10 | Pending |
 | TC-14 | Functional | Incident History shows all recorded incidents | Medium | FR-15 | UC-12 | Pending |
 | TC-15 | Functional | Incident History persists across page refreshes | Medium | FR-15 | UC-12 | Pending |
 | TC-16 | Functional | Incident History status filter works correctly | Low | FR-16 | UC-12 | Pending |
-| TC-17 | Functional | /simulate returns correct prediction for known window | High | FR-02 | UC-05 | Pending |
+| TC-17 | Functional | /simulate returns a demo classification and the resulting incident state | High | FR-02 | UC-05 | Pending |
 | TC-18 | Functional | /simulate returns 409 during active countdown | High | FR-08 | UC-14 | Pending |
 | TC-19 | Functional | Offline error message shown if backend unreachable | Medium | NFR-05 | UC-14 | Pending |
 | TC-20 | Accessibility | Status banner heading ≥ 32px; body ≥ 16px | High | NFR-01 | UC-01 | Pending |
 | TC-21 | Accessibility | Status communicated by colour + icon + text | High | NFR-02 | UC-01 | Pending |
-| TC-22 | Functional | About page shows live accuracy and ROC-AUC metrics | Low | NFR-09 | — | Pending |
+| TC-22 | Functional | About page explains the simulation scope | Low | NFR-09 | — | Pending |
 | TC-23 | Integration | Full flow: simulate → ALERTED → acknowledge in one session | High | All FR | All UC | Pending |
 | TC-24 | Functional | Device Simulator auto-navigates to monitoring on fall | High | FR-17 | UC-05 | Pending |
 | TC-25 | Functional | Model pipeline loads at startup without errors | High | FR-01 | — | Pending |
@@ -180,3 +180,15 @@ Resume testing after the blocking issue is resolved.
 | Sprint 4 | Accessibility tests | Sprint 4 |
 | Sprint 4–5 | Usability evaluation with participants | Sprint 4–5 |
 | Sprint 5 | Regression after any fixes | Sprint 5 |
+
+## Verified functional checks
+
+The 11 existing FastAPI tests passed using the supplied demo model and an isolated SQLite database. A Streamlit AppTest walkthrough used the real FastAPI routes and the isolated database. It rendered all five pages, replayed a demo input that opened the countdown, cancelled the first alert, acknowledged a second alert after simulated expiry, and displayed both incident outcomes in history. These checks are functional application evidence. The planned participant and accessibility checks retain their own evaluation status.
+
+## Planned mobile notification checks
+
+| Check | Activity | Expected observation |
+|---|---|---|
+| MN-01 | Present a mock phone notification while the caregiver is away from the dashboard | The caregiver recognises a possible-fall alert and can indicate how to open its incident. |
+| MN-02 | In a later mobile build, let a staged alert expire while the caregiver view is closed | A notification arrives and opens the incident it refers to. |
+| MN-03 | In a later mobile build, cancel a staged alert during the countdown | The incident is marked cancelled, and a phone notification is suppressed. |

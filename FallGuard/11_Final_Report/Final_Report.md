@@ -10,7 +10,7 @@
 
 ## Abstract
 
-This report presents FallGuard, a wearable-based fall detection simulation system designed to support elderly individuals living independently and their family caregivers. The project follows a complete HCI methodology from user research through prototype implementation and evaluation planning. A Logistic Regression classifier trained on the SisFall Enhanced dataset achieves 55.1% test accuracy and a 0.531 ROC-AUC on binary fall/non-fall classification — above chance but limited, as fully disclosed in the system. The final deliverable is a working end-to-end prototype: a FastAPI backend, a Streamlit multi-page frontend with two distinct user interfaces (My Monitoring for elderly users; Caregiver Dashboard for carers), and a Device Simulator that replays real held-out test recordings. The project demonstrates that applying structured HCI methodology — personas, journey maps, task analysis, wireframes, heuristic evaluation, and usability planning — produces a significantly more user-centred design than technology-first approaches, even when the underlying ML model performance is modest.
+FallGuard is an HCI prototype for older adults living independently and their family caregivers. The browser demonstration follows a possible fall from countdown through cancellation or escalation to caregiver acknowledgement and incident history. Watch and phone concepts show how the same workflow could fit the devices people would use outside a desktop demo. The design uses scenario-based personas, task analysis, wireframes and heuristic inspection. The browser demo uses SisFall-derived inputs and a Logistic Regression component to trigger simulated alerts. The classifier has not been validated for fall detection.
 
 ---
 
@@ -36,71 +36,59 @@ This report covers user research (Section 2), HCI analysis (Section 3), requirem
 
 ---
 
-## 2. User Research
+## 2. Context of Use and Design Method
 
-### 2.1 Research Plan
+Benyon’s PACT framework (People, Activities, Contexts and Technologies) informed the use scenarios. Dix et al. distinguish evaluation through expert analysis from evaluation through user participation. This project uses a design inspection and a functional demonstration. Interviews, task-based think-aloud sessions and the System Usability Scale (SUS) were prepared as study instruments.
 
-User research aimed to answer three questions:
-- What are the daily safety concerns and fall-related anxieties of elderly individuals living alone?
-- How do family caregivers currently monitor and respond to health concerns for elderly relatives?
-- What barriers prevent elderly individuals from adopting assistive technology?
+| PACT dimension | Application to FallGuard |
+|---|---|
+| People | Margaret is an independent wearer with intermittent hand stiffness and familiarity with phone messaging. David is an employed relative responding from a distance and often checking alerts between tasks. Their profiles sit alongside variants with different access and support needs. |
+| Activities | Check the time or monitoring status, cancel a false alarm, acknowledge a possible fall and review incident history. |
+| Contexts | The wearer may be at home, distracted or moving. The caregiver may be away from a desk or interrupted at work. |
+| Technologies | The proposed watch uses a display, vibration and one physical button. A phone supports caregiver triage. Streamlit demonstrates the shared workflow locally. |
 
-The research plan included semi-structured interviews (30–45 minutes each), observation sessions, and contextual inquiry. Participant criteria were: elderly users aged 60+, living independently or in supported living, with some technology exposure; and family caregivers aged 18+ with active caring responsibility.
-
-### 2.2 Research Findings Summary
-
-The following key findings were identified through the design research process:
-
-**Pain points identified through design process:**
-1. Fear of "crying wolf" — elderly users are afraid of triggering false alarms and burdening family.
-2. Device abandonment — wearable devices are removed at night, during bathing, or due to social stigma.
-3. Caregiver anxiety and notification fatigue — caregivers receive too many low-quality alerts.
-4. Complexity and small text — mainstream apps are inaccessible to users with low digital literacy and declining vision.
-5. Lack of explainability — users do not understand what triggered an alert or whether the device is working.
-
-### 2.3 Personas
-
-#### Margaret Chen (Primary — Elderly User)
-- Age: 74 | Lives alone in a flat | Retired teacher
-- Technology experience: Smartphone (messaging, calls only), occasional tablet
-- Goals: Continue living independently; not worry her son unnecessarily; feel safe at night
-- Frustrations: Confusing apps with small text; devices that "do too much"; fear of false alarms
-- Quote: *"I just want something that tells me it's working and doesn't make a fuss."*
-
-#### David Chen (Secondary — Caregiver)
-- Age: 48 | Lives 20 minutes from Margaret | Works full time
-- Technology experience: Smartphone, laptop, works in an office
-- Goals: Know his mother is safe; get meaningful alerts quickly; keep a record for her GP
-- Frustrations: Too many false alarms from other devices; having to call to check on routine things; lack of incident history
-- Quote: *"I need to know when something has actually happened, not get a notification every time she sits down."*
+The personas, empathy maps and journeys are scenario-based design artefacts. They express design assumptions about false-alarm anxiety, reachability, interruptions, accessibility and privacy. The research instruments are included in the appendix for future use.
 
 ---
 
 ## 3. HCI Analysis
 
-### 3.1 Empathy Maps
+### 3.1 Persona variations
+
+The scenarios vary dexterity, vision, device familiarity, urgency, proximity and availability. These differences shaped the watch and phone design choices.
+
+| Role variant | Main constraint | Design consequence |
+|---|---|---|
+| Independent wearer with intermittent hand stiffness | Difficult touch control when hands are stiff or occupied | One tactile cancellation press and a persistent instruction |
+| Active, smartwatch-confident wearer | Glare and attention divided by movement | Large high-contrast timer and a vibration cue |
+| Supported wearer with reduced vision or slower responses | Extra time to read, reach and react | Legible alert and physical-device evaluation of timing and reach |
+| Remote family responder with a busy job | Short opportunities to check a phone | Active alert, event time and acknowledgement together |
+| Co-resident partner with low app familiarity | Direct in-person checks, with occasional app use | Plain-language status and visible feedback after acknowledgement |
+| Family responders sharing a rota | Responsibility varies across people and times | Clear history as a handoff cue. Shared access is outside the current implementation. |
+
+### 3.2 Empathy Maps
 
 Empathy maps were developed for both Margaret and David. Margaret's map revealed a core tension: she wants to feel safe and watched over, but also wants to maintain a sense of independence and normality. This insight directly informed the "I'm OK" cancel-alarm design — giving Margaret agency and preventing caregiver notification for false alarms.
 
 David's empathy map revealed that his anxiety peaks not during working hours (when he has routines) but in the evenings and nights when he cannot immediately respond. This informed the persistent red alert state: the alert remains visible until explicitly acknowledged.
 
-### 3.2 Problem Statement
+### 3.3 Problem Statement
 
 *"Elderly individuals living alone and their family caregivers need a way to monitor for falls that respects the elderly user's dignity and independence, minimises false alarm fatigue, and gives caregivers confident, actionable information — because current solutions are either too complex for elderly users or too intrusive to be worn consistently."*
 
-### 3.3 Journey Maps
+### 3.4 Journey Maps
 
 As-is journey maps for both personas documented their current experience:
 - **Margaret's as-is journey:** A fall at home → 10–15 minutes on the floor → crawls to phone → calls David → David drives over → outcome depends on delay. Points of failure: phone unreachable, unable to call, delay in response.
 - **David's as-is journey:** Missed call from Margaret → growing anxiety → unable to focus at work → drives to check → false alarm (she forgot to charge her phone). Points of failure: no information, no incident history, no way to know urgency.
 
-To-be journey maps showed the improved FallGuard flow: fall detected → 10-second countdown on Margaret's screen → Margaret cancels (I'm OK) or countdown expires → David notified with probability and timestamp → David acknowledges with note → History logged.
+To-be journey maps showed the improved FallGuard flow: fall detected → 10-second countdown on Margaret's screen → Margaret cancels (I'm OK) or countdown expires → an alert becomes active in the browser; the proposed phone notification would open that incident → David acknowledges with note → History logged.
 
-### 3.4 Hierarchical Task Analysis
+### 3.5 Hierarchical Task Analysis
 
 HTA decomposed the key workflows:
 - **Margaret (to-be):** Monitor status (check banner, check metrics) → respond to alert (read countdown, decide I'm OK or confirm emergency) → check device health.
-- **David (to-be):** Monitor dashboard (check KPIs, check alert card) → acknowledge alert (read details, type note, acknowledge) → review history (filter, read, export).
+- **David (to-be):** Notice an escalated alert → review the incident time and status → acknowledge it with an optional note → review history using status or cancellation filters. In the mobile design, the first step starts with a phone notification.
 
 Both HTAs informed the page structure and navigation hierarchy of the final implementation.
 
@@ -108,41 +96,23 @@ Both HTAs informed the page structure and navigation hierarchy of the final impl
 
 ## 4. Requirements and Design
 
-### 4.1 Functional Requirements (selected)
+### 4.1 Selected requirements
 
-| ID | Requirement | Priority |
-|---|---|---|
-| FR-01 | System detects falls from wearable sensor data using ML classifier | Must Have |
-| FR-02 | System sends alert to caregiver when fall detected and countdown expires | Must Have |
-| FR-03 | Elderly user can cancel alert within 10-second countdown window | Must Have |
-| FR-04 | Elderly user can confirm emergency immediately without waiting | Must Have |
-| FR-05 | Caregiver receives alert with timestamp, fall probability, and device battery | Must Have |
-| FR-06 | Caregiver can acknowledge alert and add free-text note | Must Have |
-| FR-07 | System records all incidents in persistent storage | Must Have |
-| FR-08 | Caregiver can view and filter incident history | Should Have |
-| FR-09 | System shows model performance transparency on About page | Should Have |
-
-### 4.2 Non-Functional Requirements (selected)
-
-| ID | Requirement | Measure |
-|---|---|---|
-| NFR-01 | Emergency alert response time ≤ 2 seconds from fall detection | Measured via API latency |
-| NFR-02 | My Monitoring interface: minimum font size 18pt | Verified against WCAG 2.2 |
-| NFR-03 | Colour contrast ratio ≥ 4.5:1 for all text | WCAG 2.2 AA |
-| NFR-04 | No infinite loops or blocking sleep calls in frontend | Code review |
-| NFR-05 | Ground truth hidden from non-simulator pages | Verified in UI |
-
-### 4.3 User Stories (selected)
-
-| ID | Story | Priority |
-|---|---|---|
-| US-01 | As Margaret, I want to see my monitoring status immediately when I open the app, so I know the device is working | Must Have |
-| US-03 | As Margaret, I want to cancel an alert within 10 seconds so I don't bother David unnecessarily | Must Have |
-| US-05 | As Margaret, I want an immediate "Get Help Now" button so I can call for help without waiting | Must Have |
-| US-09 | As David, I want to see the fall probability so I can judge the alert severity | Must Have |
-| US-12 | As David, I want to add a note when I acknowledge an alert so I have a record | Should Have |
+| ID | Requirement | Check |
+| --- | --- | --- |
+| FR-02 | Replay SisFall-derived demo inputs | Step submits a replay input and shows whether an alert was created |
+| FR-05 | Cancel a false alarm | During the 10-second demo countdown use I’m OK to return to normal |
+| FR-06 | Confirm a browser-demo emergency | Desktop user confirms in two steps and the incident changes to ALERTED |
+| FR-07 | Escalate on expiry | The backend computes expiry and a status request exposes the alert |
+| FR-10 | Show current status and active alerts to caregivers | Caregiver status refreshes and the alert card is prominent |
+| FR-12 | Acknowledge an alert | Acknowledgement updates status to ACKNOWLEDGED |
+| FR-15 | Store and display incident history | SQLite retains event records across browser sessions |
+| FR-20 | Notify the caregiver on mobile after escalation | Proposed phone notification opens the specific incident even if the caregiver view was closed. A prior cancellation suppresses it. |
+| NFR-09 | Transparent simulation scope | Explain which device behaviour is simulated and the limits of the demo classifier |
 
 ---
+
+The complete requirements, use cases and user stories are in the supporting documentation.
 
 ## 5. Interaction Design and Prototyping
 
@@ -155,7 +125,7 @@ Three primary user flows were designed:
 
 ### 5.2 State Transition Network
 
-The alert state machine has five states:
+The alert workflow uses these states:
 - **NORMAL:** No active incident.
 - **DETECTED:** Fall classified; countdown begins (10 seconds).
 - **CANCELLED:** User pressed I'm OK within countdown.
@@ -163,7 +133,7 @@ The alert state machine has five states:
 - **ALERTED:** Countdown expired with no action; David notified.
 - **ACKNOWLEDGED:** David responded to ALERTED or CONFIRMED.
 
-Transitions are computed server-side from the incident timestamp, ensuring consistent state regardless of client polling rate.
+The backend computes expiry from the incident timestamp on a status request.
 
 ### 5.3 Low-Fidelity Wireframes
 
@@ -189,21 +159,21 @@ The high-fidelity design system uses:
 - **Typography:** System font stack; minimum 18pt body for elderly interface
 - **Spacing:** 8px base unit; 32px+ between major sections
 
-The final implementation closely matches the high-fidelity design. Streamlit's default component library was extended with custom CSS injection where needed for font sizes.
+The desktop design and implementation share the monitoring, cancellation and caregiver-acknowledgement flows. Presentation differences in typography, spacing and widget styling are acceptable. The prior About and simulator mockups need the revised copy in the Figma file. Streamlit's default component library was extended with custom CSS injection where needed for font sizes.
 
 ### 5.5 Heuristic Evaluation
 
 A heuristic evaluation against Nielsen's 10 usability heuristics identified 8 findings. The highest-severity finding was **H7 (Flexibility and efficiency of use)**: the Device Simulator originally exposed all 56,651 test windows via a number input, which was unusable for demonstration. This was fixed by implementing a 30-window curated demo sequence with an Auto-run feature. Other findings included the absence of system status feedback during API calls (fixed with spinner overlays) and no visible confirmation that the device was actively monitoring (addressed by the status metric cards).
 
-### 5.6 WCAG 2.2 AA Compliance
+### 5.6 Accessibility design
 
-The My Monitoring interface was designed to WCAG 2.2 AA standards. Key checks:
-- Colour contrast ratios: green banner 7.1:1 ✓, amber banner 4.6:1 ✓, red banner 6.2:1 ✓
-- Minimum text size: body 18pt ✓ (larger than WCAG minimum)
-- Button labels: descriptive ("✓ I'm OK — Cancel Alert", not just "Cancel") ✓
-- Status communicates state without relying on colour alone (text + icon) ✓
+The monitoring view uses large labels and controls, high-contrast states and visible text alongside icons. These design choices are guided by WCAG 2.2. Contrast, keyboard navigation and assistive technology remain evaluation checks.
 
 ---
+
+### 5.7 Wearable and mobile concepts
+
+The watch concept has two screens: a normal time display and a possible-fall alert. The watch vibrates at alert onset and shows a large, high-contrast 10-second demo countdown. A persistent “I’m OK” instruction points toward the single raised side button. One press during the countdown cancels the alert and returns the wearer to the clock. On expiry, the intended mobile design sends a phone notification. This is the entry point when the caregiver is away from the dashboard. Tapping the notification opens the specific incident, with the active alert and acknowledgement ahead of device status and recent incidents. A cancellation before expiry suppresses the proposed notification. The browser demo exposes the active alert in the dashboard using polling. The Figma storyboard shows the device states, and interactive wiring is pending. The desktop demo includes an explicit emergency-confirmation action. The watch intentionally uses automatic escalation and a single cancellation control. The 10 seconds illustrate the demo timing. A hardware study would evaluate the response interval, button reach and force before setting a deployment default. [Watch and phone storyboard in Figma](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2)
 
 ## 6. System Architecture and Implementation
 
@@ -212,7 +182,7 @@ The My Monitoring interface was designed to WCAG 2.2 AA standards. Key checks:
 FallGuard uses a three-tier architecture:
 - **ML tier:** Python + Scikit-learn. Offline training (`train.py`), runtime inference via loaded Joblib pipeline.
 - **Backend tier:** FastAPI (Python). RESTful API, SQLite via SQLAlchemy, alert state machine, incident management.
-- **Frontend tier:** Streamlit multi-page app. Two user interfaces and two tool interfaces.
+- **Frontend tier:** Streamlit multi-page app. Monitoring, caregiver dashboard, history, simulator and About pages.
 
 All tiers run locally. No cloud services, no authentication (prototype only).
 
@@ -250,7 +220,7 @@ Fragment-to-page navigation (triggering a page switch from inside a fragment) is
 
 ### 6.5 Key Design Decisions
 
-**Ground truth visibility:** Ground truth (the actual label from the test dataset) is shown only in the Device Simulator. It is hidden from Monitoring, Caregiver, and History pages. This reflects the real-world scenario: in deployment, there is no ground truth. Showing ground truth on the monitoring page would confuse elderly users and undermine trust in the system.
+**Simulation feedback.** The Device Simulator shows the input index, demo classification and whether an incident was created.
 
 **Countdown duration:** The countdown is set to 10 seconds for the demo (configurable via `COUNTDOWN_SEC` in `routes.py`). A production system would use a longer window (30–60 seconds) to give elderly users more time to respond.
 
@@ -258,65 +228,25 @@ Fragment-to-page navigation (triggering a page switch from inside a fragment) is
 
 ---
 
-## 7. Machine Learning Pipeline
+## 7. Simulation Input and Scope
 
-### 7.1 Dataset
-
-The SisFall Enhanced dataset (Kaggle) provides pre-processed binary sensor recordings from wearable accelerometers. The held-out test partition (`x_test_3`, `y_test_3`) contains 56,652 windows of 512 samples each with binary labels (0 = non_fall, 1 = fall).
-
-Class distribution: approximately 90% non_fall, 10% fall (highly imbalanced).
-
-### 7.2 Feature Extraction
-
-Each 512-sample window is converted to 16 statistical features:
-mean, standard deviation, minimum, maximum, range, root mean square, skewness, kurtosis, zero crossing rate, mean absolute deviation, variance, 10th percentile, 25th percentile, 75th percentile, 90th percentile, and energy.
-
-### 7.3 Model
-
-**Algorithm:** Logistic Regression (`sklearn.linear_model.LogisticRegression`)  
-**Class weighting:** `class_weight='balanced'` to address class imbalance  
-**Preprocessing:** StandardScaler within a Scikit-learn Pipeline  
-**Export:** `joblib.dump()` to `fall_detection/models/fall_detection_pipeline.joblib`
-
-### 7.4 Results
-
-| Metric | Value |
-|---|---|
-| Test Accuracy | 55.1% |
-| ROC-AUC | 0.531 |
-| Fall Recall | 41.9% |
-| Non-fall Recall | 58.4% |
-
-**Interpretation:** Performance is above chance (50% accuracy, 0.5 ROC-AUC) but significantly below production-grade systems. This is expected and appropriate for an undergraduate prototype using a 1D pre-normalised feature signal and Logistic Regression. The constraints were intentional: the project brief mandated Logistic Regression, and the dataset provides a 1D pre-normalised signal rather than raw 6-axis sensor data.
-
-The modest performance is prominently disclosed in the About page and throughout documentation. FallGuard demonstrates HCI methodology, not state-of-the-art fall detection.
+The browser demo uses SisFall-derived inputs and a Logistic Regression component to trigger simulated alerts. The classifier has not been validated for fall detection. The local simulator reads the files named x_test_3 and y_test_3 through its existing demo adapter. The model output acts as a trigger for the alert state machine. Event scores shown by a technical interface are uncalibrated outputs and carry no estimated real-world likelihood.
 
 ---
 
 ## 8. Evaluation
 
-### 8.1 Evaluation Approach
+### 8.1 Evaluation Methods
 
-A usability evaluation plan was designed using a task-based think-aloud protocol. The plan specifies 5–7 elderly users and 5–7 caregivers completing five tasks each, followed by the System Usability Scale (SUS) questionnaire.
+The design inspection applies Nielsen’s ten usability heuristics to the alert workflow. It examines whether the status is visible, the language is familiar, the user can cancel an error, and the caregiver receives feedback after acknowledgement. Accessibility checks address legibility, colour-independent cues and interaction targets. Functional checks cover application behaviour under specified scenarios.
 
-**Research questions:**
-- RQ-01: Can elderly users identify monitoring status within 15 seconds?
-- RQ-02: Can elderly users cancel a false alarm within the 10-second window?
-- RQ-06: Does the system achieve a mean SUS score above 68 (acceptable threshold)?
+### 8.2 Functional evidence
 
-**Evaluation instruments:** See `09_Evaluation/Evaluation_Plan.md`, `SUS_Questionnaire.md`, `Participant_Results_Template.md`, and `Evaluation_Report_Template.md`.
+The 11 existing API tests passed. A Streamlit walkthrough against FastAPI and an isolated SQLite database confirmed replay to countdown, false-alarm cancellation, timer expiry, caregiver acknowledgement and persistence in the history view.
 
-### 8.2 Evaluation Status
+### 8.3 Participant Evaluation Plan
 
-The evaluation methodology, instruments (SUS questionnaire, task scenarios, test plan), and reporting templates are prepared as part of the HCI methodology deliverables.
-
-### 8.3 Expected Outcomes
-
-Based on the design decisions made and heuristic evaluation findings already addressed, the design is expected to:
-- Score ≥ 68 on SUS (Good/Acceptable) for the caregiver dashboard, given its relatively conventional UI.
-- Score lower for the elderly user interface due to the inherent difficulty of designing for older adults with low technology confidence — but the large font, plain language, and minimal navigation are expected to mitigate this.
-- Show high success rates on E1 (identify status) and C1 (check dashboard status), as these are presented immediately on page load with prominent visual design.
-- Show lower success rates on E3 (cancel within 10-second countdown), as the countdown window is tight for elderly users.
+A planned formative study uses task-based think-aloud sessions and post-task questions. A proposed post-session SUS questionnaire measures perceived usability. Example tasks include cancelling a staged alert at the watch, using a staged phone notification to locate and acknowledge the corresponding incident, and finding a previous incident. The included study templates contain no participant results.
 
 ---
 
@@ -324,7 +254,7 @@ Based on the design decisions made and heuristic evaluation findings already add
 
 ### 9.1 What Worked Well
 
-**HCI methodology added real value.** The structured user research process — even as a design exercise rather than live research — forced engagement with real user needs and produced design decisions that are demonstrably more user-centred than a technology-first approach would have produced. The "I'm OK" false alarm cancellation, the two-step emergency confirmation, and the hidden ground truth are all direct results of persona analysis and journey mapping.
+**HCI methodology added real value.** The structured user research process — even as a design exercise rather than live research — forced engagement with real user needs and produced design decisions that are demonstrably more user-centred than a technology-first approach would have produced. The "I'm OK" false alarm cancellation, the two-step emergency confirmation, and the simplified simulator feedback are all direct results of persona analysis and journey mapping.
 
 **Server-side state management.** Computing the alert state server-side from timestamps rather than tracking it client-side eliminated a whole class of potential bugs and race conditions.
 
@@ -332,36 +262,36 @@ Based on the design decisions made and heuristic evaluation findings already add
 
 ### 9.2 Limitations
 
-**ML model performance.** 55.1% accuracy is insufficient for a production fall detection system. A production system would use raw multi-axis sensor data, deeper feature engineering, and potentially a CNN or LSTM architecture.
+**Simulation scope.** The classifier is used to generate demonstration events. A deployment study would require a verified sensor pipeline and a separate validation protocol.
 
 **Single user (prototype).** The system has no authentication. In a real system, Margaret's data would be private to her and David.
 
 **No physical device.** The simulation replays historical recordings. Real deployment would require a Bluetooth-connected wearable and real-time streaming.
 
-**Small demo dataset.** The 30-window curated demo sequence was hand-selected for demonstration purposes. Users of the full system could browse all 56,652 test windows, but the demo sequence provides a better evaluation experience.
+**Small demo dataset.** The simulator offers a repeatable 30-input sequence and a custom input index. The sequence supports the walkthrough.
 
 ### 9.3 Future Work
 
 1. **Real usability evaluation:** Conduct the planned evaluation sessions (5–7 elderly, 5–7 caregivers), apply SUS, and iterate on the design.
-2. **Improved ML:** Explore LSTM or CNN architectures on raw 6-axis sensor data to improve fall recall.
+2. **Validate the sensing pipeline:** Verify the data format and evaluate a model on correctly paired, representative sensor data.
 3. **Real-time streaming:** Replace the simulator with a Bluetooth streaming pipeline from a real wearable.
 4. **Authentication and multi-user support:** Add user accounts so multiple elderly/caregiver pairs can use the system independently.
-5. **Push notifications:** Replace polling with WebSocket or push notifications so David receives alerts without keeping a browser tab open.
-6. **Longitudinal deployment study:** Evaluate whether elderly users maintain device wear rates over weeks, addressing the device abandonment problem identified in user research.
+5. **Mobile delivery and evaluation:** Implement phone push for escalated incidents, support tapping through to the relevant alert, and verify behaviour when the caregiver view is closed or notifications are disabled. Mobile push is a core design requirement.
+6. **Longitudinal deployment study:** Evaluate whether elderly users maintain device wear rates over weeks, to examine when people choose to stop wearing the device.
 
 ---
 
 ## 10. Conclusion
 
-FallGuard successfully demonstrates a complete HCI-to-implementation pipeline for a fall detection support system. Beginning with structured user research that identified five key pain points — false alarm anxiety, device abandonment, notification fatigue, accessibility barriers, and lack of explainability — the project produced a working prototype with demonstrably user-centred design decisions embedded throughout.
-
-The system achieves 55.1% test accuracy with Logistic Regression on the SisFall Enhanced dataset — above chance, but limited, as fully disclosed. The HCI contribution of this project is not in the ML performance, but in the methodology: the structured process from empathy maps and personas through journey maps, task analysis, wireframes, heuristic evaluation, and usability planning produced a richer design than technology-first development would have.
-
-The 10-second false alarm window, the auto-navigation on fall detection, the note-on-acknowledge feature, and the ground truth visibility restriction are all concrete design decisions that can be traced back through the traceability matrix to specific user research pain points. This end-to-end traceability is the core academic contribution of the FallGuard project.
+FallGuard demonstrates the proposed alert workflow from wearer to caregiver as a local academic prototype. A short countdown gives the wearer a chance to cancel an erroneous alert. The caregiver can review the event, acknowledge it and revisit it in history. The supported design artefacts connect those interactions to scenario-based needs, task analysis and observable test cases. The watch and mobile concepts carry the same interaction into the intended context of use, with phone notification as the caregiver’s entry point after escalation.
 
 ---
 
 ## References
+
+Benyon, D. (2019). *Designing User Experience: A Guide to HCI, UX and Interaction Design* (4th ed.). Pearson. [Publisher page](https://www.pearson.com/en-gb/subject-catalog/p/Benyon-Designing-User-Experience-A-guide-to-HCI-UX-and-interaction-design-4th-Edition/P200000003706?view=educator)
+
+Dix, A., Finlay, J., Abowd, G. D., & Beale, R. (2004). *Human-Computer Interaction* (3rd ed.). Pearson. [Publisher page](https://www.pearson.com/en-gb/subject-catalog/p/Dix-Human-Computer-Interaction-3rd-Edition/P200000008804/9780130461094)
 
 Bangor, A., Kortum, P., & Miller, J. (2008). An empirical evaluation of the System Usability Scale. *International Journal of Human–Computer Interaction*, 24(6), 574–594.
 
@@ -373,7 +303,7 @@ Nielsen, J. (1994). *Usability Engineering*. Morgan Kaufmann.
 
 NICE (2013). *Falls in older people: assessing risk and prevention*. NICE Guideline CG161. National Institute for Health and Care Excellence.
 
-SisFall Enhanced Dataset (2023). *SisFall: A Fall and Movement Dataset* (Enhanced version). Kaggle. DOI: [as cited in dataset source].
+Sucerquia, A., López, J. D., & Vargas-Bonilla, J. F. (2017). *SisFall: A Fall and Movement Dataset*. Sensors, 17(1), 198. https://doi.org/10.3390/s17010198
 
 W3C (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation. Retrieved from https://www.w3.org/TR/WCAG22/
 
@@ -381,4 +311,4 @@ W3C (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendatio
 
 *Report author: M. Adil Nadeem (BSEF23M509)  
 Instructor: Dr. Mudassira Arshad  
-Word count: approximately 3,200 words (excluding tables and code)*
+Word count: See final exported report*

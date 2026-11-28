@@ -8,7 +8,7 @@
 |---|---|---|
 | S0 | MONITORING | Normal monitoring — no alert active |
 | S1 | FALL_DETECTED | Model prediction above threshold; awaiting user response |
-| S2 | COUNTDOWN | 30-second countdown running |
+| S2 | COUNTDOWN | 10-second demo countdown running |
 | S3 | CANCELLED | User cancelled; false alarm confirmed |
 | S4 | CONFIRMED | User confirmed emergency |
 | S5 | EXPIRED | Countdown reached zero without user action |
@@ -28,7 +28,7 @@
 | S1 | Countdown starts automatically | — | S2 | Timer appears; "I Am Fine" and "Call for Help" visible |
 | S2 | User taps "I Am Fine" | In S2 or S1 | S3 | "Alert cancelled" confirmation |
 | S2 | User taps "Call for Help" | In S2 or S1 | S4 | "Alert sent to carer" confirmation |
-| S2 | 30 seconds elapse | No user action | S5 | Screen shows "No response — alert sent" |
+| S2 | 10 seconds elapse | No user action | S5 | Screen shows "No response — alert sent" |
 | S3 | — | — | S0 | Return to normal monitoring |
 | S4 | — | — | S6 | Caregiver dashboard shows new alert |
 | S5 | — | — | S6 | Caregiver dashboard shows new alert |

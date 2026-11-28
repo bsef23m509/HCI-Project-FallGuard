@@ -19,7 +19,7 @@
         v
 [Status: FALL_DETECTED]
 [UI: Red banner "Possible Fall Detected"]
-[Countdown starts: 30 seconds]
+[Countdown starts: 10 seconds]
         |
         v
 [User sees alert screen]

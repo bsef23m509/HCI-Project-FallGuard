@@ -32,12 +32,11 @@ cd E:\University\HCI\project\FallGuard
 ```
 
 Training takes approximately 2–10 minutes on a laptop CPU.
-You will see a progress log and final test metrics.
+Training logs progress while producing a demo model artifact.
 
 Output files created:
 - `fall_detection/models/fall_detection_pipeline.joblib`
 - `fall_detection/models/metadata.json`
-- `fall_detection/results/evaluation_metrics.json`
 
 ---
 
@@ -81,7 +80,7 @@ A large status card at the top shows the current monitoring state:
 
 1. Click **▶ Run Simulation** to send the next test-set window to the model.
 2. The status card updates immediately.
-3. If a fall is detected, a 30-second countdown begins automatically.
+3. If a fall is detected, a 10-second demo countdown begins automatically.
 
 ### Cancelling a false alarm
 
@@ -124,7 +123,7 @@ The top row shows four metrics:
 The **Incident History** section lists the 20 most recent incidents.
 Expand any row to see full details including:
 - Predicted class and confidence
-- Ground truth label (from dataset)
+- Demo classification and whether an alert was created
 - Alert status and timestamps
 - Whether it was a false alarm
 - Caregiver note (if added)
@@ -161,3 +160,7 @@ Expand any row to see full details including:
 - The dataset does not contain participant IDs; subject-independence cannot be guaranteed.
 - Battery percentage is randomly simulated at detection time.
 - The model uses pre-segmented windows; it does not process continuous raw sensor streams.
+
+## Intended device interaction
+
+The watch concept has two screens: a normal time display and a possible-fall alert. The watch vibrates at alert onset and displays a 10-second demo countdown. A single physical side-button press during the countdown cancels the alert and returns the wearer to the clock. If the timer expires, the proposed mobile experience sends a phone notification that opens the active incident. The concept places acknowledgement before device status and recent incidents. For the browser demo, check the Caregiver Dashboard directly. The browser shows a simulated in-app alert. Use the local browser application for the running demonstration.

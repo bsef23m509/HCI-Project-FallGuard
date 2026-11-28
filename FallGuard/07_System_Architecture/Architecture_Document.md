@@ -80,7 +80,7 @@ frontend/app.py (Streamlit)
 
 | Property | Value |
 |---|---|
-| Input | 512-timestep 1-D float32 signal window |
+| Input | 512-value segment consumed by the legacy demo adapter |
 | Feature extraction | 16 statistical features (see feature_extraction.py) |
 | Scaling | StandardScaler (zero mean, unit variance) |
 | Classifier | LogisticRegression(solver='lbfgs', C=1.0, max_iter=2000, class_weight='balanced') |
@@ -125,3 +125,7 @@ ALERTED  ──► ACKNOWLEDGED (caregiver ack)
 - SQLite is not suitable for concurrent multi-user production use.
 - Streamlit is single-threaded; not suitable for real-time streaming without extensions.
 - All notifications are simulated; no SMS, push, or phone capability.
+
+## Intended devices
+
+The watch concept has two screens: a normal time display and a possible-fall alert. The watch vibrates at alert onset and displays a 10-second demo countdown. A single physical side-button press during the countdown cancels the alert and returns the wearer to the clock. If the timer expires, the alert goes to the caregiver. The mobile caregiver concept prioritises the active alert, acknowledgement, device status and recent incidents. The Figma concepts sit outside the local FastAPI and Streamlit runtime.

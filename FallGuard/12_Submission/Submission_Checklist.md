@@ -25,9 +25,9 @@
 | 1.12 | Acknowledge with note works; note echoed in success message | ☐ | |
 | 1.13 | Incident History table loads and shows all incidents | ☐ | |
 | 1.14 | History filter controls work (status, false alarm) | ☐ | |
-| 1.15 | Ground truth does NOT appear on Monitoring, Caregiver, or History pages | ☐ | |
-| 1.16 | Ground truth DOES appear on Device Simulator (labels and results table) | ☐ | |
-| 1.17 | About page shows model disclaimer and correct metrics (55.1%, 0.531) | ☐ | |
+| 1.15 | Monitoring, Caregiver and History use plain-language event status | ☐ | |
+| 1.16 | Device Simulator shows replay progress and incident creation | ☐ | |
+| 1.17 | About page explains the simulation scope | ☐ | |
 
 ---
 
@@ -36,10 +36,10 @@
 | # | Item | Status | Notes |
 |---|---|---|---|
 | 2.1 | `fall_detection/models/fall_detection_pipeline.joblib` exists | ☐ | |
-| 2.2 | `fall_detection/models/training_metrics.json` exists with correct metrics | ☐ | |
+| 2.2 | `fall_detection/models/metadata.json` identifies the classifier as an unvalidated demo component | ☐ | |
 | 2.3 | `fall_detection/src/train.py` runs without error on clean environment | ☐ | |
 | 2.4 | Model uses Logistic Regression (confirmed in joblib, not NN or RF) | ☐ | |
-| 2.5 | Test accuracy ≥ 50% (acceptable for imbalanced binary dataset) | ☐ | Actual: 55.1% |
+| 2.5 | Replay inputs generate demo events | ☐ | Verify against the local simulator |
 | 2.6 | Dataset source (SisFall Enhanced) documented in README | ☐ | |
 
 ---
@@ -49,7 +49,7 @@
 | # | Item | Status | Notes |
 |---|---|---|---|
 | 3.1 | `Research_Plan.md` — research questions, methods, participant criteria | ☐ | |
-| 3.2 | `Interview_Guide.md` — interview questions per persona | ☐ | |
+| 3.2 | `Interview_Questions.md` — interview questions per persona | ☐ | |
 | 3.3 | `Observation_Checklist.md` — session observation template | ☐ | |
 | 3.4 | `Participant_Consent_Form.md` — consent form with ethics info | ☐ | |
 | 3.5 | `Interview_Notes_Template.md` — post-session notes template | ☐ | |
@@ -166,7 +166,7 @@
 | # | Item | Status | Notes |
 |---|---|---|---|
 | 14.1 | Presentation slides created (PowerPoint, PDF, or Google Slides) | ☐ | |
-| 14.2 | Slides cover: problem, personas, journey map, design, demo, evaluation | ☐ | |
+| 14.2 | Slides cover the problem, personas, journey, watch-to-phone notification flow, browser demo and evaluation | ☐ | |
 | 14.3 | Slides do not exceed maximum time limit (check brief) | ☐ | |
 
 ---
@@ -177,7 +177,7 @@
 |---|---|---|---|
 | 15.1 | `Final_Report.md` — comprehensive project report | ☐ | |
 | 15.2 | Report covers all required sections per prompt PART 13.3 | ☐ | |
-| 15.3 | Model metrics in report match actual `training_metrics.json` values | ☐ | |
+| 15.3 | Report explains the role and limits of the demo classifier | ☐ | |
 | 15.4 | Report word count is within submission guidelines | ☐ | |
 
 ---
@@ -186,13 +186,9 @@
 
 | # | Item | Status | Notes |
 |---|---|---|---|
-| 16.1 | `Demo_Video_Script.md` — 10-scene narrated script | ☐ | |
-| 16.2 | `AI_Usage_and_Prompts.md` — full AI usage disclosure | ☐ | |
-| 16.3 | `Submission_Checklist.md` — this document | ☐ | |
-| 16.4 | Demo video recorded (`FallGuard_Demo_v1.mp4`) | ☐ | |
-| 16.5 | Demo video is 3–5 minutes duration | ☐ | |
-| 16.6 | Demo video exported as MP4, H.264, 1080p | ☐ | |
-| 16.7 | Demo video has captions for accessibility | ☐ | |
+| 16.1 | `AI_Usage_and_Prompts.md` — full AI usage disclosure | ☐ | |
+| 16.2 | `Submission_Checklist.md` — this document | ☐ | |
+| 16.3 | Video submission | Deferred | Outside the current submission review |
 
 ---
 
@@ -202,7 +198,7 @@
 |---|---|---|---|
 | 17.1 | `README.md` — project overview, setup instructions, run commands | ☐ | |
 | 17.2 | `requirements.txt` — all Python dependencies pinned to versions | ☐ | |
-| 17.3 | `PROJECT_COMPLETION_REPORT.md` — updated with actual metrics | ☐ | |
+| 17.3 | `PROJECT_COMPLETION_REPORT.md` — updated to reflect the HCI scope and prototype checks | ☐ | |
 | 17.4 | `.gitignore` exists and excludes `fallguard.db`, `*.joblib`, `__pycache__` | ☐ | |
 
 ---
@@ -214,8 +210,8 @@
 | 18.1 | Full demo walkthrough completed end-to-end without errors | ☐ | |
 | 18.2 | All [PENDING] sections in documents are either filled or explicitly noted as requiring real participant data | ☐ | |
 | 18.3 | No hardcoded absolute paths that only work on developer's machine | ☐ | |
-| 18.4 | All model metrics in documents match `training_metrics.json` (55.1%, 0.531, 41.9%) | ☐ | |
-| 18.5 | Ground truth is hidden from all non-simulator pages | ☐ | |
+| 18.4 | App, report, slides and Figma describe the same simulation scope | ☐ | |
+| 18.5 | Device concepts document vibration, cancellation, the proposed phone notification and caregiver acknowledgement | ☐ | |
 | 18.6 | AI usage document is complete and honest | ☐ | |
 | 18.7 | Submission package zipped and named per brief requirements | ☐ | |
 | 18.8 | Submission uploaded before deadline | ☐ | Deadline: [CHECK BRIEF] |

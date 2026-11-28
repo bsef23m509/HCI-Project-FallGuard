@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | H1 | Visibility of system status | GOOD | 0–1 | Status always visible; countdown auto-refreshes |
 | H2 | Match between system and real world | GOOD | 1 | Plain language; some technical terms remain |
-| H3 | User control and freedom | GOOD | 1 | 30-second cancel; caregiver acknowledge |
+| H3 | User control and freedom | GOOD | 1 | 10-second cancel; caregiver acknowledge |
 | H4 | Consistency and standards | GOOD | 1 | Streamlit conventions followed throughout |
 | H5 | Error prevention | MODERATE | 2 | No confirmation dialog before "Get Help Now" |
 | H6 | Recognition rather than recall | GOOD | 1 | Navigation always visible; history is searchable |
@@ -28,7 +28,7 @@
 | H# | Heuristic | Rating | Severity | Key finding |
 |---|---|---|---|---|
 | H11 | Safety-critical action confirmation | POOR | 3 | "Get Help Now" triggers irreversible action without confirmation |
-| H12 | Honest uncertainty communication | GOOD | 1 | Model performance documented; probability scores shown |
+| H12 | Honest uncertainty communication | GOOD | 1 | The About page explains the simulated scope |
 
 ---
 
@@ -59,9 +59,9 @@
 
 **Minor issue (Severity 1):**
 - "Fall probability: 0.731" is shown to the elderly user. While technically accurate, this may be confusing. Plain-language alternative: "The sensor thinks this might be a fall."
-- "Ground truth" is a machine-learning term shown in the history table, visible to caregivers. Should be "Actual label (from dataset)."
+- **Technical labels (Severity 1):** The simulator should use the terms “Demo input” and “Demo classification”.
 
-**Recommendation:** Replace "fall probability" with "sensor confidence" in the monitoring page; replace "ground truth" with "actual label" in history.
+- **Recommendation:** Use plain-language event labels and keep technical details in the simulator.
 
 ---
 
@@ -69,7 +69,7 @@
 **Principle:** Support undo and exit.
 
 **Positive findings:**
-- Margaret can cancel a false alarm during the 30-second countdown — this is a clear undo mechanism.
+- Margaret can cancel a false alarm during the 10-second demo countdown — this is a clear undo mechanism.
 - Caregiver can add or omit a note; note is optional.
 - Navigation between all pages is always available.
 
@@ -172,7 +172,7 @@
 
 ---
 
-### H11 — Safety-Critical Action Confirmation 🔴 POOR (Severity 3)
+### H11 — Supplementary safety-critical action check 🔴 POOR (Severity 3)
 **Domain-specific heuristic:** Irreversible actions in safety-critical systems must require explicit confirmation.
 
 **Issue:** "Get Help Now" is an irreversible action (once confirmed, the incident becomes ALERTED and cannot be cancelled by the elderly user). Pressing it accidentally — especially likely during a stumble when hands are unsteady — creates a false alert that the caregiver must resolve, potentially causing unnecessary distress and "cry-wolf" effects that reduce trust in future alerts.
@@ -188,13 +188,13 @@ Both buttons must be large (≥ 56px), clearly labelled, and have contrasting co
 
 ---
 
-### H12 — Honest Uncertainty Communication ✅ GOOD
+### H12 — Supplementary scope communication check ✅ GOOD
 **Domain-specific heuristic:** Healthcare systems must accurately represent the confidence and limitations of automated decisions.
 
 **Positive findings:**
 - Fall probability displayed on every incident card and in the monitoring status strip.
-- About page reports actual model metrics (55.1% accuracy, 0.531 AUC) with a clear warning that this is near-chance.
-- Incident history shows both "Predicted" and "Ground truth" columns side by side for direct model accuracy assessment.
+- About explains the prototype’s simulation scope and the role of the demo classifier.
+- Incident History shows the status, timing, cancellation flag and any caregiver note.
 - Academic disclaimer prominent on multiple pages.
 
 ---
@@ -208,7 +208,7 @@ Both buttons must be large (≥ 56px), clearly labelled, and have contrasting co
 | 3 | Simulator does not disable during alert | H5 | 2 | Disable step/auto-run when alert active |
 | 4 | "Fall probability" jargon in elderly view | H2 | 2 | Replace with "sensor confidence" |
 | 5 | No confirmation dialog on acknowledge | H3 | 1 | Add tooltip explaining action is permanent |
-| 6 | "Ground truth" jargon in history table | H2 | 1 | Rename to "Actual label" |
+| 6 | Technical jargon in simulator | H2 | 1 | Use "Demo input" and "Demo classification" |
 | 7 | Backend errors show raw strings | H9 | 2 | Wrap errors in friendly user messages |
 | 8 | KPI row overflow on narrow screens | H8 | 1 | Test and fix mobile layout |
 
@@ -216,7 +216,16 @@ Both buttons must be large (≥ 56px), clearly labelled, and have contrasting co
 
 ## Overall Assessment
 
-FallGuard demonstrates strong compliance with most of Nielsen's heuristics. The most significant issue is the lack of a confirmation step before the "Get Help Now" action (H11, Severity 3). The system is well-suited as a research prototype demonstrating HCI principles, but would require resolution of the Severity 2–3 issues before deployment to real users, even in a pilot.
+The desktop browser now uses two-step emergency confirmation, which addresses the original single-press finding. The physical watch concept uses a single cancellation action and automatic escalation. Further design inspection should check the watch instruction, the countdown and the caregiver acknowledgement feedback.
 
 **Estimated SUS score (pre-testing prediction):** 68–74 (marginal to good)  
 **Primary barrier to higher score:** "Get Help Now" irreversibility; raw error messages.
+
+## Watch and mobile inspection criteria
+
+| Heuristic | Watch concept | Caregiver phone concept |
+|---|---|---|
+| Visibility of system status | A vibration cue and visible timer signal the pending alert. | The alert stays prominent until acknowledged, then shows a confirmation. |
+| User control and freedom | One clearly signposted physical button cancels the pending alert. | The caregiver can acknowledge the event and review the incident history. |
+| Recognition rather than recall | The cancellation instruction stays on the alert screen. | Event time, status and the primary action appear together. |
+| Aesthetic and minimalist design | Clock and alert are the two watch screens. | Active alert precedes device status and recent incidents. |

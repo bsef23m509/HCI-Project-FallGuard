@@ -235,8 +235,7 @@
 - Columns: ID, Time, Predicted, Fall prob., Confidence, Status, False alarm, Carer note
 
 ### Model Note Expander
-- `st.expander("📊 Model performance note")`
-- `st.warning()` with academic disclaimer — 55.1% accuracy, 0.531 ROC-AUC
+- `st.expander("📊 Simulation scope")`
 
 ---
 
@@ -251,7 +250,7 @@
 
 ### Last Result Card
 - `st.error()` for fall predictions (red), `st.success()` for non-fall (green)
-- Shows: predicted class, fall probability, ground truth (simulator only)
+- Shows the demo classification and whether a simulated alert was created
 
 ### Controls Row (4 columns)
 - Col 1: Next step info caption
@@ -269,23 +268,9 @@
 
 ---
 
-## Screen 10 — About Page
+## Screen 10 — About FallGuard
 
-### Disclaimer Banner
-- `st.error()` — prominent red warning box
-- Text: "ACADEMIC PROTOTYPE — NOT A CERTIFIED MEDICAL DEVICE"
-
-### Model Metrics
-- `st.container(horizontal=True)` — 3 metric cards
-- Card 1: Accuracy 55.1%
-- Card 2: ROC-AUC 0.531
-- Card 3: Fall Recall 41.9%
-- All values loaded from `GET /model/info` endpoint (live data)
-
-### Technical Details
-- `st.markdown()` table: Model type, Dataset, Window size, Features, Test windows
-
----
+Introduce the interaction demonstrated by the local software, the intended watch and phone, and the role of the unvalidated demo classifier. Use plain language and reserve this screen for scope information.
 
 ## Figma Import Guide
 
@@ -310,3 +295,7 @@ If reimplementing these screens in Figma:
 7. **Share link** with "can view" access for user testing.
 
 **Note:** The working Streamlit implementation is the primary interactive prototype. Figma would be used for high-fidelity visual design iteration only.
+
+## Target-device concepts
+
+See [Wearable and Mobile Concepts](Wearable_and_Mobile/Wearable_and_Mobile_Concepts.md) for the intended watch and phone interactions. The Streamlit desktop demonstrates the shared workflow. Different layouts and input methods suit each device.

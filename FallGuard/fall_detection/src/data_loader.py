@@ -3,8 +3,8 @@ FallGuard - Data Loader
 Loads the SisFall Enhanced pre-segmented binary dataset.
 
 Dataset discovery: The dataset is binary numpy arrays (float32 for X, uint8 for y).
-Each sample is a 512-timestep 1D signal window. Only 2 classes exist: 0=non_fall, 1=fall.
-No participant IDs are available from these binary files.
+The existing demo consumes 512-value segments and legacy per-byte trigger codes.
+See docs/dataset_inspection.md for the one-hot label layout used by the archive.
 """
 
 import numpy as np
@@ -49,8 +49,7 @@ def load_dataset(data_dir: str | Path) -> dict:
     X_val   = load_X("x_val_3").reshape(len(y_val),   WINDOW_SIZE)
     X_test  = load_X("x_test_3").reshape(len(y_test), WINDOW_SIZE)
 
-    # weights_3.txt has 3 entries but only 2 classes exist in the data.
-    # We use inverse-frequency weighting during training instead.
+    # Retain the source weights for inspection. The demo fit uses balanced weights.
     raw_weights = np.loadtxt(data_dir / "weights_3.txt")
 
     return {

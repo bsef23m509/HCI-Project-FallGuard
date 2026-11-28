@@ -262,7 +262,7 @@
 
 **Annotations:**
 - **F1 — Alert Card:** Red-bordered card. Only shown for ALERTED incidents. Collapses after acknowledgement.
-- **F2 — Details:** Timestamp, fall probability (not ground truth), battery.
+- **F2 — Details:** Timestamp, incident status and simulated battery.
 - **F3 — Note Input:** Optional free-text field. Saved on acknowledgement.
 - **F4 — Acknowledge Button:** Full-width within card. Single click acknowledges and saves note.
 
@@ -323,15 +323,13 @@
 ║  Total: 7  |  Alerted: 3  |  Cancelled: 2        ║
 ║                                                  ║
 ║  ─────────────────────────────────────────────  ║
-║  ⚠ Model performance note [▼ expand]            ║
 ╚══════════════════════════════════════════════════╝
 ```
 
 **Annotations:**
 - **H1 — Filter Row:** Status multiselect and false alarm radio group. Collapsible expander.
-- **H2 — Table:** Columns: ID, Time, Predicted class, Fall probability (progress bar column), Status (icon + text). No "Ground truth" column (removed per user requirement).
+- **H2 — Table:** Columns: ID, Time, Demo classification and incident status (icon + text).
 - **H3 — Summary Metrics:** KPI row above or below table.
-- **H4 — Model Note:** Collapsible academic disclaimer about 55.1% accuracy.
 
 ---
 
@@ -348,20 +346,20 @@
 ║  Step 8 / 30  ████████░░░░░░░░░░░░░░░░░░░░  27% ║
 ║                                                  ║
 ║  ┌────────────────────────────────────────────┐  ║
-║  │  ✓  Non Fall · fall prob 0.093 · GT: Non   │  ║
+║  │  ✓  Demo classification: Non Fall        │  ║
 ║  └────────────────────────────────────────────┘  ║
 ║           [LAST RESULT — SUCCESS BOX]            ║
 ║                                                  ║
 ║  ┌─────────────┬──────────┬──────────┬───────┐   ║
 ║  │  Next: win  │  ► Step  │ ▶ Auto-  │  ↺    │   ║
 ║  │  idx 1234   │          │   run    │       │   ║
-║  │  GT: Fall   │          │          │       │   ║
+║  │  Input only │          │          │       │   ║
 ║  └─────────────┴──────────┴──────────┴───────┘   ║
 ║           [CONTROLS ROW: 4 COLUMNS]              ║
 ║                                                  ║
 ║  ─────────────────────────────────────────────  ║
 ║  Steps sent: 8 | Falls pred: 2 | Alerts: 1      ║
-║  GT falls: 3                                     ║
+║  Demo alerts                                     ║
 ║                                                  ║
 ║  ▌ Fall probability chart (bar chart)            ║
 ║  ▌▌  ▌▌▌  ▌▌  ▌  ▌▌▌  ▌  ▌▌▌▌                  ║
@@ -398,9 +396,6 @@
 ║  🧠  Model Information                           ║
 ║                                                  ║
 ║  ┌──────────┐ ┌──────────┐ ┌──────────┐         ║
-║  │ Accuracy │ │ ROC-AUC  │ │  Fall    │         ║
-║  │  55.1%   │ │  0.531   │ │ Recall   │         ║
-║  │          │ │          │ │  41.9%   │         ║
 ║  └──────────┘ └──────────┘ └──────────┘         ║
 ║                                                  ║
 ║  Model type: Logistic Regression (Scikit-learn)  ║

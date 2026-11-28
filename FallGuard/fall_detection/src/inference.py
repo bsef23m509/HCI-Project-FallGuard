@@ -114,7 +114,6 @@ class FallDetector:
             "feature_names": self.feature_names,
             "threshold":     self.threshold,
             "training_date": self.metadata.get("training_date"),
-            "test_metrics":  self.metadata.get("evaluation", {}).get("test", {}),
         }
 
 

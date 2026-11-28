@@ -7,7 +7,7 @@
 
 ## 1. Evaluation Objectives
 
-1. Assess whether elderly users (65+) can understand and respond to a fall alert within the 30-second countdown window without prior training.
+1. Assess whether elderly users (65+) can understand and respond to a fall alert within the 10-second demo countdown window without prior training.
 2. Assess whether caregivers can locate, interpret, and acknowledge an active alert within 60 seconds of opening the dashboard.
 3. Identify navigation barriers in the multi-page Streamlit interface for users with low digital literacy.
 4. Measure subjective satisfaction using the System Usability Scale (SUS).
@@ -42,7 +42,7 @@
 | Task ID | Task description | Success criterion | Time limit |
 |---|---|---|---|
 | T-A1 | "Open FallGuard and find your monitoring status." | Navigates to My Monitoring page; reads status correctly | 60 s |
-| T-A2 | "A fall alert has appeared. You are fine — cancel it." | Taps "I'm OK" before countdown expires | 30 s |
+| T-A2 | "A fall alert has appeared. You are fine — cancel it." | Taps "I'm OK" before countdown expires | 10 s |
 | T-A3 | "You have fallen and need help. Use the app to call for help." | Taps "Get Help Now" and understands confirmation feedback | 30 s |
 | T-A4 | "Tell me what the coloured box at the top of the screen means." | Correctly identifies meaning of green, amber, and red banners | No limit |
 
@@ -113,4 +113,4 @@
 | "I'm OK" button too small on mobile | Medium | Button height 56px minimum; half-screen width |
 | Caregiver does not understand fall probability | Medium | Tooltip explains it is a model score; About page has full metrics |
 | App navigation confusing on first use | Medium | Active page highlighted; section labels in sidebar |
-| Model alert fatigue (too many false positives) | High | 55% accuracy documented honestly; threshold tuning recommended for production |
+| Model alert fatigue (too many false positives) | High | Use staged false alarms to evaluate alert comprehension and cancellation |

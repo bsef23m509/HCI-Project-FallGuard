@@ -88,3 +88,7 @@
 > **Note:** Interview findings, personas, and journey maps are marked PROVISIONAL
 > until actual interviews are completed. Provisional artefacts are based on
 > domain knowledge and published HCI literature on fall detection UX.
+
+## Method and analysis
+
+Benyon’s PACT framework structures the interview prompts around people, activities, contexts and technologies. Interview participants would describe their current practices before seeing the prototype. Analyse future responses through recurring themes and retain exceptions. The separate expert inspection and planned user participation follow the evaluation distinction in Dix et al. (2004, chapter 9).

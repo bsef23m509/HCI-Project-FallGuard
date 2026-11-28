@@ -2,7 +2,6 @@
 FallGuard — Incident History
 
 Full filterable table of all recorded incidents.
-Useful for reviewing model accuracy over a demo session.
 """
 
 import streamlit as st
@@ -72,7 +71,7 @@ else:
             with col_fa:
                 fa_choice = st.radio(
                     "False alarms",
-                    options=["All", "False alarms only", "True events only"],
+                    options=["All", "False alarms only", "Other incidents"],
                     horizontal=True,
                 )
 
@@ -82,7 +81,7 @@ else:
             filtered = [i for i in filtered if i.get("status") in selected_statuses]
         if fa_choice == "False alarms only":
             filtered = [i for i in filtered if i.get("is_false_alarm")]
-        elif fa_choice == "True events only":
+        elif fa_choice == "Other incidents":
             filtered = [i for i in filtered if not i.get("is_false_alarm")]
 
         # ── Summary metrics ───────────────────────────────────────── #
@@ -103,7 +102,7 @@ else:
         st.dataframe(
             df,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
             column_config={
                 "ID":          st.column_config.NumberColumn("ID", width="small"),
                 "Fall prob.":  st.column_config.ProgressColumn(
@@ -115,22 +114,3 @@ else:
             },
             alt="Incident history table",
         )
-
-        # ── Model accuracy note ───────────────────────────────────── #
-        st.divider()
-        with st.expander(":material/analytics: Model performance note", expanded=False):
-            st.warning(
-                "The trained Logistic Regression model achieves **55.1% test accuracy** "
-                "and **0.531 ROC-AUC** on the SisFall Enhanced dataset — essentially "
-                "near chance level. The 16 statistical features extracted from the "
-                "pre-normalised 1-D signal do not discriminate well between fall and "
-                "non-fall windows. This is documented honestly for academic transparency. "
-                "Fall recall is 41.9% (missed falls ≈ 58%). These limitations are "
-                "discussed in the project report under Model Evaluation.",
-                title=":material/warning: Academic disclaimer",
-                icon=":material/analytics:",
-            )
-            st.caption(
-                "Model performance: 55.1% test accuracy, 0.531 ROC-AUC. "
-                "See the Device Simulator page for a detailed model accuracy breakdown."
-            )

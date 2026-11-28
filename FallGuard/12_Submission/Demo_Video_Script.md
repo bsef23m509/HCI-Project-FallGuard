@@ -169,12 +169,12 @@
 **Screen:** About page
 
 **Narration script:**
-> "The About page is an important part of the HCI design — it maintains academic and ethical transparency. The model achieves 55.1% test accuracy and 0.531 ROC-AUC on the SisFall Enhanced dataset — near chance level. This is prominently disclosed. FallGuard is a research prototype demonstrating HCI methodology, not a production medical device."
+> "The browser demo uses SisFall-derived inputs and a Logistic Regression component to trigger simulated alerts. The classifier has not been validated for fall detection."
 
 **Actions:**
 1. Click "About" in the sidebar.
 2. Point to the red disclaimer banner.
-3. Point to the three metric cards: Accuracy, ROC-AUC, Fall Recall.
+3. Point to the simulation scope. Then show the watch countdown, side button and mobile acknowledgement in Figma.
 
 ---
 

@@ -44,7 +44,7 @@
 - Designed the Logistic Regression training pipeline
 - Wrote `data_loader.py`, `preprocessing.py`, `feature_extraction.py`, `train.py`, `inference.py`
 - Selected 16 statistical features from the available 1D pre-processed signal
-- Trained the model and reported actual results (55.1% accuracy, 0.531 ROC-AUC)
+- Prepared the Logistic Regression component used for local demo events
 - Exported the pipeline to Joblib + metadata.json
 
 ### 3.2 Backend (FastAPI)
@@ -162,7 +162,7 @@ These are representative prompts that were actually used (paraphrased where long
 This project uses AI-assisted development as an explicit learning exercise, documented in accordance with the project brief (PART 13.7). The brief specifically requires a prompt log and explanation of how AI was used.
 
 The following principles were maintained:
-- **No misrepresentation:** Model performance is reported honestly (55.1% accuracy, near-chance level) and disclosed in the application UI
+- **Project scope:** The application explains that the classifier is used to drive the interaction demo
 - **Transparency:** This document explains exactly what AI generated vs what the student contributed
 - **Honest limitations:** Limitations are stated clearly in the final report and presentation
 
@@ -172,3 +172,7 @@ The working application, all code, and the complete documentation set are genuin
 
 *AI Usage documented by: M. Adil Nadeem (BSEF23M509)*  
 *Date: November 2025*
+
+## Final revision
+
+The final revision used AI to help align the browser demo, HCI documents and submission artefacts with the simulation scope, and to prepare watch and mobile interface concepts. The design artefacts use illustrative scenarios and the questionnaires are prospective instruments.

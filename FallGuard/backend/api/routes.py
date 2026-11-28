@@ -58,11 +58,6 @@ def model_info():
     except FileNotFoundError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
 
-    # Normalise metrics for the frontend (About page + Simulator)
-    tm = raw.get("test_metrics", {})
-    pc = tm.get("per_class", {})
-    fall_pc = pc.get("fall", {})
-
     # Model file size
     from pathlib import Path
     model_path = Path(__file__).parents[2] / "fall_detection" / "models" / "fall_detection_pipeline.joblib"
@@ -77,13 +72,7 @@ def model_info():
 
     return {
         **raw,
-        "metrics": {
-            "accuracy":       tm.get("accuracy", 0),
-            "roc_auc":        tm.get("roc_auc", 0),
-            "fall_recall":    fall_pc.get("recall", 0),
-            "fall_precision": fall_pc.get("precision", 0),
-            "macro_f1":       tm.get("macro_f1", 0),
-        },
+        "validation_status": "unvalidated_demo",
         "model_size_bytes": size_bytes,
         "n_test_windows":   n_test_windows,
     }

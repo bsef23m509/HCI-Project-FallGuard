@@ -92,7 +92,7 @@ def monitoring_status_panel() -> None:
         st.html("""
         <div class="fallguard-status fg-alerted" role="alert" aria-live="assertive">
             <h1>🚨 Alert sent to your carer</h1>
-            <p>Help is on the way. Your carer has been notified (simulated).</p>
+            <p>Your caregiver alert is visible in the simulation.</p>
         </div>
         """)
 

@@ -1,74 +1,35 @@
-# Persona 2 — David Chen, Family Caregiver
+# David Chen — Remote family responder balancing work and care
 
-**Status:** PROVISIONAL — derived from empathy map and domain literature.
+**Primary design persona · Scenario-based**
 
----
+David is 48 and lives 25 km from Margaret. He works as a deputy head at a secondary school. He visits on weekends and checks in by phone. He uses a smartphone and laptop daily, but often receives messages between meetings, in corridors, or with his phone on silent.
 
-| Attribute | Detail |
+| Dimension | David’s situation |
 |---|---|
-| **Name** | David Chen |
-| **Age** | 48 |
-| **Location** | Lives 25 km from his mother |
-| **Occupation** | Secondary school deputy head |
-| **Technology** | Proficient; uses smartphone, laptop, apps daily |
-| **Role** | Primary contact for his mother Margaret |
+| Goal | See whether Margaret needs follow-up and record what he has done. |
+| Triggering context | A possible-fall alert arrives during a short break or while he is away from his desk. |
+| Need under pressure | Identify whose alert it is, when it happened, and whether it has been acknowledged. |
+| Trust concern | Acknowledging an alert should produce clear feedback and leave a record in history. |
+| Design response | Lead with the active alert on mobile. Keep acknowledgement prominent and move device details and history below it. |
 
----
+## Variations within family responders
 
-## Background
+| Responder profile | How the interaction changes | Implication for FallGuard |
+|---|---|---|
+| Remote, employed family responder, like David | Has brief windows to check a phone and may need to call before visiting. | Make alert identity, time, status, and one-tap acknowledgement visible together. |
+| Co-resident partner with limited app experience | Can check in person and may consult a shared phone or tablet afterward. | Explain “Acknowledged” in plain language. Keep the outcome visible without making technical knowledge a prerequisite. |
+| Family members who share responsibility on a rota | The person available to respond changes during the day. Someone else may already be following up. | Design acknowledgement and history as cues for handoff. Shared access and responder identity would need a separate design and study. |
 
-David is the primary family carer for his mother Margaret. He works full-time and
-visits every weekend. He calls twice a day but worries during the gaps. He was
-the one who found Margaret after her bathroom fall three years ago. That experience
-motivates him to find a better monitoring solution. He has tried two commercial
-alert apps and abandoned both due to too many false alarms.
+Availability, proximity, and responsibility can matter as much as technical experience. The running prototype uses a single responder. The rotation scenario identifies future coordination needs.
 
----
+## Scenario thought
 
-## Goals
+> “If I’m in a meeting, show me what happened and whether the alert still needs a response.”
 
-1. Receive immediate, reliable alerts when his mother falls.
-2. Quickly determine whether an alert requires urgent action.
-3. Access incident history to identify concerning patterns.
-4. Reduce the frequency of check-in calls without losing awareness.
+Illustrative persona wording.
 
----
+## Related artefacts
 
-## Needs
-
-- Instant alert notification on his phone.
-- Incident card showing: time, predicted class, model confidence, device battery.
-- One-tap acknowledgement with an optional note field.
-- History view with 30+ days of incidents.
-- Clear distinction between confirmed alerts and false alarms.
-
----
-
-## Frustrations
-
-- False alarms that make him drive over unnecessarily.
-- Systems with too many steps to acknowledge an alert.
-- No context about what happened before or during the incident.
-- Devices that run out of battery without warning.
-
----
-
-## Technology Familiarity
-
-- **High.** Uses and troubleshoots technology daily.
-- Comfortable with web dashboards.
-- Expects professional-quality interface with clear status indicators.
-
----
-
-## Key Quote (provisional)
-
-> "If it alarms me for nothing three times in a row, I'll stop trusting it."
-
----
-
-## Related Artefacts
-
-- Empathy Map: `Empathy_Map_Caregiver.md`
-- As-Is Journey: `As_Is_Journey_David.md`
-- User Stories: US-05, US-06, US-07, US-08
+- [David’s empathy map](../Empathy_Maps/Empathy_Map_David.md)
+- [David’s as-is journey](../As_Is_Journey_Maps/Journey_David_AsIs.md)
+- [Mobile caregiver concept](../../06_Prototypes/High_Fidelity/Wearable_and_Mobile/Wearable_and_Mobile_Concepts.md)

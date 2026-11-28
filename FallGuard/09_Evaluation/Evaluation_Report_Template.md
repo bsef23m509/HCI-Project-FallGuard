@@ -29,7 +29,7 @@
 
 ### 2.1 Methodology
 
-This evaluation used a task-based think-aloud protocol with post-task SUS questionnaire. Participants completed five tasks each (see `09_Evaluation/Evaluation_Plan.md` for full procedure). Sessions were observed and timed; no screen recording was used to preserve participant comfort.
+Planned method is task-based think-aloud, followed by SUS. Complete this template after any future sessions and report the procedure actually used.
 
 ### 2.2 Participant Summary
 

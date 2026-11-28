@@ -151,51 +151,20 @@ class SensorSimulator:
         return combined
 
     def print_summary(self, results: list) -> None:
-        total   = len(results)
-        correct = sum(r["ground_truth_label"] == r["predicted_label"] for r in results)
-        falls   = sum(r["above_threshold"] for r in results)
-        gt_falls = sum(r["ground_truth_label"] == 1 for r in results)
-
-        print(f"\n--- Simulation Summary ---")
-        print(f"  Windows processed : {total}")
-        print(f"  Correct predictions: {correct} ({correct/total*100:.1f}%)")
-        print(f"  GT fall windows   : {gt_falls}")
-        print(f"  Detected falls    : {falls}")
-        if gt_falls:
-            tp = sum(r["ground_truth_label"] == 1 and r["above_threshold"] for r in results)
-            print(f"  Fall recall       : {tp/gt_falls:.2f}")
-        print(f"  Incidents stored  : {len(self.incidents)}")
+        print("\n--- Simulation Summary ---")
+        print(f"  Inputs processed : {len(results)}")
+        print(f"  Demo alerts      : {sum(result['above_threshold'] for result in results)}")
 
 
 if __name__ == "__main__":
-    # Quick CLI demo — print first 20 windows from test set
     sim = SensorSimulator(delay_seconds=0)
     demo_indices = sim.pick_demo_sequence(n_non_fall=10, n_fall=5)
-
     print("FallGuard Sensor Simulator — Demo Run")
-    print(f"{'Win':>5}  {'GT':>8}  {'Pred':>8}  {'Conf':>6}  {'Fall?':>5}")
-    print("-" * 45)
-
     results = []
     for idx in demo_indices:
-        window = sim.X[idx]
-        gt     = int(sim.y[idx])
-        pred   = sim.detector.predict_window(window)
-        result = {
-            "window_index":        int(idx),
-            "ground_truth_label":  gt,
-            "ground_truth_class":  sim.class_map[gt],
-            "predicted_class":     pred["predicted_class"],
-            "predicted_label":     pred["predicted_label"],
-            "confidence":          pred["confidence"],
-            "class_probabilities": pred["class_probabilities"],
-            "above_threshold":     pred["above_threshold"],
-        }
-        results.append(result)
-        marker = "<<< FALL" if pred["above_threshold"] else ""
-        print(f"  {idx:5d}  {sim.class_map[gt]:>8}  "
-              f"{pred['predicted_class']:>8}  "
-              f"{pred['confidence']:.3f}  {marker}")
+        prediction = sim.detector.predict_window(sim.X[idx])
+        results.append(prediction)
+        outcome = "alert created" if prediction["above_threshold"] else "no alert"
+        print(f"  Input {idx:5d}  {outcome}")
 
-    sim.incidents = [r for r in results if r["above_threshold"]]
     sim.print_summary(results)

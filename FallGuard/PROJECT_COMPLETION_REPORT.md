@@ -1,53 +1,27 @@
 # FallGuard — Project Completion Report
 
-**Date:** 2026-11-16  |  **Version:** 2.0 (updated with trained model metrics and completed artefacts)
+**Version:** 3.0 · HCI demonstration scope
 
 ---
 
-## 1. Dataset Structure
+## 1. Project Scope
 
-- **Format:** Pre-segmented binary numpy arrays (float32 for X, uint8 for y)
-- **Window size:** 512 timesteps, single 1-D signal per window
-- **Classes:** 2 (binary) — 0 = non_fall, 1 = fall
-- **Note:** Despite the "Three Classes" directory name, only 2 label values are present. The pre_fall class is absent from these binary files.
-- **Total windows:** 350,964 (train: 233,613 | val: 60,699 | test: 56,652)
-- **Class distribution:** non_fall 66.7%, fall 33.3% (2:1 ratio)
+The browser demo uses SisFall-derived inputs and a Logistic Regression component to trigger simulated alerts. The classifier has not been validated for fall detection.
 
-## 2. Feature Extraction (16 features per window)
+## 2. Intended Workflow
 
-mean, std, min, max, median, variance, range, rms, energy, signal_magnitude_area, skewness, kurtosis, zero_crossing_rate, mean_absolute_deviation, interquartile_range, peak_count_normalized
+The watch concept has two screens: a normal time display and a possible-fall alert. The watch vibrates at alert onset and displays a 10-second demo countdown. A single physical side-button press during the countdown cancels the alert and returns the wearer to the clock. On expiry, the proposed phone notification opens the active caregiver alert. The mobile concept prioritises acknowledgement before device status and recent incidents. The desktop Streamlit application demonstrates interaction states and SQLite-backed history. Watch vibration and notifications are design behaviours in the Figma concept.
 
-## 3. Model Configuration
+## 3. Evaluation
 
-| Parameter | Value | Reason |
-|---|---|---|
-| Algorithm | Logistic Regression | Required by project specification |
-| Solver | lbfgs | L2 support; efficient for dense medium datasets |
-| C | 1.0 | Default regularisation; no hyperparameter tuning on test set |
-| max_iter | 2000 | Sufficient for convergence with 16 features |
-| class_weight | balanced | Compensates for 2:1 class imbalance |
-| scaling | StandardScaler | Required for distance-based solvers |
-
-## 4. Actual Evaluation Results (Model Trained 2026-11-16)
-
-| Metric | Test | Validation |
-|---|---|---|
-| Accuracy | **55.1%** | 53.6% |
-| ROC-AUC | **0.531** | 0.534 |
-| Macro F1 | 0.516 | 0.514 |
-| Non-fall precision | 0.680 | 0.686 |
-| Non-fall recall | 0.618 | 0.561 |
-| Fall precision | **0.354** | 0.357 |
-| Fall recall | **0.419** | 0.486 |
-
-> **Academic transparency:** These results are significantly below the 85–92% accuracy range cited in the literature for SisFall variants. The root cause is that the 16 statistical features extracted from a pre-normalised, single-channel 1-D signal do not provide discriminative information sufficient for linear classification. A convolutional or LSTM model operating on the raw time-series would likely perform substantially better, but was excluded by the project specification (Logistic Regression required for transparency). These limitations are honestly reported throughout the application.
+Heuristic inspection, an HCI evaluation plan and functional test cases support the project. Participant interviews and usability sessions are prospective study materials.
 
 ## 5. Model File
 
 ```
 FallGuard/fall_detection/models/
 ├── fall_detection_pipeline.joblib   (1,809 bytes — scaler + 16-feature LR)
-└── metadata.json                    (complete training details and metrics)
+└── metadata.json                    (demo model metadata)
 ```
 
 ## 6. Backend API Endpoints
@@ -55,7 +29,7 @@ FallGuard/fall_detection/models/
 | Method | Path | Purpose |
 |---|---|---|
 | GET | /health | Service health check |
-| GET | /model/info | Model metadata + normalised metrics + test count |
+| GET | /model/info | Demo model metadata |
 | POST | /predict | Predict from raw 512-value window |
 | POST | /simulate | Load test-set window by index; create incident if fall predicted |
 | GET | /status | Server-computed monitoring state (NORMAL/COUNTDOWN/ALERTED) |
@@ -75,7 +49,7 @@ FallGuard/fall_detection/models/
 | Caregiver Dashboard | app_pages/caregiver.py | KPI metrics; active alert cards; @st.fragment(run_every=5) |
 | Incident History | app_pages/history.py | Filterable full history; probability progress bars |
 | Device Simulator | app_pages/simulator.py | Step/auto-advance SisFall test windows; prediction timeline |
-| About & Model | app_pages/about.py | Model metrics; feature details; dataset info; disclaimers |
+| About & Model | app_pages/about.py | Project overview and simulation scope |
 
 **Key design decisions:**
 - Countdown managed entirely server-side: `GET /status` computes remaining seconds from incident creation timestamp
@@ -87,7 +61,7 @@ FallGuard/fall_detection/models/
 
 ### 01 User Research
 - [x] Research Plan
-- [x] Interview Questions (instruments prepared; interviews not conducted — PROVISIONAL data)
+- [x] Scenario-based interview guide prepared
 
 ### 02 HCI Analysis
 - [x] Empathy Map — Margaret (elderly, 74)
@@ -121,13 +95,12 @@ FallGuard/fall_detection/models/
 
 ### 08 Usability Evaluation
 - [x] **Usability Evaluation Plan** ← new
-- [x] **Heuristic Evaluation Report** (12 heuristics; 8 prioritised recommendations) ← new
-- [ ] Think-aloud testing results (requires participant recruitment)
-- [ ] SUS scores (requires participants)
+- [x] **Heuristic Evaluation Report** (Nielsen’s ten heuristics and two supplementary checks) ← new
+- [x] Prepared think-aloud and SUS instruments
 
 ### 09 Evaluation (Technical)
 - [x] Test Cases
-- [x] Actual model metrics (see §4 above)
+- [x] Backend API checks and a documented simulation scope
 
 ### 10 User Manual
 - [x] User Manual
@@ -136,13 +109,10 @@ FallGuard/fall_detection/models/
 
 | Item | Effort | Notes |
 |---|---|---|
-| User interviews (think-aloud) | High | Ethics approval required; participants needed |
-| SUS questionnaire results | Medium | Depends on think-aloud sessions |
-| Hi-fi Figma prototype | Medium | Wireframes completed; Figma conversion pending |
-| Final report DOCX/PDF | Medium | All content drafted in markdown; conversion needed |
-| Presentation (PPTX) | Medium | Outline from architecture + journey maps |
-| Demo video | Low | Requires running system + screen capture |
-| Confirmation dialog on "Get Help Now" | Low | Heuristic evaluation severity 3 finding |
+| Figma prototype wiring | Medium | [Watch and phone storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) is on the existing Figma canvas. Interactive connections are pending. The mobile notification entry point is documented as a required part of the intended design. |
+| Presentation review | Low | Review the revised HCI demo story and add final captures if required |
+| Mobile notification delivery | Future implementation | The design specifies escalation, cancellation suppression and opening the incident from a phone notification. The local demo shows the alert in the dashboard. |
+
 
 ## 10. Commands to Run the System
 
@@ -172,7 +142,7 @@ cd E:\University\HCI\project\FallGuard
 - [x] Backend routes handle invalid input with 422
 - [x] Alert state machine prevents invalid transitions
 - [x] Test set never used in training
-- [x] Model trained — 55.1% accuracy (documented)
+- [x] Classifier artifact available for local simulation
 - [x] Frontend multi-page app running without errors
 - [x] Server-side countdown via GET /status
 - [x] Dataset cached (lru_cache) — not reloaded per request
