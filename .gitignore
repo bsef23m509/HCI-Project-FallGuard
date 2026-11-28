@@ -44,10 +44,8 @@ htmlcov/
 *.pth
 *.onnx
 
-# Keep trained model artifacts if required by the project:
-# Remove the relevant ignore rule above or use !path/to/model.joblib
-
 # Dataset and generated data
+/SisFall-Enhanced/
 data/raw/
 data/interim/
 data/processed/
@@ -70,6 +68,9 @@ instance/
 *.db
 *.sqlite
 *.sqlite3
+/FallGuard/backend/fallguard.db-journal
+/FallGuard/backend/fallguard.db-wal
+/FallGuard/backend/fallguard.db-shm
 
 # ==============================
 # Frontend / Node
@@ -110,6 +111,5 @@ Thumbs.db
 *.bak
 *.orig
 *.rej
-
-
-/SisFall-Enhanced
+# Microsoft Office lock files
+~$*
