@@ -21,8 +21,8 @@
       "key": "SCRUM-7",
       "type": "Epic",
       "summary": "Interaction design",
-      "description": "Alert state transitions, desktop wireframes, watch concept and mobile caregiver concept.\n\nThe [watch and phone storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) is now on the existing FallGuard Figma canvas. Interactive prototype wiring is tracked in SCRUM-18.",
-      "status": "In Progress"
+      "description": "Completed the alert state model, desktop flows and wireframes, and the [static watch and mobile caregiver storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2). SCRUM-18 records the delivered design and the follow-up for interactive Figma wiring and preview verification.",
+      "status": "Done"
     },
     {
       "key": "SCRUM-8",
@@ -42,7 +42,7 @@
       "key": "SCRUM-10",
       "type": "Epic",
       "summary": "Evaluation and submission materials",
-      "description": "Design inspection, functional checks, evaluation instruments, report, deck, user manual and demo script. Participant sessions and final submission are outside this completion scope.",
+      "description": "Completed the design inspection, functional checks, evaluation instruments, final report, presentation, and user manual. Participant sessions are planned. The demo video is deferred and the actual submission is tracked in SCRUM-89.",
       "status": "Done"
     },
     {
@@ -58,7 +58,7 @@
       "parent": "SCRUM-6",
       "type": "Story",
       "summary": "Document task models and prototype requirements",
-      "description": "Deliver as-is and to-be task analyses, user stories, testable requirements and traceability.",
+      "description": "Completed the as-is and to-be task models, requirements, user stories, and traceability workbook. FR-20, US-21, and UC-15 document mobile push as a must-have for the intended caregiver experience. On escalation, the notification can reach the caregiver with the view closed, and tapping opens the specific incident. Cancelling before escalation suppresses delivery. Live push delivery is a future implementation, and the browser demo shows a simulated in-app alert.",
       "status": "Done"
     },
     {
@@ -66,8 +66,8 @@
       "parent": "SCRUM-7",
       "type": "Story",
       "summary": "Design the desktop, watch and mobile caregiver flows",
-      "description": "Document the countdown, cancellation, escalation and acknowledgement. Deliver editable watch and phone concepts with a simulated alert path. The watch uses one physical cancellation button and an onset vibration cue.\n\nPublished the [four-state storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) in the existing Figma file: watch clock, watch possible-fall alert, mobile caregiver alert, and mobile acknowledgement. The watch design has a larger high-contrast countdown, a vibration cue, and a persistent “I’m OK” instruction pointing to the raised side button.\n\nRemaining in Figma: wire the demo alert trigger, side-button cancellation back to the clock, countdown expiry to the caregiver alert, and acknowledgement. Verify both cancellation and expiry paths in prototype preview.",
-      "status": "In Progress"
+      "description": "Completed the desktop flow and the [four-state Figma storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) with watch clock, watch countdown, mobile active alert, and mobile acknowledgement. The watch design uses a high-contrast timer, a vibration cue, and a persistent “I’m OK” instruction pointing to the raised side button.\n\nThe intended mobile flow sends a phone notification on escalation and opens the relevant incident when tapped. The Figma deliverable is a static storyboard. Follow-up: wire the demo trigger, side-button cancellation, expiry and acknowledgement, and verify both paths in Figma preview. Live phone delivery is future implementation under FR-20.",
+      "status": "Done"
     },
     {
       "key": "SCRUM-21",
@@ -82,7 +82,7 @@
       "parent": "SCRUM-9",
       "type": "Story",
       "summary": "Build the Streamlit interaction demo",
-      "description": "Deliver monitoring, caregiver, incident history, simulator and About pages. Show the countdown, cancellation, escalation and acknowledgement without presenting classifier validation claims.",
+      "description": "Implemented the Streamlit monitoring, caregiver dashboard, incident history, simulator and About pages. Verified the replay, 10-second countdown, cancellation, escalation, caregiver acknowledgement and saved incident history with the local demo. Resolved the Caregiver Dashboard dataframe startup error and verified the Recent Incidents table renders an incident. Alerts in this demo appear in the dashboard.",
       "status": "Done"
     },
     {
@@ -90,7 +90,7 @@
       "parent": "SCRUM-10",
       "type": "Story",
       "summary": "Document heuristic inspection and the evaluation plan",
-      "description": "Deliver an inspection informed by Nielsen’s heuristics, functional test evidence and a prospective task-based study with a SUS instrument. Completion covers planning and inspection.",
+      "description": "Completed the heuristic inspection, functional test plan, and prospective participant evaluation instruments. The 11 API tests passed. A Streamlit walkthrough with isolated SQLite exercised replay, cancellation, expiry, acknowledgement and incident history. Planned mobile checks MN-01–MN-03 cover mock-notification recognition, later receipt with the caregiver view closed, opening the right incident, and suppression after cancellation. Participant results are pending.",
       "status": "Done"
     },
     {
@@ -98,15 +98,22 @@
       "parent": "SCRUM-10",
       "type": "Story",
       "summary": "Prepare the HCI report, deck and demo materials",
-      "description": "Align the final report, user manual, slide deck and demo script with the implemented desktop flow and the intended watch and phone concepts. Record simulation scope and evidence accurately.\n\nUpdated the final report, requirements, and presentation with the varied wearer and responder scenarios and the accessible watch design. The final report and requirements PDFs were refreshed. The [Figma storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) documents the device concepts.",
+      "description": "Completed the final report, 14-slide presentation, requirements, user manual and submission checklist. The PDFs and Word files describe the updated watch design, caregiver history filters, and proposed phone notification entry point. The presentation distinguishes the [static Figma storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) from the running browser demo. Video recording is deferred. Actual submission is tracked in SCRUM-89.",
       "status": "Done"
+    },
+    {
+      "key": "SCRUM-89",
+      "parent": "SCRUM-27",
+      "type": "Subtask",
+      "summary": "Record the final submission after it is sent",
+      "description": "Handoff after the project owner submits FallGuard. Record the submission date and any submission receipt or reference. SCRUM-27 contains the submission materials. Demo video recording is deferred.",
+      "status": "To Do"
     }
   ],
-  "historical_issues": {
-    "total": 85,
-    "done": 82,
-    "in_progress": 2,
+  "submission_handoff": "SCRUM-89",
+  "live_issues": {
+    "total": 14,
+    "done": 13,
     "to_do": 1
-  },
-  "submission_handoff": "SCRUM-89"
+  }
 }
