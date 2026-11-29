@@ -3,7 +3,7 @@
 
 **Final project report · Human–Computer Interaction**\
 **M. Adil Nadeem · BSEF23M509**\
-**Instructor:** Dr. Mudassira Arshad\
+**Instructor:** Dr. Muddassira Arshad\
 **Edition:** 28 November 2026
 
 ## Abstract
