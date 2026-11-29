@@ -4,7 +4,7 @@
 
 FallGuard is an undergraduate human–computer interaction project about what happens after a possible fall. An older adult living at home gets a short window to cancel a false alarm. If the alert escalates, a family caregiver can open the incident, acknowledge it and find it again in history. A local desktop demo exercises that handoff, and a Figma storyboard shows how it could work across a watch and phone.
 
-[Run the demo](#run-locally) · [Open the Figma storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) · [Read the final report](FallGuard/11_Final_Report/Final_Report.md) · [View the presentation](FallGuard/12_Submission/FallGuard_Presentation_Minimal.pptx)
+[Run the demo](#run-locally) · [Open the Figma storyboard](https://www.figma.com/design/lB5Bhsu7uRiuXY0BfwVERg/FallGuard-HCI-Prototype?node-id=17-2) · [Read the final report](FallGuard/11_Final_Report/Final_Report.md) · [View the presentation](FallGuard/12_Submission/FallGuard_Presentation.pptx)
 
 ![Four FallGuard concept screens showing the watch clock, watch fall countdown, active caregiver phone alert and acknowledged incident](FallGuard/06_Prototypes/High_Fidelity/Wearable_and_Mobile/FallGuard_Watch_and_Phone.svg)
 
@@ -123,4 +123,4 @@ To rerun the API suite, start the app once so it creates its SQLite database. Th
 | Requirements and coverage | [Requirements and priorities](FallGuard/04_Requirements_and_To_Be_Design/Requirements_Document.md), [traceability workbook](FallGuard/08_Implementation/Traceability_Matrix.xlsx) |
 | Interface design | [Wireframes](FallGuard/06_Wireframes/Wireframes_FallGuard.md), [design system](FallGuard/06_Prototypes/Design_System/Design_System.md), [watch and phone specification](FallGuard/06_Prototypes/High_Fidelity/Wearable_and_Mobile/Wearable_and_Mobile_Concepts.md) |
 | Source code | [Streamlit frontend](FallGuard/frontend), [FastAPI backend](FallGuard/backend), [replay and inference code](FallGuard/fall_detection) |
-| Project handoff | [Final report PDF](FallGuard/11_Final_Report/Final_Report.pdf), [submission inventory](FallGuard/12_Submission/Submission_Checklist.md), [AI usage](FallGuard/12_Submission/AI_Usage_and_Prompts.md), [initial master prompt](initial_master_prompt.txt) |
+| Project handoff | [Final report PDF](FallGuard/11_Final_Report/Final_Report.pdf), [presentation](FallGuard/12_Submission/FallGuard_Presentation.pptx), [AI usage](FallGuard/12_Submission/AI_Usage_and_Prompts.md) |

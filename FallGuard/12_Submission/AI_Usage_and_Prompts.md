@@ -9,7 +9,7 @@ Claude Code and Codex assisted across development and documentation. The student
 
 | Work | AI assistance and resulting evidence |
 |---|---|
-| Initial project | The workspace’s initial_master_prompt.txt supplied the original brief. Claude Code assisted with the local replay workflow, classifier scaffold, FastAPI, Streamlit, SQLite and initial HCI documents. |
+| Initial project | The student supplied the original project brief. Claude Code assisted with the local replay workflow, classifier scaffold, FastAPI, Streamlit, SQLite and initial HCI documents. |
 | Scope correction | Codex checked the one-hot file layout and distinguished the source dataset from the legacy demo adapter. It removed the earlier interpretation’s misleading model performance claims. The bundled classifier remains an unvalidated demo trigger. |
 | HCI and interface design | AI helped structure the scenario-based artefacts, variation profiles and traceability, create the static watch and phone storyboard, and document the intended incident-specific push requirement. |
 | Testing and troubleshooting | AI helped run isolated desktop tests, correct the duplicate Streamlit width argument and reproduce the late-cancellation edge case. See the functional test results for the observed evidence. |
@@ -17,7 +17,7 @@ Claude Code and Codex assisted across development and documentation. The student
 
 ## Prompt record
 
-The complete original development prompt is in [initial_master_prompt.txt](../../initial_master_prompt.txt). The earlier project log recorded requests to inspect the supplied dataset and [sisfall_reference_kaggle.ipynb](../../sisfall_reference_kaggle.ipynb) before assuming preprocessing, build the Logistic Regression demonstration, redesign Streamlit as a multi-page app, reduce the replay sequence for a practical demonstration, navigate to monitoring when an alert is staged and show the caregiver note after acknowledgement. Those earlier requests are summarised here.
+The earlier project log recorded requests to inspect the supplied dataset and [sisfall_reference_kaggle.ipynb](../../sisfall_reference_kaggle.ipynb) before assuming preprocessing, build the Logistic Regression demonstration, redesign Streamlit as a multi-page app, reduce the replay sequence for a practical demonstration, navigate to monitoring when an alert is staged and show the caregiver note after acknowledgement. Those earlier requests are summarised here.
 
 | Later request | Work it directed |
 |---|---|

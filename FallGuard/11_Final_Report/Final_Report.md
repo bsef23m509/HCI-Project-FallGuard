@@ -102,7 +102,7 @@ The [usability testing tools protocol](../09_Evaluation/Usability_Testing_Tools.
 | Hardware and mobile | Choose a phone sensor or an accelerometer/gyroscope prototype. Use safe, supervised data collection under an approved protocol. Compare a threshold baseline and simple classifier on correctly aligned data. Implement incident-specific push and test cancellation suppression. |
 | Evaluation and iteration | Test with 10–15 users. Measure task success, time, errors, SUS and interview themes. Record false alarms, missed events and alert latency separately on the later device build. Fix the highest-impact issues and re-test. |
 
-Future development should use short Git-tracked increments with biweekly demonstrations. Record Jira team and instructor access when granted. The recording guide outlines the deferred demo video.
+Future development should use short Git-tracked increments with biweekly demonstrations. Record Jira team and instructor access when granted.
 
 ## 8. Conclusion
 

@@ -7,4 +7,4 @@ The [repository README](../README.md) is the main entry point for the project ov
 - [User manual](10_User_Manual/User_Manual.md)
 - [Final report](11_Final_Report/Final_Report.md) and [design rationale](11_Final_Report/Design_Rationale.md)
 - [Architecture](07_System_Architecture/Architecture_Document.md) and [test results](09_Evaluation/Test_Results.md)
-- [Submission inventory](12_Submission/Submission_Checklist.md)
+- [Presentation](12_Submission/FallGuard_Presentation.pptx) and [AI usage](12_Submission/AI_Usage_and_Prompts.md)
